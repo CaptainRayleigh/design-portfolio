@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formatIST, useNow, useTitle } from '../lib/ist';
+import { loadDesktop, loadMobile, PHONE_QUERY, prefetchWhenIdle } from '../routes';
 import './Boot.css';
 
 /** data-props default: bootSeconds = 3 */
@@ -54,6 +55,9 @@ export default function Boot() {
       setPhase('lock');
     }, BOOT_SECONDS * 1000);
   }, [stop]);
+
+  // Fetch the home screen's code while the boot and lock screens play, so unlocking opens it instantly.
+  useEffect(() => { prefetchWhenIdle(window.matchMedia(PHONE_QUERY).matches ? loadMobile : loadDesktop); }, []);
 
   useEffect(() => {
     start();

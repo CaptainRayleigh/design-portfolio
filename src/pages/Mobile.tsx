@@ -7,6 +7,7 @@ import IgTile from '../components/IgTile';
 import IgViewer from '../components/IgViewer';
 import { FEATURED, FILTERS, folderTiles } from '../data/whatElse';
 import { COVERS } from '../data/covers';
+import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import './Mobile.css';
 
 /** data-props default: accent = #0059FF */
@@ -16,7 +17,7 @@ type Section = { title: string; body: string; cards: string[] };
 type Project = {
   id: string; name: string; full: string; kind: string; color: string; color2: string; ink: string; soft: string;
   intro: string; meta: { k: string; v: string }[]; tags: string[]; sections: Section[];
-  gallery: { label: string; video: boolean }[]; takeaway: string; href: string;
+  gallery: { label: string; src: string; poster?: string; alt: string }[]; takeaway: string; href: string;
 };
 
 // Verbatim from Mobile.dc.html renderVals().
@@ -29,7 +30,7 @@ sections: [
 { title: 'Product design', body: 'DZap packs a lot of powerful DeFi features into one product. My job was to make complex flows feel user-friendly and easy to follow, from single swaps to multi-step, cross-chain transactions.', cards: ['Batch Swaps', 'Ghost Mode', 'Unified Liquidity', 'DZap Agents', 'Cross-chain transactions'] },
 { title: 'Marketing & motion', body: 'Alongside the product, I created marketing creatives, motion graphics and animated visuals for the website, X and campaigns: landing page illustrations, product animations, partnership announcements and feature launches.', cards: [] }
 ],
-gallery: [{ label: 'Product walkthrough', video: true }, { label: 'Product UI screens', video: false }, { label: 'Feature launch animation', video: true }, { label: 'Marketing creatives', video: false }],
+gallery: [{ label: 'Feature launch animation', src: '/media/dzap-feature-launch-astralis.mp4', poster: '/media/dzap-feature-launch-astralis.jpg', alt: 'DZap feature launch animation: Astralis chain added to the Select Chain menu' }, { label: 'Campaign motion graphic', src: '/media/dzap-campaign-solana-earn.mp4', poster: '/media/dzap-campaign-solana-earn.jpg', alt: 'DZap campaign motion graphic: A new standard for earning on Solana' }, { label: 'Product showcase', src: '/media/dzap-product-showcase.webp', alt: 'DZap Trade screen: swap card with Pay and Receive token pickers' }],
 takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.',
 href: 'https://adityaaurodipta.framer.website/projects/dzap' },
 { id: 'buildbear', name: 'BuildBear', full: 'BuildBear', kind: 'Web3 developer SaaS', color: '#F2A93B', color2: '#D2861A', ink: '#9A5A08', soft: '#FDF0DC',
@@ -41,7 +42,7 @@ sections: [
 { title: 'Product design', body: 'BuildBear serves developers working with technical Web3 tooling. I focused on simplifying those technical concepts and improving user journeys, so the product felt approachable without losing depth. I also planned and implemented the design system that kept it consistent.', cards: ['Simplified technical concepts', 'Clearer user journeys', 'Design system'] },
 { title: 'Marketing design', body: 'Beyond the product, I designed marketing creatives, campaign visuals, landing pages and product announcements for social and promotional campaigns. 2023–24 brought a steady run of moments to design for: the Builder’s Mile-High Symposium “Solidity Meets AI” at ETHDenver, partner integrations like SolidityScan, Ethereum upgrade explainers such as Dencun, and customer stories from developers and auditors.', cards: ['ETHDenver symposium campaign', 'Partner and integration launches', 'Ecosystem explainers', 'Customer stories'] }
 ],
-gallery: [{ label: 'Product interface', video: false }, { label: 'Brand shape study', video: false }],
+gallery: [],
 takeaway: 'Good UX thinking and strong visual design together can bridge the gap between a technical product and the people who use it.',
 href: 'https://adityaaurodipta.framer.website/projects/buildbear' },
 { id: 'lms', name: 'LMS', full: 'Learning Management System', kind: 'SaaS case study', color: '#2BB3A3', color2: '#178F82', ink: '#0F7268', soft: '#DDF4F1',
@@ -52,7 +53,7 @@ sections: [
 { title: 'The focus', body: 'The project centred on understanding user needs, identifying pain points in existing learning platforms, and designing intuitive solutions for three core areas.', cards: ['Course management', 'Content discovery', 'Student engagement'] },
 { title: 'Process', body: 'I worked through research, information architecture, wireframing and visual design to shape the product end to end.', cards: ['Research', 'Information architecture', 'Wireframing', 'Visual design'] }
 ],
-gallery: [{ label: 'LMS interface', video: false }, { label: 'Concept artwork', video: false }],
+gallery: [{ label: 'High-fidelity wireframes', src: '/media/lms-hifi-wireframes.png', alt: 'High-fidelity wireframes of the LMS: dashboard, personal messages, group chat and live session screens' }],
 takeaway: 'Thoughtful UX can make complex educational workflows more seamless, accessible and engaging for everyone involved.',
 href: 'https://adityaaurodipta.framer.website/projects/case-study-1' },
 { id: 'carpanda', name: 'Car Panda', full: 'Car Panda', kind: 'Mobile app case study', color: '#F07263', color2: '#CF5143', ink: '#A9372A', soft: '#FDE5E1',
@@ -64,7 +65,7 @@ sections: [
 { title: 'Process', body: 'Competitor analysis, 1:1 interviews and surveys, then a persona, journey map and task flows, before sketches and high-fidelity screens.', cards: ['Discover', 'Define', 'Ideate', 'Design'] },
 { title: 'The solution', body: 'Verified buyer and seller profiles, car details organised into clear sections, and an in-app EMI calculator.', cards: ['Verified profiles', 'Categorized information', 'EMI calculator'] }
 ],
-gallery: [{ label: 'Car Panda app screens', video: false }, { label: 'App concept artwork', video: false }],
+gallery: [],
 takeaway: 'Clear listings and a trustworthy flow make it much easier to navigate the second-hand car market with confidence.',
 href: 'https://adityaaurodipta.framer.website/projects/case-study-2' }
 ];
@@ -83,6 +84,8 @@ type State = { open: string | null; closing: boolean; anim: number; swap: number
 
 /** Port of the Mobile.dc.html Component: the phone home screen with full-screen app sheets. */
 export default function Mobile() {
+  // Case studies are a separate chunk; fetch it in the background so "Read the full case study" opens instantly.
+  useEffect(() => { prefetchWhenIdle(loadCaseStudy); }, []);
   useTitle('Aditya Aurodipta — Mobile portfolio');
   const [now] = useNow();
   const [state, setStateRaw] = useState<State>({ open: null, closing: false, anim: 0, swap: 0, filter: 'All', origin: '50% 50%' });
@@ -301,11 +304,7 @@ export default function Mobile() {
                   <div className={swapAnim} style={{ display: "flex", flexDirection: "column", gap: "24px", padding: "8px 20px 28px" }}>
                     {COVERS[raw.id] ? (
                       <img src={COVERS[raw.id]} alt={proj.full + ' cover'} width="1920" height="1440" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "16px", background: "#E6E7F0" }} />
-                    ) : (
-                    <div className="m-ph" style={{ aspectRatio: "16 / 10", borderRadius: "16px", display: "flex", alignItems: "flex-end", padding: "12px", boxSizing: "border-box" }}>
-                      <span style={{ fontSize: "12px", fontWeight: "500", color: "#4A4C5C", background: "#FFFFFF", padding: "5px 10px", borderRadius: "999px" }}>{proj.full} cover</span>
-                    </div>
-                    )}
+                    ) : null}
                     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                       <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase", color: proj.ink }}>{proj.kind}</span>
                       <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.02", letterSpacing: "-0.03em" }}>{proj.full}</h1>
@@ -356,29 +355,23 @@ export default function Mobile() {
                         </div>
                       </Fragment>
                     ))}
+                    {proj.gallery.length > 0 && (
                     <div className="m-reveal" style={{ display: "flex", flexDirection: "column", gap: "12px", paddingTop: "18px", borderTop: "1px solid #E3E4EE" }}>
                       <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.02em" }}>Gallery</h2>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "12px" }}>
-                        {proj.gallery.map((g, i) => (
-                          <Fragment key={i}>
-                            <figure style={{ margin: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
-                              <div className="m-ph" style={{ aspectRatio: "4 / 3", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                                {g.video && (
-                                  <>
-                                    <span aria-hidden="true" className="m-float" style={{ width: "44px", height: "44px", borderRadius: "50%", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                                      <svg width="16" height="16" viewBox="0 0 24 24">
-                                        <path d="M8 5v14l11-7z" fill="#15161C" />
-                                      </svg>
-                                    </span>
-                                  </>
-                                )}
-                              </div>
-                              <figcaption style={{ fontSize: "13px", color: "#4A4C5C" }}>{g.label}</figcaption>
-                            </figure>
-                          </Fragment>
+                        {proj.gallery.map((g) => (
+                          <figure key={g.src} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
+                            {g.src.endsWith('.mp4') ? (
+                              <video src={g.src} poster={g.poster} autoPlay muted loop playsInline preload="metadata" aria-label={g.alt} style={{ display: "block", width: "100%", aspectRatio: "16 / 10", objectFit: "cover", borderRadius: "12px", background: "#E6E7F0" }} />
+                            ) : (
+                              <img src={g.src} alt={g.alt} loading="lazy" decoding="async" style={{ display: "block", width: "100%", aspectRatio: "16 / 10", objectFit: g.src.includes('wireframes') ? "contain" : "cover", borderRadius: "12px", background: g.src.includes('wireframes') ? "#282828" : "#E6E7F0" }} />
+                            )}
+                            <figcaption style={{ fontSize: "13px", color: "#4A4C5C" }}>{g.label}</figcaption>
+                          </figure>
                         ))}
                       </div>
                     </div>
+                    )}
                     <div className="m-reveal" style={{ borderRadius: "18px", background: "#15161C", color: "#FFFFFF", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
                       <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: "#B9BBCC" }}>Takeaway</span>
                       <p style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "500", lineHeight: "1.3" }}>{proj.takeaway}</p>

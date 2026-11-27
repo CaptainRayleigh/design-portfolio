@@ -47,3 +47,7 @@
 @keyframes csIn3{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 .cs-body{animation-duration:320ms;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:both}
 .cs-in-0{animation-name:csIn0}.cs-in-1{animation-name:csIn1}.cs-in-2{animation-name:csIn2}.cs-in-3{animation-name:csIn3}
+
+/* Slots without real media aren't rendered; drop a gallery (and a gallery-only section) that ends up empty. */
+.cs-gallery:empty{display:none !important}
+.cs-media:has(> .cs-gallery:empty){display:none !important}

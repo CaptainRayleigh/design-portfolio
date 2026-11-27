@@ -182,7 +182,6 @@ function CaseStudyView({ cur }: { cur: string }) {
     }),
   };
   const isDZap = raw.id === 'DZap';
-  const isBuildBear = raw.id === 'BuildBear';
   const isLMS = raw.id === 'LMS';
   const isCarPanda = raw.id === 'Car Panda';
   const setTake = (el: HTMLParagraphElement | null) => { takeEl.current = el; };
@@ -252,13 +251,6 @@ function CaseStudyView({ cur }: { cur: string }) {
           <>
             <div className="zoom">
               <img src="/media/dzap-cover.webp" alt="DZap cover: Product & Marketing design, Product Design Lead, with the DZap Trade app and developer landing page" width="1920" height="1440" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "20px", background: "#EEF0F6" }} />
-            </div>
-          </>
-        )}
-        {isBuildBear && (
-          <>
-            <div className="zoom">
-              <img src="/assets/placeholder.svg" alt="BuildBear product image" style={{ display: "block", width: "100%", aspectRatio: "16 / 8", objectFit: "cover", borderRadius: "20px", background: "#EEF0F6" }} />
             </div>
           </>
         )}
@@ -469,16 +461,6 @@ function CaseStudyView({ cur }: { cur: string }) {
             <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start" }}>
               <div className="lift" style={{ flex: "1 1 300px", background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
-                  {isLMS && (
-                    <>
-                      <img src="/assets/placeholder.svg" alt="Persona photo" style={{ width: "64px", height: "64px", borderRadius: "50%", flexShrink: "0", objectFit: "cover", display: "block", background: "#EEF0F6" }} />
-                    </>
-                  )}
-                  {isCarPanda && (
-                    <>
-                      <img src="/assets/placeholder.svg" alt="Persona photo" style={{ width: "64px", height: "64px", borderRadius: "50%", flexShrink: "0", objectFit: "cover", display: "block", background: "#EEF0F6" }} />
-                    </>
-                  )}
                   <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                     <span style={{ fontSize: "18px", fontWeight: "700" }}>{p.ux.persona.name}</span>
                     <span style={{ fontSize: "14px", color: "#4A4C5C" }}>{p.ux.persona.role}</span>
@@ -554,60 +536,11 @@ function CaseStudyView({ cur }: { cur: string }) {
                 <>
                   <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
                     <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Sketches" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <span style={{ fontSize: "16px", fontWeight: "700" }}>Sketches</span>
-                      <span style={{ fontSize: "14px", color: "#4A4C5C" }}>Dashboard, cohort chat and live session on paper</span>
-                    </figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
                       <img src="/media/lms-hifi-wireframes.png" alt="High-fidelity wireframes of the LMS: dashboard, personal messages, group chat and live session screens" width="1294" height="1000" loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", objectFit: "contain", borderRadius: "16px", background: "#282828" }} />
                     </div>
                     <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                       <span style={{ fontSize: "16px", fontWeight: "700" }}>High-fidelity wireframes</span>
                       <span style={{ fontSize: "14px", color: "#4A4C5C" }}>Dashboard, inbox, cohort chat and live session</span>
-                    </figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Final UI" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <span style={{ fontSize: "16px", fontWeight: "700" }}>Final UI</span>
-                      <span style={{ fontSize: "14px", color: "#4A4C5C" }}>Login, OTP, dashboard, journey, inbox, cohort chat and live session</span>
-                    </figcaption>
-                  </figure>
-                </>
-              )}
-              {isCarPanda && (
-                <>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Task flows for booking a test drive and selling a car" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <span style={{ fontSize: "16px", fontWeight: "700" }}>Task flows</span>
-                      <span style={{ fontSize: "14px", color: "#4A4C5C" }}>Booking a test drive and selling a car</span>
-                    </figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Paper sketches of the core screens" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <span style={{ fontSize: "16px", fontWeight: "700" }}>Sketches</span>
-                      <span style={{ fontSize: "14px", color: "#4A4C5C" }}>Paper sketches of the core screens</span>
-                    </figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Visual design" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <span style={{ fontSize: "16px", fontWeight: "700" }}>Visual design</span>
-                      <span style={{ fontSize: "14px", color: "#4A4C5C" }}>Final high-fidelity UI</span>
                     </figcaption>
                   </figure>
                 </>
@@ -618,7 +551,7 @@ function CaseStudyView({ cur }: { cur: string }) {
       )}
       {p.hasGallery && (
         <>
-          <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "64px 32px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "24px" }}>
+          <section className="cs-media" style={{ maxWidth: "1280px", margin: "0 auto", padding: "64px 32px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "24px" }}>
             <h2 className="reveal" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", letterSpacing: "-0.02em" }}>
               Photos &{" "}
               <span style={{ color: "#3347E6", fontSize: "1.12em" }}>videos</span>
@@ -626,24 +559,6 @@ function CaseStudyView({ cur }: { cur: string }) {
             <div className="cs-gallery">
               {isDZap && (
                 <>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Product UI screens" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Product UI screens</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Marketing creatives" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Marketing creatives</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/assets/video.mp4" poster="/assets/video-poster.png" autoPlay muted loop playsInline preload="metadata" aria-label="Product walkthrough" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Product walkthrough · video</figcaption>
-                  </figure>
                   <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
                     <div className="lift" style={{ position: "relative" }}>
                       <video src="/media/dzap-feature-launch-astralis.mp4" poster="/media/dzap-feature-launch-astralis.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap feature launch animation: Astralis chain added to the Select Chain menu" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
@@ -658,87 +573,9 @@ function CaseStudyView({ cur }: { cur: string }) {
                   </figure>
                   <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
                     <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Brand visual" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Brand visual</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
                       <img src="/media/dzap-product-showcase.webp" alt="DZap Trade screen: swap card with Pay and Receive token pickers, a Private Swap toggle and a Connect button" loading="lazy" decoding="async" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
                     </div>
                     <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Product showcase</figcaption>
-                  </figure>
-                </>
-              )}
-              {isBuildBear && (
-                <>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Product interface" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Product interface</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Brand shape study" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Brand shape study</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/assets/video.mp4" poster="/assets/video-poster.png" autoPlay muted loop playsInline preload="metadata" aria-label="Product demo" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Product demo · video</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/assets/video.mp4" poster="/assets/video-poster.png" autoPlay muted loop playsInline preload="metadata" aria-label="Campaign reel" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Campaign reel · video</figcaption>
-                  </figure>
-                </>
-              )}
-              {isLMS && (
-                <>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="Concept artwork" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Concept artwork</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/assets/video.mp4" poster="/assets/video-poster.png" autoPlay muted loop playsInline preload="metadata" aria-label="Prototype walkthrough" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Prototype walkthrough · video</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/assets/video.mp4" poster="/assets/video-poster.png" autoPlay muted loop playsInline preload="metadata" aria-label="Live session flow" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Live session flow · video</figcaption>
-                  </figure>
-                </>
-              )}
-              {isCarPanda && (
-                <>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/assets/placeholder.svg" alt="App concept artwork" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>App concept artwork</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/assets/video.mp4" poster="/assets/video-poster.png" autoPlay muted loop playsInline preload="metadata" aria-label="Prototype walkthrough" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Prototype walkthrough · video</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/assets/video.mp4" poster="/assets/video-poster.png" autoPlay muted loop playsInline preload="metadata" aria-label="Buy and sell flow" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Buy & sell flow · video</figcaption>
                   </figure>
                 </>
               )}

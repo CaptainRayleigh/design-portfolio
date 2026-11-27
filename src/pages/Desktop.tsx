@@ -7,6 +7,7 @@ import IgTile from '../components/IgTile';
 import FolderIcon from '../components/FolderIcon';
 import { FEATURED, FILTERS, SOCIALS, folderTiles } from '../data/whatElse';
 import { COVERS } from '../data/covers';
+import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import { scrollTabIntoView } from '../lib/scrollTabIntoView';
 import { useTabIndicator } from '../lib/useTabIndicator';
 import IgViewer from '../components/IgViewer';
@@ -67,6 +68,8 @@ const isProj = (id: string | null) => ['dzap', 'buildbear', 'lms', 'carpanda'].i
 
 /** Port of the Main.dc.html Component: the desktop portfolio. */
 export default function Desktop() {
+  // Case studies are a separate chunk; fetch it in the background so "Read the full case study" opens instantly.
+  useEffect(() => { prefetchWhenIdle(loadCaseStudy); }, []);
   useTitle('Aditya Aurodipta — Desktop portfolio');
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const [now] = useNow();
@@ -376,7 +379,7 @@ export default function Desktop() {
                   <>
                     <div className="win-body" style={{ padding: "clamp(28px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: "24px" }}>
                       <div className="a-up" style={{ "--d": "210ms", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "18px" }}>
-                        <img src="/assets/avatar.webp" alt="Aditya Aurodipta" width="84" height="84" style={{ width: "84px", height: "84px", borderRadius: "50%", flexShrink: "0", objectFit: "cover", display: "block" }} />
+                        <img src="/assets/avatar.jpg" alt="Aditya Aurodipta" width="84" height="84" style={{ width: "84px", height: "84px", borderRadius: "50%", flexShrink: "0", objectFit: "cover", display: "block" }} />
                         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
                           <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "600" }}>Aditya Aurodipta</span>
                           <span style={{ fontSize: "15px", color: "#4A4C5C" }}>Product Designer & Design Lead · Odisha, India</span>
@@ -416,11 +419,7 @@ export default function Desktop() {
                       <article className={swapAnim} style={{ flex: "999 1 380px", minWidth: "0", padding: "clamp(20px, 3vw, 32px)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "22px" }}>
                         {COVERS[openId as string] ? (
                           <img className="a-up" src={COVERS[openId as string]} alt={proj.name + ' cover'} width="1920" height="1440" style={{ "--d": "175ms", display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "12px", background: "#E9EAF2" }} />
-                        ) : (
-                        <div className="ph a-up" style={{ "--d": "175ms", aspectRatio: "16 / 9", borderRadius: "12px", display: "flex", alignItems: "flex-end", padding: "14px", boxSizing: "border-box" }}>
-                          <span style={{ fontSize: "12px", fontWeight: "500", color: "#4A4C5C", background: "#FFFFFF", padding: "5px 10px", borderRadius: "999px" }}>{proj.name} cover image</span>
-                        </div>
-                        )}
+                        ) : null}
                         <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                           <span style={{ fontSize: "13px", fontWeight: "600", color: proj.ink, letterSpacing: "0.04em", textTransform: "uppercase" }}>{proj.kind}</span>
                           <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.025em" }}>{proj.name}</h2>
