@@ -1,0 +1,8 @@
+/* Tab folder icon: closed by default; opens (flap tips forward, a sheet slides up) when active. */
+.folder-icon{flex-shrink:0;display:block;overflow:visible}
+.folder-icon-front,.folder-icon-sheet{transform-box:fill-box;transition:transform 320ms cubic-bezier(.22,1,.36,1)}
+.folder-icon-front{transform-origin:50% 100%}
+.folder-icon-sheet{transform:translateY(30%);transform-origin:50% 100%}
+.folder-icon.is-open .folder-icon-front{transform:skewX(-14deg) scaleY(.78)}
+.folder-icon.is-open .folder-icon-sheet{transform:translateY(-14%) rotate(-4deg)}
+@media (prefers-reduced-motion: reduce){.folder-icon-front,.folder-icon-sheet{transition:none}}

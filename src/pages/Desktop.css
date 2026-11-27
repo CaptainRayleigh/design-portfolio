@@ -1,0 +1,141 @@
+/* Desktop portfolio — Main.dc.html-only rules (shared kit lives in styles/global.css). */
+:where(.page-desktop) .ph{background-color:#E9EAF2;background-image:repeating-linear-gradient(135deg,rgba(17,17,40,0.06) 0 1px,transparent 1px 14px)}
+.glass{position:relative;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 28px rgba(255,255,255,.14),0 24px 60px rgba(60,10,20,.30)}
+.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 45%),radial-gradient(80% 50% at 100% 100%,rgba(255,255,255,.2),rgba(255,255,255,0) 50%);mix-blend-mode:soft-light}
+.cr:hover{background:#F2F3FA;padding-left:24px !important}
+@keyframes winOpenA{0%{opacity:0;scale:.7;translate:0 36px;filter:blur(10px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;scale:1;translate:0 0;filter:blur(0)}}
+@keyframes winOpenB{0%{opacity:0;scale:.7;translate:0 36px;filter:blur(10px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;scale:1;translate:0 0;filter:blur(0)}}
+@keyframes winClose{0%{opacity:1;scale:1}100%{opacity:0;scale:.82;translate:0 28px;filter:blur(6px)}}
+.winOpenA{animation:winOpenA 455ms cubic-bezier(.16,1,.3,1) both}
+.winOpenB{animation:winOpenB 455ms cubic-bezier(.16,1,.3,1) both}
+.winClose{animation:winClose 182ms cubic-bezier(.4,0,1,1) both;pointer-events:none}
+@keyframes swapA{from{opacity:0;translate:18px 0;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes swapB{from{opacity:0;translate:18px 0;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.swapA{animation:swapA 350ms cubic-bezier(.22,1,.36,1) both}
+.swapB{animation:swapB 350ms cubic-bezier(.22,1,.36,1) both}
+
+/* ---- Fit the desktop to one screen ----
+   The page never scrolls: the taskbar stays pinned to the bottom of the viewport.
+   On wide screens the window body and the widget column scroll inside themselves;
+   on narrow screens (where the columns wrap) the desktop area scrolls above the taskbar. */
+.desk-screen{height:100vh;height:100dvh}
+.desk-area{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.win{display:flex;flex-direction:column}
+.desk-widgets{gap:20px !important}
+.win>*{flex-shrink:0}
+@media (min-width: 1200px){
+  /* Single row, so each column gets the full height of the area. */
+  .desk-area{flex-wrap:nowrap !important;align-items:stretch !important;overflow:hidden}
+  .desk-main{flex-direction:column;align-items:center;justify-content:flex-start !important;min-height:0}
+  .win{flex:0 1 auto;min-height:0}
+  .win>.win-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+  /* Room for the cards' hover lift and shadows inside the scroll box; basis/max grow by
+     the padding so the cards keep their original width. */
+  /* Tighter widget column so it fits beside the window without scrolling. */
+  .desk-widgets{gap:20px !important}
+  .desk-widgets>div{padding:14px 18px !important}
+  .desk-widgets>div:not(:first-child){gap:10px !important}
+  .desk-widgets>div:first-child>div:first-child>span:first-child{font-size:38px !important}
+  .desk-widgets ol{gap:14px !important}
+  .desk-widgets ol li>div{display:block !important}
+  .desk-widgets ol li>div>span:first-child{display:block;margin-bottom:3px}
+  .desk-widgets ol li>div>span:last-child::before{content:' · '}
+  /* Keep a date range together when an entry wraps. */
+  .desk-widgets ol li>div>span:last-child{white-space:nowrap}
+  .desk-widgets>div:not(:first-child)>div[style*="column"]{gap:4px !important}
+  /* Compact chips in the Tools and Expertise cards. */
+  .desk-widgets>div:nth-child(3)>div:last-child,.desk-widgets>div:nth-child(4)>div{gap:4px !important}
+  .desk-widgets>div:nth-child(3)>div:last-child>span,.desk-widgets>div:nth-child(4)>div>span{font-size:11px !important;padding:3px 8px !important;border-radius:5px !important}
+  .desk-widgets{min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:-8px -14px -8px 0;padding:8px 14px 8px 0;box-sizing:border-box;flex-basis:314px !important;max-width:354px !important;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.3) transparent}
+}
+@media (min-width: 1200px) and (max-height: 940px){
+  .desk-area{padding-top:16px !important;padding-bottom:20px !important}
+  .desk-widgets>div{padding:12px 18px !important}
+}
+
+/* ---- Taskbar search results ---- */
+.sr-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;max-height:min(360px, calc(100dvh - 160px));overflow-y:auto}
+.sr-list li{animation:none}
+.sr-opt{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 10px;border-radius:10px;cursor:pointer;transition:background-color 140ms ease}
+.sr-opt.is-active{background:rgba(255,255,255,0.7)}
+.sr-opt svg{flex-shrink:0}
+.sr-text{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sr-name{font-size:14px;font-weight:600;color:#15161C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-meta{font-size:12px;color:#4A4C5C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr-empty{margin:0;padding:0 10px 6px;font-size:14px;line-height:1.5;color:#34364A;animation:none}
+@media (min-width: 1200px) and (max-height: 880px){
+  .desk-widgets{gap:16px !important}
+  .desk-widgets>div{padding:10px 18px !important}
+  .desk-widgets ol{gap:12px !important}
+}
+
+/* Instagram tiles while the feed loads. */
+.ig-skeleton{animation:igPulse 1.4s ease-in-out infinite}
+@keyframes igPulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* ---- Transparent taskbar: no background, blur, border or shadow; white text ---- */
+/* Never let the screen-height layout squeeze the taskbar: on phones its rows wrap and must stay visible. */
+.taskbar{flex-shrink:0}
+.taskbar input::placeholder{color:rgba(255,255,255,0.6);opacity:1}
+.taskbar input::-webkit-search-cancel-button{filter:invert(1)}
+.taskbar label:focus-within{border-color:rgba(255,255,255,0.45) !important;background:rgba(255,255,255,0.16) !important}
+
+/* ---- Smaller screens: one-row taskbar, window first ----
+   Wide screens are untouched; each step below only kicks in when space runs out. */
+.start-socials{display:none}
+.start-socials a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.start-socials img{display:block;width:28px;height:28px;border-radius:7px}
+
+/* Under 1200px: drop the location label (the clock widget shows it) and move socials to the Start menu. */
+@media (max-width: 1199px){
+  .taskbar{flex-wrap:nowrap !important;padding:6px 10px !important;gap:8px !important}
+  .tb-location,.tb-social{display:none !important}
+  .tb-center{flex:1 1 auto !important;flex-wrap:nowrap !important;justify-content:flex-start !important;min-width:0}
+  .tb-right{flex:0 0 auto !important;padding-left:4px}
+  .start-socials{display:flex;gap:4px;padding:0 22px 14px}
+}
+
+/* Under 900px: the open window comes first, icons and widgets follow; tighter gutters. */
+@media (max-width: 899px){
+  .desk-area{padding:16px 16px 20px !important;gap:20px !important}
+  .desk-main{order:-1;flex-basis:100% !important}
+  .desk-icons{flex-basis:100% !important}
+  .desk-widgets{flex-basis:100% !important;max-width:none !important}
+  .desk-hello{margin-top:32px !important}
+}
+
+/* Under 680px (phones): app icons leave the taskbar (they're on the desktop); search fills the row. */
+@media (max-width: 679px){
+  .tb-app{display:none !important}
+  .tb-search{flex:1 1 auto;min-width:0;margin:0 !important}
+  .tb-search input{width:100% !important;min-width:0}
+}
+
+/* ---- Project folder, Instagram grid and desktop icons on smaller screens ---- */
+/* The folder's tab strip scrolls sideways instead of clipping tabs. */
+.ex-tabs{overflow-x:auto !important;scrollbar-width:none;overscroll-behavior-x:contain}
+.ex-tabs::-webkit-scrollbar{display:none}
+
+@media (max-width: 679px){
+  /* Folder: tabs already list the projects, so the side list is dropped; actions stack neatly. */
+  .ex-nav{display:none !important}
+  .ex-actions{display:grid !important;grid-template-columns:minmax(0,1fr);gap:8px !important}
+  .ex-read{justify-content:center}
+  .ex-steps{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ex-steps>button{justify-content:center;min-width:0;padding:0 12px !important;gap:6px !important;font-size:13px !important;overflow:hidden}
+  .ex-step-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* Instagram: two columns like Instagram's own grid; filters on one scrollable row. */
+  .ig-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:10px !important}
+  .ig-filters{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}
+  .ig-filters::-webkit-scrollbar{display:none}
+  .ig-filters>button{flex-shrink:0}
+
+  /* Desktop icons: a 4-up grid like a phone home screen. */
+  .desk-icons{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px !important}
+  .desk-icons>button{width:auto !important;min-height:92px !important;padding:8px 2px 6px !important;gap:6px !important}
+  .desk-icons>button svg{width:40px;height:auto}
+  .desk-icons>button>span:last-child{font-size:12px !important;padding:2px 4px !important}
+}
+/* Keep arrow icons from being squeezed when button labels are long. */
+.ex-steps>button>svg{flex-shrink:0}

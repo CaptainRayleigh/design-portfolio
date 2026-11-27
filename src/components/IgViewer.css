@@ -1,0 +1,34 @@
+/* Post viewer inside the "What else I do" folder. Uses the folder's existing tokens:
+   ink #15161C, secondary #34364A / #4A4C5C, white pills, glass panels. */
+.ig-viewer{display:flex;flex-direction:column;gap:18px;outline:none}
+
+.ig-viewer-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.ig-back{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,0.75);background:rgba(255,255,255,0.5);color:#15161C;font-size:14px;font-weight:600;cursor:pointer}
+.ig-viewer-nav{display:flex;align-items:center;gap:6px}
+.ig-viewer-pos{font-size:13px;color:#4A4C5C;padding-right:6px;font-variant-numeric:tabular-nums}
+.ig-step{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,0.75);background:rgba(255,255,255,0.5);color:#15161C;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.ig-step:disabled{opacity:.35;cursor:default;transform:none !important;filter:none !important}
+
+.ig-viewer-body{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start}
+.ig-viewer-media{position:relative;flex:0 1 auto;width:min(100%, 420px);aspect-ratio:4 / 5;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.ig-viewer-media.is-reel{width:min(100%, 340px);aspect-ratio:9 / 16;background:#15161C}
+/* Landscape video: full width of the window, caption below. */
+.ig-viewer-media.is-wide{flex-basis:100%;width:100%;background:#15161C}
+.ig-viewer-media>img,.ig-viewer-media>video,.ig-viewer-media .ig-slide>img,.ig-viewer-media .ig-slide>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ig-viewer-media video{object-fit:contain;background:#15161C}
+.ig-viewer-media .ig-arrow{top:calc(50% - 16px);width:32px;height:32px}
+.ig-viewer-media .ig-dots{bottom:12px}
+.ig-arrow.is-shown:not(:disabled){opacity:1}
+@media (hover: none){.ig-viewer-media .ig-arrow{display:flex}}
+
+.ig-viewer-info{flex:1 1 240px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.ig-viewer-kind{font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;background:#FFFFFF;color:#34364A}
+.ig-viewer-date{font-size:13px;color:#4A4C5C}
+.ig-viewer-caption{margin:4px 0 0;font-size:16px;line-height:1.6;color:#34364A;white-space:pre-line;overflow-wrap:anywhere;max-width:60ch}
+
+/* Keep the viewer within the window on short screens. */
+@media (min-width: 1200px){
+  .ig-viewer-media{max-height:calc(100dvh - 330px);width:auto;height:min(525px, calc(100dvh - 330px))}
+  .ig-viewer-media.is-reel{height:min(600px, calc(100dvh - 330px))}
+  .ig-viewer-media.is-wide{flex-basis:auto;height:auto;max-height:none;width:min(100%, calc((100dvh - 352px) * var(--r, 1.7778)))}
+}

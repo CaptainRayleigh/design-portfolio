@@ -1,0 +1,819 @@
+import { Fragment, useEffect, useRef, useState } from 'react';
+import type { KeyboardEvent } from 'react';
+import { Link } from 'react-router-dom';
+import { formatIST, useNow, useTitle } from '../lib/ist';
+import { POST_LIMIT, useInstagramFeed } from '../lib/instagram';
+import IgTile from '../components/IgTile';
+import FolderIcon from '../components/FolderIcon';
+import { FEATURED, FILTERS, SOCIALS, folderTiles } from '../data/whatElse';
+import { COVERS } from '../data/covers';
+import { scrollTabIntoView } from '../lib/scrollTabIntoView';
+import { useTabIndicator } from '../lib/useTabIndicator';
+import IgViewer from '../components/IgViewer';
+import './Desktop.css';
+
+/** data-props defaults: accent = #0059FF, wallpaper = Mono */
+const ACCENT = '#0059FF';
+const WALLPAPER: keyof typeof WALLS = 'Mono';
+
+const WALLS = {
+  Sunset: 'radial-gradient(900px 700px at 14% 8%, #E8692C 0%, rgba(232,105,44,0) 60%), radial-gradient(820px 700px at 92% 28%, #C6392A 0%, rgba(198,57,42,0) 58%), radial-gradient(1100px 820px at 50% 118%, #3E0F30 0%, rgba(62,15,48,0) 66%), #8C2434',
+  Dusk: 'radial-gradient(900px 620px at 12% 18%, #4C56D9 0%, rgba(76,86,217,0) 62%), radial-gradient(820px 640px at 88% 26%, #B04B8C 0%, rgba(176,75,140,0) 58%), radial-gradient(1000px 760px at 52% 112%, #0F1646 0%, rgba(15,22,70,0) 64%), #262B66',
+  Dawn: 'radial-gradient(900px 620px at 14% 16%, #FFD3A6 0%, rgba(255,211,166,0) 60%), radial-gradient(820px 640px at 86% 24%, #C3CCFF 0%, rgba(195,204,255,0) 58%), radial-gradient(1000px 760px at 50% 110%, #F3C2DA 0%, rgba(243,194,218,0) 62%), #EEF0FA',
+  Mono: 'radial-gradient(1000px 700px at 30% 20%, #34363F 0%, rgba(52,54,63,0) 60%), #17181D',
+};
+
+type Project = {
+  id: string; name: string; fullName?: string; color: string; color2: string; kind: string; ink: string;
+  role: string; date: string; year: string; desc: string; tags: string[]; href: string; page: string;
+};
+
+const PROJECTS: Project[] = [
+  { id: 'dzap', name: 'DZap', color: '#7B6CF6', color2: '#5A4BD6', kind: 'DeFi platform', ink: '#5446CF', role: 'Product Design Lead', date: 'Jan 2025 – Jun 2026', year: '2026', desc: 'Simplifying complex DeFi workflows — batch swaps, cross-chain bridging, Earn and AI agents — and building one consistent brand across product, marketing and motion.', tags: ['DeFi', 'Product design', 'Design system', 'Brand & motion'], href: 'https://adityaaurodipta.framer.website/projects/dzap', page: '/work/dzap' },
+  { id: 'buildbear', name: 'BuildBear', color: '#F2A93B', color2: '#D2861A', kind: 'Web3 developer SaaS', ink: '#A0600B', role: 'Product Designer', date: 'Mar 2023 – Aug 2024', year: '2024', desc: 'Testing infrastructure for Web3 developers, “the GitHub of Web3”. I made its sandboxes and CI/CD tooling clearer and more approachable through product UI and a design system built from scratch, plus landing pages, launches and campaign visuals.', tags: ['Web3 SaaS', 'Developer tools', 'Design system', 'Landing pages'], href: 'https://adityaaurodipta.framer.website/projects/buildbear', page: '/work/buildbear' },
+  { id: 'lms', name: 'LMS', fullName: 'Learning Management System', color: '#2BB3A3', color2: '#178F82', kind: 'SaaS case study', ink: '#0F7A6E', role: 'UX/UI Designer', date: 'Dec 2022', year: '2022', desc: 'A SaaS case study rethinking course management, content discovery and student engagement on online learning platforms.', tags: ['SaaS', 'Research', 'Information architecture', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-1', page: '/work/lms' },
+  { id: 'carpanda', name: 'Car Panda', color: '#F07263', color2: '#CF5143', kind: 'Mobile app case study', ink: '#B23A2C', role: 'UX/UI Designer', date: 'Nov 2022', year: '2022', desc: 'A second-hand car buy & sell app focused on easier search, clearer listings and trust between buyers and sellers.', tags: ['Mobile app', 'Research', 'Wireframing', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-2', page: '/work/carpanda' },
+];
+
+
+const EXPERIENCE = [
+  { role: 'Product Design Lead', co: 'DZap', dates: 'Jan 2025 — Jun 2026' },
+  { role: 'Product Designer', co: 'BuildBear', dates: 'Mar 2023 — Aug 2024' },
+  { role: 'Community Builder', co: 'Chapterr by get hired.design', dates: 'May 2023 — Feb 2026' },
+  { role: 'Junior Designer', co: 'Girlscript Gunupur', dates: 'Aug 2021 — Sep 2022' },
+  { role: 'Graphic Design Intern', co: 'Zaiko Tiffinboxes', dates: 'Aug — Sep 2021' },
+];
+
+/** What the taskbar search matches against, per desktop item. */
+const SEARCH_INDEX: Record<string, { title?: string; meta: string; keywords: string[] }> = {
+  ...Object.fromEntries(PROJECTS.map((p) => [p.id, {
+    title: p.fullName,
+    meta: 'Project folder · ' + p.kind,
+    keywords: [p.kind, p.role, p.desc, p.date, ...p.tags, 'project', 'case study', 'folder'],
+  }])),
+  extra: { meta: 'Folder · Motion pieces and visuals', keywords: ['Off the clock', 'Instagram', 'motion', 'visuals', 'reels', 'photos', 'carousels', 'videos', 'creative experiments', 'folder'] },
+  about: { meta: 'Text document · Bio and background', keywords: ['about', 'bio', 'product designer', 'design lead', 'Odisha', 'India', 'Biotechnology', 'GIET', 'resume', 'experience'] },
+  contact: { meta: 'Text document · Email, calendar and socials', keywords: ['contact', 'email', 'mail', 'Calendly', 'call', 'book', 'LinkedIn', 'X', 'Twitter', 'Instagram', 'Behance', 'hire'] },
+};
+
+const TOOLS = [{ name: 'Figma', pct: '98%' }, { name: 'Maze', pct: '90%' }, { name: 'Framer', pct: '80%' }];
+
+type State = {
+  openId: string | null; startOpen: boolean; back: string[]; fwd: string[]; filter: string;
+  anim: number; swap: number; origin: string; closing: boolean;
+};
+
+const isProj = (id: string | null) => ['dzap', 'buildbear', 'lms', 'carpanda'].indexOf(id as string) >= 0;
+
+/** Port of the Main.dc.html Component: the desktop portfolio. */
+export default function Desktop() {
+  useTitle('Aditya Aurodipta — Desktop portfolio');
+  useEffect(() => { window.scrollTo(0, 0); }, []);
+  const [now] = useNow();
+  const [state, setStateRaw] = useState<State>({ openId: 'about', startOpen: false, back: [], fwd: [], filter: 'All', anim: 0, swap: 0, origin: '50% 30%', closing: false });
+  // `st.current` mirrors this.state so handlers and timers read the latest values, as in the class.
+  const st = useRef(state);
+  const setState = (patch: Partial<State>) => { st.current = { ...st.current, ...patch }; setStateRaw(st.current); };
+  const closeT = useRef<number | undefined>(undefined);
+  useEffect(() => () => clearTimeout(closeT.current), []);
+
+  const nav = (id: string, origin?: string) => {
+    const s = st.current;
+    const cur = s.openId;
+    if (cur === id && !s.closing) { setState({ startOpen: false }); return; }
+    clearTimeout(closeT.current);
+    const back = (cur && cur !== id) ? s.back.concat([cur]) : s.back;
+    const swap = isProj(cur) && isProj(id) && !s.closing;
+    setState({ openId: id, back, fwd: [], startOpen: false, closing: false, anim: swap ? s.anim : s.anim + 1, swap: s.swap + 1, origin: swap ? s.origin : (origin || '50% 30%') });
+  };
+
+  const close = (origin?: string) => {
+    if (!st.current.openId || st.current.closing) return;
+    setState({ closing: true, origin: origin || '50% 40%' });
+    clearTimeout(closeT.current);
+    closeT.current = window.setTimeout(() => {
+      const o = st.current.openId;
+      setState({ openId: null, closing: false, back: o ? st.current.back.concat([o]) : st.current.back, fwd: [] });
+    }, 182); // matches the window close animation (Desktop.css)
+  };
+
+  // renderVals()
+  const accent = ACCENT;
+  const wp = WALLPAPER as string;
+  const light = wp === 'Dawn';
+  const openId = state.openId;
+  const open = (id: string, o?: string) => () => nav(id, o);
+
+  // desktop icons
+  const files = [
+    { id: 'about', name: 'About me.txt', color: accent },
+    { id: 'contact', name: 'Contact.txt', color: '#2BB3A3' },
+  ];
+  const all = PROJECTS.map((p) => ({ id: p.id, label: p.name, color: p.color, color2: p.color2, isFolder: true, isFile: false }))
+    .concat([{ id: 'extra', label: 'What else I do', color: '#E5679B', color2: '#C44A7E', isFolder: true, isFile: false }])
+    .concat(files.map((f) => ({ id: f.id, label: f.name, color: f.color, color2: f.color, isFolder: false, isFile: true })));
+  const icons = all.map((it, i) => {
+    const sel = it.id === openId;
+    return {
+      ...it,
+      open: open(it.id, '0% 20%'),
+      openBar: open(it.id, '50% 100%'),
+      bg: sel ? (light ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.18)') : 'transparent',
+      ring: sel ? (light ? 'rgba(21,22,28,0.18)' : 'rgba(255,255,255,0.35)') : 'transparent',
+      tbBg: sel ? 'rgba(255,255,255,0.16)' : 'transparent',
+      delay: (56 + i * 49) + 'ms',
+      barW: sel ? '18px' : '0px',
+    };
+  });
+
+  // explorer
+  const idx = PROJECTS.findIndex((p) => p.id === openId);
+  const found = idx >= 0 ? { ...PROJECTS[idx], name: PROJECTS[idx].fullName || PROJECTS[idx].name } : null;
+  const isExplorer = !!found;
+  const next = idx >= 0 ? PROJECTS[(idx + 1) % PROJECTS.length] : PROJECTS[0];
+  const prev = idx >= 0 ? PROJECTS[(idx - 1 + PROJECTS.length) % PROJECTS.length] : PROJECTS[PROJECTS.length - 1];
+  const tabs = PROJECTS.map((p) => { const a = p.id === openId; return { id: p.id, label: p.name, color: p.color, color2: p.color2, open: open(p.id), active: a, bg: a ? 'rgba(255,255,255,0.55)' : 'transparent', weight: a ? '600' : '500' }; });
+  const navTree = PROJECTS.map((p, i) => { const a = p.id === openId; return { delay: (140 + i * 49) + 'ms', label: p.fullName || p.name, color: p.color, color2: p.color2, open: open(p.id), current: (a ? 'page' : 'false') as 'page' | 'false', bg: a ? 'rgba(255,255,255,0.6)' : 'transparent', weight: a ? '600' : '500' }; });
+  const { back, fwd } = state;
+  const winTitle = openId === 'about' ? 'About me.txt' : openId === 'contact' ? 'Contact.txt' : openId === 'extra' ? 'What else I do' : '';
+  const winColor = openId === 'about' ? accent : openId === 'extra' ? '#E5679B' : '#2BB3A3';
+  const filter = state.filter;
+  // Latest Instagram posts once the folder has been opened; placeholders until a feed is configured.
+  const feed = useInstagramFeed(openId === 'extra');
+  const tiles = folderTiles(feed);
+  const feedLoading = feed.status === 'loading';
+  const filterKind = FILTERS.find((f) => f.label === filter)?.kind;
+  const extras = (feedLoading ? FEATURED : tiles)
+    .filter((x) => !filterKind || x.kind === filterKind)
+    .map((x, i) => ({ ...x, delay: (175 + i * 42) + 'ms' }));
+  const filters = FILTERS.map(({ label: f }) => { const a = f === filter; return { label: f, active: a, bg: a ? '#15161C' : '#FFFFFF', fg: a ? '#FFFFFF' : '#15161C', border: a ? '#15161C' : '#D6D8E4', pick: () => setState({ filter: f }) }; });
+  // Post opened inside the folder (index into the current filtered list), or null for the grid.
+  const [viewing, setViewing] = useState<number | null>(null);
+  const lastOpened = useRef<string | null>(null);
+  const viewerOpen = openId === 'extra' && viewing !== null && !!extras[viewing];
+  const openPost = (i: number) => { lastOpened.current = extras[i]?.key ?? null; setViewing(i); };
+  const closePost = () => {
+    setViewing(null);
+    // Return keyboard focus to the tile of the post that was open.
+    const key = lastOpened.current;
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(`[data-ig-key="${CSS.escape(key || '')}"] .ig-open`)?.focus());
+  };
+  // Leaving the folder or changing the filter returns to the grid.
+  useEffect(() => { setViewing(null); }, [openId, filter]);
+  const { time, date, shortDate } = formatIST(now);
+  const experience = EXPERIENCE.map((e, i) => ({ ...e, delay: (490 + i * 63) + 'ms', dot: i === 0 ? accent : '#9A9CB0', halo: i === 0 ? 'rgba(0,89,255,0.2)' : 'transparent' }));
+
+  const wall = (WALLS as Record<string, string>)[wp] || WALLS.Dusk;
+  const iconText = light ? '#15161C' : '#FFFFFF';
+  const iconShadow = light ? 'none' : '0 1px 2px rgba(40,6,16,0.6), 0 2px 14px rgba(40,6,16,0.45)';
+  const isAbout = openId === 'about';
+  const isContact = openId === 'contact';
+  const notExplorer = !isExplorer;
+  const showWindow = !!openId;
+  const noWindow = !openId;
+  const winMax = (isExplorer || openId === 'extra') ? '100%' : '780px';
+  const isExtra = openId === 'extra';
+  const closeWin = () => close('50% 100%');
+  const winAnim = state.closing ? 'winClose' : (state.anim % 2 ? 'winOpenB' : 'winOpenA');
+  const swapAnim = state.swap % 2 ? 'swapB' : 'swapA';
+  const winOrigin = state.origin;
+  const openRoot = open('dzap');
+  const proj = found || { name: '', role: '', date: '', kind: '', ink: '#34364A', tags: [] as string[], href: '#', page: '/work/dzap', desc: '' };
+  const nextName = next.fullName || next.name;
+  const nextProj = open(next.id);
+  const prevName = prev.fullName || prev.name;
+  const prevProj = open(prev.id);
+  const noBack = back.length === 0;
+  const noFwd = fwd.length === 0;
+  const backOp = back.length ? '1' : '0.35';
+  const fwdOp = fwd.length ? '1' : '0.35';
+  const goBack = () => {
+    const s = st.current; const b = s.back; if (!b.length) return;
+    const p = b[b.length - 1];
+    setState({ openId: p, back: b.slice(0, -1), fwd: [s.openId as string].concat(s.fwd), closing: false, anim: (isProj(p) && isProj(s.openId)) ? s.anim : s.anim + 1, swap: s.swap + 1 });
+  };
+  const goFwd = () => {
+    const s = st.current; const f = s.fwd; if (!f.length) return;
+    const nx = f[0];
+    setState({ openId: nx, fwd: f.slice(1), back: s.back.concat([s.openId as string]), closing: false, anim: (isProj(nx) && isProj(s.openId)) ? s.anim : s.anim + 1, swap: s.swap + 1 });
+  };
+  const startOpen = state.startOpen;
+  const startBg = startOpen ? 'rgba(255,255,255,0.16)' : 'transparent';
+  const toggleStart = () => { setSearchOpen(false); setState({ startOpen: !st.current.startOpen }); };
+  const tools = TOOLS;
+
+  // On narrow screens the folder's tab strip scrolls sideways: keep the open project's tab in view.
+  // Jump instantly when the folder opens; glide when switching between projects inside it.
+  const folderTabs = useRef<HTMLDivElement | null>(null);
+  const prevOpen = useRef<string | null>(null);
+  const folderInd = useTabIndicator(folderTabs, openId);
+  useEffect(() => {
+    scrollTabIntoView(folderTabs.current, isProj(prevOpen.current));
+    prevOpen.current = openId;
+  }, [openId]);
+
+  // ---- Taskbar search ----
+  const [query, setQuery] = useState('');
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [activeIdx, setActiveIdx] = useState(0);
+  const searchInput = useRef<HTMLInputElement | null>(null);
+  const q = query.trim().toLowerCase();
+  const results = q ? icons
+    .map((it) => {
+      const entry = SEARCH_INDEX[it.id];
+      const name = it.label.toLowerCase();
+      const full = (entry.title || '').toLowerCase();
+      // Rank: name starts with query > name contains it > any other detail contains it.
+      const rank = name.startsWith(q) || full.startsWith(q) ? 0
+        : name.includes(q) || full.includes(q) ? 1
+        : q.length >= 2 && entry.keywords.some((k) => k.toLowerCase().includes(q)) ? 2 : -1;
+      return { ...it, rank, meta: entry.meta, title: entry.title || it.label };
+    })
+    .filter((r) => r.rank >= 0)
+    .sort((a, b) => a.rank - b.rank) : [];
+  const showResults = searchOpen && q.length > 0;
+  const activeResult = results[Math.min(activeIdx, results.length - 1)];
+  const openResult = (id: string) => {
+    nav(id, '50% 100%');
+    setQuery('');
+    setSearchOpen(false);
+    searchInput.current?.blur();
+  };
+  const onSearchKey = (e: KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'ArrowDown' && results.length) { e.preventDefault(); setActiveIdx((i) => (i + 1) % results.length); }
+    else if (e.key === 'ArrowUp' && results.length) { e.preventDefault(); setActiveIdx((i) => (i - 1 + results.length) % results.length); }
+    else if (e.key === 'Enter' && activeResult) { e.preventDefault(); openResult(activeResult.id); }
+    else if (e.key === 'Escape') { setQuery(''); setSearchOpen(false); }
+  };
+
+  return (
+    <div className="page-desktop grain desk-screen" style={{ position: "relative", display: "flex", flexDirection: "column", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", color: "#15161C", background: wall, overflow: "hidden" }}>
+      <div className="desk-area" style={{ flex: "1 1 auto", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "28px", padding: "28px 28px 32px", boxSizing: "border-box" }}>
+        <nav aria-label="Desktop" className="desk-icons" style={{ flex: "0 0 216px", maxWidth: "100%", display: "flex", flexWrap: "wrap", alignContent: "flex-start", gap: "8px" }}>
+          {icons.map((item, i) => (
+            <Fragment key={i}>
+              <button type="button" className="a-pop wiggle" onClick={item.open} aria-label={`Open ${item.label}`} style={{ "--d": item.delay, width: "100px", minHeight: "104px", padding: "10px 6px 8px", borderRadius: "10px", border: `1px solid ${item.ring}`, background: item.bg, color: iconText, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
+                {item.isFolder && (
+                  <>
+                    <svg width="52" height="44" viewBox="0 0 52 44" aria-hidden="true">
+                      <path d="M2 7a5 5 0 0 1 5-5h13l5 5h20a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={item.color2} />
+                      <path d="M2 15a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={item.color} />
+                      <path d="M10 34h14" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="2.5" strokeLinecap="round" />
+                    </svg>
+                  </>
+                )}
+                {item.isFile && (
+                  <>
+                    <svg width="44" height="48" viewBox="0 0 44 48" aria-hidden="true">
+                      <path d="M6 2h22l12 12v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF" />
+                      <path d="M28 2v12h12" fill="#D9DCEA" />
+                      <path d="M10 22h20M10 28h24M10 34h16" stroke={item.color} strokeWidth="2.5" strokeLinecap="round" />
+                    </svg>
+                  </>
+                )}
+                <span style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.25", textAlign: "center", padding: "3px 9px", borderRadius: "999px", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)", textShadow: iconShadow }}>{item.label}</span>
+              </button>
+            </Fragment>
+          ))}
+        </nav>
+        <main className="desk-main" style={{ flex: "999 1 560px", minWidth: "0", display: "flex", justifyContent: "center" }}>
+          {noWindow && (
+            <>
+              <div className="a-up float desk-hello" style={{ marginTop: "120px", textAlign: "center", color: iconText, display: "flex", flexDirection: "column", gap: "10px", alignItems: "center" }}>
+                <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "40px", fontWeight: "600", letterSpacing: "-0.02em", textShadow: iconShadow }}>Aditya Aurodipta</span>
+                <span style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontStyle: "italic", fontWeight: "400", fontSize: "28px", lineHeight: "1.2", letterSpacing: "-0.01em", textShadow: iconShadow }}>A little desktop. A lot of design</span>
+              </div>
+            </>
+          )}
+          {showWindow && (
+            <>
+              <section aria-label={winTitle} className={`glass win ${winAnim}`} style={{ transformOrigin: winOrigin, width: "100%", maxWidth: winMax, borderRadius: "20px", overflow: "hidden", background: "linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))" }}>
+                {notExplorer && (
+                  <>
+                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "0 0 0 16px", height: "44px", background: "rgba(255,255,255,0.2)", borderBottom: "1px solid rgba(255,255,255,0.4)" }}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: "0" }}>
+                        <span aria-hidden="true" style={{ width: "14px", height: "12px", borderRadius: "3px", background: winColor }} />
+                        <span style={{ fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{winTitle}</span>
+                      </div>
+                      <div style={{ display: "flex", height: "100%" }}>
+                        <button type="button" aria-label="Minimise window" onClick={closeWin} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+                            <path d="M1 6h10" stroke="currentColor" strokeWidth="1.3" />
+                          </svg>
+                        </button>
+                        <button type="button" aria-label="Maximise window" style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "default", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+                            <rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                          </svg>
+                        </button>
+                        <button type="button" aria-label="Close window" onClick={closeWin} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+                            <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" strokeWidth="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                  </>
+                )}
+                {isExplorer && (
+                  <>
+                    <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "8px", height: "44px", paddingLeft: "8px", background: "rgba(255,255,255,0.14)" }}>
+                      <div ref={folderTabs} role="tablist" aria-label="Open folders" className="ex-tabs tab-row" style={{ display: "flex", alignItems: "flex-end", gap: "2px", minWidth: "0", height: "100%", overflow: "hidden" }}>
+                        <span aria-hidden="true" className="tab-ind" style={{ ...folderInd, borderRadius: "8px 8px 0 0", background: "rgba(255,255,255,0.55)" }} />
+                        {tabs.map((tab, i) => (
+                          <Fragment key={i}>
+                            <button type="button" role="tab" className="press" aria-selected={tab.active} onClick={tab.open} style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", padding: "0 14px", border: "0", borderRadius: "8px 8px 0 0", background: "transparent", color: "#15161C", fontSize: "13px", fontWeight: tab.weight, cursor: "pointer", whiteSpace: "nowrap", maxWidth: "160px", flexShrink: "0" }}>
+                              <FolderIcon color={tab.color} color2={tab.color2} open={tab.active} />
+                              <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>{tab.label}</span>
+                            </button>
+                          </Fragment>
+                        ))}
+                      </div>
+                      <div style={{ display: "flex", height: "100%" }}>
+                        <button type="button" aria-label="Minimise window" onClick={closeWin} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+                            <path d="M1 6h10" stroke="currentColor" strokeWidth="1.3" />
+                          </svg>
+                        </button>
+                        <button type="button" aria-label="Maximise window" style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "default", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+                            <rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+                          </svg>
+                        </button>
+                        <button type="button" aria-label="Close window" onClick={closeWin} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+                            <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" strokeWidth="1.3" />
+                          </svg>
+                        </button>
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 6px", padding: "8px 12px", background: "rgba(255,255,255,0.3)", borderBottom: "1px solid rgba(255,255,255,0.4)" }}>
+                      <button type="button" aria-label="Back" onClick={goBack} disabled={noBack} style={{ width: "36px", height: "36px", border: "0", borderRadius: "6px", background: "transparent", color: "#15161C", opacity: backOp, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M19 12H5M11 6l-6 6 6 6" />
+                        </svg>
+                      </button>
+                      <button type="button" aria-label="Forward" onClick={goFwd} disabled={noFwd} style={{ width: "36px", height: "36px", border: "0", borderRadius: "6px", background: "transparent", color: "#15161C", opacity: fwdOp, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </button>
+                      <div style={{ flex: "1 1 260px", minWidth: "0", display: "flex", alignItems: "center", gap: "4px", height: "36px", padding: "0 12px", borderRadius: "999px", background: "rgba(255,255,255,0.55)", border: "1px solid rgba(255,255,255,0.7)", fontSize: "13px", color: "#34364A", overflow: "hidden", whiteSpace: "nowrap" }}>
+                        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34364A" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="3" y="4" width="18" height="12" rx="2" />
+                          <path d="M8 20h8M12 16v4" />
+                        </svg>
+                        <span style={{ padding: "0 4px" }}>This PC</span>
+                        <span aria-hidden="true" style={{ color: "#8A8DA3" }}>›</span>
+                        <span style={{ padding: "0 6px" }}>Projects</span>
+                        <span aria-hidden="true" style={{ color: "#8A8DA3" }}>›</span>
+                        <span style={{ padding: "0 6px", fontWeight: "600", color: "#15161C" }}>{proj.name}</span>
+                      </div>
+                    </div>
+                  </>
+                )}
+                {isAbout && (
+                  <>
+                    <div className="win-body" style={{ padding: "clamp(28px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: "24px" }}>
+                      <div className="a-up" style={{ "--d": "210ms", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "18px" }}>
+                        <img src="/assets/avatar.webp" alt="Aditya Aurodipta" width="84" height="84" style={{ width: "84px", height: "84px", borderRadius: "50%", flexShrink: "0", objectFit: "cover", display: "block" }} />
+                        <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
+                          <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "600" }}>Aditya Aurodipta</span>
+                          <span style={{ fontSize: "15px", color: "#4A4C5C" }}>Product Designer & Design Lead · Odisha, India</span>
+                        </div>
+                      </div>
+                      <h1 className="a-up" style={{ "--d": "273ms", margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "600", fontSize: "clamp(36px, 4.6vw, 60px)", lineHeight: "1", letterSpacing: "-0.035em" }}>
+                        I make complex products feel{" "}
+                        <span style={{ color: accent }}>simple</span>
+                        .
+                      </h1>
+                      <p className="a-up" style={{ "--d": "336ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "620px" }}>Product designer with 3+ years across complex product experiences, AI workflows and scalable design systems. I work where UX strategy, interaction design and visual craft meet, most recently leading product design at DZap.</p>
+                      <p className="a-up" style={{ "--d": "399ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "620px" }}>I studied Biotechnology (B.Tech, GIET University), and that analytical, systematic way of thinking still shapes how I break problems down.</p>
+                      <div className="a-up" style={{ "--d": "462ms", display: "flex", flexWrap: "wrap", gap: "10px", paddingTop: "4px" }}>
+                        <button type="button" className="press" onClick={openRoot} style={{ minHeight: "46px", padding: "0 22px", borderRadius: "8px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>Open projects</button>
+                        <a href="https://calendly.com/workwith-adiiityaa/30min" style={{ display: "inline-flex", alignItems: "center", minHeight: "46px", padding: "0 22px", boxSizing: "border-box", borderRadius: "8px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
+                      </div>
+                    </div>
+                  </>
+                )}
+                {isExplorer && (
+                  <>
+                    <div className="win-body" style={{ display: "flex", flexWrap: "wrap", background: "transparent" }}>
+                      <nav aria-label="Projects" className="ex-nav" style={{ flex: "0 1 200px", maxWidth: "100%", padding: "14px 10px", boxSizing: "border-box", borderRight: "1px solid rgba(255,255,255,0.4)", background: "rgba(255,255,255,0.16)", display: "flex", flexDirection: "column", gap: "2px" }}>
+                        <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.06em", color: "#4A4C5C", padding: "4px 10px 8px" }}>PROJECTS</span>
+                        {navTree.map((n, i) => (
+                          <Fragment key={i}>
+                            <button type="button" className="a-left wiggle" onClick={n.open} aria-current={n.current} style={{ "--d": n.delay, transition: "background-color 140ms ease", display: "flex", alignItems: "center", gap: "10px", minHeight: "40px", padding: "0 10px", border: "0", borderRadius: "6px", background: n.bg, color: "#15161C", fontSize: "14px", fontWeight: n.weight, textAlign: "left", cursor: "pointer" }}>
+                              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48">
+                                <path d="M3 10a4 4 0 0 1 4-4h12l4 4h18a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill={n.color2} />
+                                <path d="M3 17a3 3 0 0 1 3-3h36a3 3 0 0 1 3 3v19a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill={n.color} />
+                              </svg>
+                              <span style={{ minWidth: "0", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{n.label}</span>
+                            </button>
+                          </Fragment>
+                        ))}
+                      </nav>
+                      <article className={swapAnim} style={{ flex: "999 1 380px", minWidth: "0", padding: "clamp(20px, 3vw, 32px)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "22px" }}>
+                        {COVERS[openId as string] ? (
+                          <img className="a-up" src={COVERS[openId as string]} alt={proj.name + ' cover'} width="1920" height="1440" style={{ "--d": "175ms", display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "12px", background: "#E9EAF2" }} />
+                        ) : (
+                        <div className="ph a-up" style={{ "--d": "175ms", aspectRatio: "16 / 9", borderRadius: "12px", display: "flex", alignItems: "flex-end", padding: "14px", boxSizing: "border-box" }}>
+                          <span style={{ fontSize: "12px", fontWeight: "500", color: "#4A4C5C", background: "#FFFFFF", padding: "5px 10px", borderRadius: "999px" }}>{proj.name} cover image</span>
+                        </div>
+                        )}
+                        <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
+                          <span style={{ fontSize: "13px", fontWeight: "600", color: proj.ink, letterSpacing: "0.04em", textTransform: "uppercase" }}>{proj.kind}</span>
+                          <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.025em" }}>{proj.name}</h2>
+                          <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "640px" }}>{proj.desc}</p>
+                        </div>
+                        <div className="a-up" style={{ "--d": "315ms", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "1px", background: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.6)", borderRadius: "14px", overflow: "hidden" }}>
+                          <div style={{ background: "rgba(255,255,255,0.42)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px" }}>
+                            <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Role</span>
+                            <span style={{ fontSize: "15px", fontWeight: "600" }}>{proj.role}</span>
+                          </div>
+                          <div style={{ background: "rgba(255,255,255,0.42)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px" }}>
+                            <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Timeline</span>
+                            <span style={{ fontSize: "15px", fontWeight: "600" }}>{proj.date}</span>
+                          </div>
+                          <div style={{ background: "rgba(255,255,255,0.42)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px" }}>
+                            <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Type</span>
+                            <span style={{ fontSize: "15px", fontWeight: "600" }}>{proj.kind}</span>
+                          </div>
+                        </div>
+                        <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                          {proj.tags.map((t, i) => (
+                            <Fragment key={i}>
+                              <span style={{ fontSize: "13px", fontWeight: "500", padding: "6px 12px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.75)", background: "rgba(255,255,255,0.55)", color: "#34364A" }}>{t}</span>
+                            </Fragment>
+                          ))}
+                        </div>
+                        <div className="ex-actions" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", paddingTop: "6px" }}>
+                          <Link to={proj.page} className="press ex-read" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "46px", padding: "0 22px", boxSizing: "border-box", borderRadius: "8px", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>
+                            Read the full case study{" "}
+                            <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M7 17 17 7M9 7h8v8" />
+                            </svg>
+                          </Link>
+                          <div className="ex-steps" style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                            <button type="button" className="press" onClick={prevProj} style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "46px", padding: "0 18px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.75)", background: "rgba(255,255,255,0.5)", color: "#15161C", fontSize: "14px", fontWeight: "600", cursor: "pointer" }}>
+                              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M19 12H5M11 6l-6 6 6 6" />
+                              </svg>
+                              {/* the name is its own flex item in the design render, so the 8px gap follows "Previous:" */}
+                              Previous: <span className="ex-step-name">{prevName}</span>
+                            </button>
+                            <button type="button" className="press" onClick={nextProj} style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "46px", padding: "0 18px", borderRadius: "999px", border: "1px solid rgba(255,255,255,0.75)", background: "rgba(255,255,255,0.5)", color: "#15161C", fontSize: "14px", fontWeight: "600", cursor: "pointer" }}>
+                              Next: <span className="ex-step-name">{nextName}</span>{" "}
+                              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M5 12h14M13 6l6 6-6 6" />
+                              </svg>
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    </div>
+                  </>
+                )}
+                {isExtra && (
+                  <>
+                    <div className="win-body" style={{ padding: "clamp(24px, 3.4vw, 40px)", display: "flex", flexDirection: "column", gap: "24px", background: "transparent" }}>
+                      <div className="a-up" style={{ "--d": "175ms", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-end", gap: "16px" }}>
+                        <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxWidth: "560px" }}>
+                          <span style={{ fontSize: "13px", fontWeight: "600", letterSpacing: "0.04em", textTransform: "uppercase", color: "#B8336A" }}>Off the clock</span>
+                          <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.025em" }}>What else I do</h2>
+                          <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#34364A" }}>Motion pieces, visuals and creative experiments I share on Instagram.</p>
+                        </div>
+                        <a href="https://www.instagram.com/theidlewireframer/" className="press" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 18px", boxSizing: "border-box", borderRadius: "8px", background: "#15161C", color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
+                          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <rect x="3" y="3" width="18" height="18" rx="5" />
+                            <circle cx="12" cy="12" r="4" />
+                            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                          </svg>
+                          @theidlewireframer
+                        </a>
+                      </div>
+                      {viewerOpen ? (
+                        <IgViewer posts={extras} index={viewing as number} onIndex={(i) => { lastOpened.current = extras[i]?.key ?? null; setViewing(i); }} onClose={closePost} />
+                      ) : (
+                      <>
+                      <div role="group" aria-label="Filter" className="a-up ig-filters" style={{ "--d": "245ms", display: "flex", flexWrap: "wrap", gap: "6px" }}>
+                        {filters.map((f, i) => (
+                          <Fragment key={i}>
+                            <button type="button" className="press" onClick={f.pick} aria-pressed={f.active} style={{ minHeight: "36px", padding: "0 16px", borderRadius: "999px", border: `1px solid ${f.border}`, background: f.bg, color: f.fg, fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>{f.label}</button>
+                          </Fragment>
+                        ))}
+                      </div>
+                      <div aria-busy={feedLoading} className="ig-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(150px, 1fr))", gap: "14px" }}>
+                        {feedLoading && Array.from({ length: POST_LIMIT }, (_, i) => (
+                          <div key={'sk' + i} aria-hidden="true" className="ig-skeleton" style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "6px" }}>
+                            <div className="ph" style={{ aspectRatio: "4 / 5", borderRadius: "8px" }} />
+                            <span style={{ height: "16px", width: "60%", borderRadius: "4px", background: "rgba(255,255,255,0.5)" }} />
+                          </div>
+                        ))}
+                        {extras.map((x, i) => (
+                          <div key={x.key} data-ig-key={x.key} style={{ display: "contents" }}>
+                            <IgTile kind={x.kind} label={x.label} delay={x.delay} image={x.image} alt={x.alt} slides={x.slides} onOpen={() => openPost(i)} />
+                          </div>
+                        ))}
+                      </div>
+                      </>
+                      )}
+                    </div>
+                  </>
+                )}
+                {isContact && (
+                  <>
+                    <div className="win-body" style={{ padding: "clamp(28px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: "22px" }}>
+                      <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "600", fontSize: "clamp(32px, 4vw, 48px)", lineHeight: "1.05", letterSpacing: "-0.03em" }}>
+                        Bring the complexity. I’ll bring the{" "}
+                        <span className="hl" style={{ color: accent }}>clarity</span>
+                        .
+                      </h2>
+                      <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#34364A" }}>Starting a project or need a design consult? Send an email or grab 30 minutes on my calendar.</p>
+                      <div style={{ display: "flex", flexDirection: "column", border: "1px solid rgba(255,255,255,0.6)", borderRadius: "16px", overflow: "hidden", background: "rgba(255,255,255,0.42)" }}>
+                        <a href="mailto:workwith.adiiityaa@gmail.com" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
+                          <span style={{ fontWeight: "600" }}>Email</span>
+                          <span style={{ color: "#34364A" }}>workwith.adiiityaa@gmail.com</span>
+                        </a>
+                        <a href="https://calendly.com/workwith-adiiityaa/30min" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
+                          <span style={{ fontWeight: "600" }}>Calendly</span>
+                          <span style={{ color: "#34364A" }}>30-min intro call ↗</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/adityaaurodipta" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
+                          <span style={{ fontWeight: "600" }}>LinkedIn</span>
+                          <span style={{ color: "#34364A" }}>/in/adityaaurodipta ↗</span>
+                        </a>
+                        <a href="https://x.com/onchainadi" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
+                          <span style={{ fontWeight: "600" }}>X</span>
+                          <span style={{ color: "#34364A" }}>@onchainadi ↗</span>
+                        </a>
+                        <a href="https://www.instagram.com/theidlewireframer/" className="cr" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }}>
+                          <span style={{ fontWeight: "600" }}>Instagram</span>
+                          <span style={{ color: "#34364A" }}>@theidlewireframer ↗</span>
+                        </a>
+                        <a href="https://www.behance.net/adityaaurodipta" className="cr" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }}>
+                          <span style={{ fontWeight: "600" }}>Behance</span>
+                          <span style={{ color: "#34364A" }}>/adityaaurodipta ↗</span>
+                        </a>
+                      </div>
+                    </div>
+                  </>
+                )}
+              </section>
+            </>
+          )}
+        </main>
+        <aside aria-label="Widgets" className="desk-widgets" style={{ flex: "1 1 300px", maxWidth: "340px", display: "flex", flexDirection: "column", gap: "14px" }}>
+          <div className="a-right lift glass" style={{ "--d": "259ms", padding: "20px 22px", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))", display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "12px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+              <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "44px", fontWeight: "600", letterSpacing: "-0.03em", lineHeight: "1" }}>{time}</span>
+              <span style={{ fontSize: "14px", color: "#34364A" }}>{date}</span>
+            </div>
+            <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "2px", textAlign: "right" }}>
+              <span style={{ fontSize: "14px", fontWeight: "600" }}>Odisha, India</span>
+              <span style={{ fontSize: "13px", color: "#4A4C5C" }}>IST · UTC+5:30</span>
+            </div>
+          </div>
+          <div className="a-right lift glass" style={{ "--d": "343ms", padding: "20px 22px", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))", display: "flex", flexDirection: "column", gap: "14px", opacity: "1" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <span style={{ fontSize: "14px", fontWeight: "700" }}>Experience</span>
+              <span style={{ fontSize: "12px", fontWeight: "600", color: "#34364A", padding: "4px 8px", borderRadius: "6px", background: "#ECEDF5" }}>3+ yrs</span>
+            </div>
+            <ol style={{ listStyle: "none", margin: "0", padding: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
+              {experience.map((e, i) => (
+                <Fragment key={i}>
+                  <li className="a-left" style={{ "--d": e.delay, display: "flex", gap: "12px" }}>
+                    <span aria-hidden="true" style={{ width: "10px", height: "10px", marginTop: "5px", borderRadius: "50%", flexShrink: "0", background: e.dot, boxShadow: `0 0 0 3px ${e.halo}` }} />
+                    <div style={{ display: "flex", flexDirection: "column", gap: "1px", minWidth: "0" }}>
+                      <span style={{ fontSize: "14px", fontWeight: "600" }}>{e.role}</span>
+                      <span style={{ fontSize: "13px", color: "#34364A" }}>{e.co}</span>
+                      <span style={{ fontSize: "12px", color: "#4A4C5C" }}>{e.dates}</span>
+                    </div>
+                  </li>
+                </Fragment>
+              ))}
+            </ol>
+          </div>
+          <div className="a-right lift glass" style={{ "--d": "427ms", padding: "20px 22px", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))", display: "flex", flexDirection: "column", gap: "14px" }}>
+            <span style={{ fontSize: "14px", fontWeight: "700" }}>Tools</span>
+            {tools.map((tl, i) => (
+              <Fragment key={i}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "13px" }}>
+                    <span style={{ fontWeight: "600" }}>{tl.name}</span>
+                    <span style={{ color: "#34364A" }}>{tl.pct}</span>
+                  </div>
+                  <div style={{ height: "6px", borderRadius: "999px", overflow: "hidden", backgroundColor: "#ffffff" }}>
+                    <div className="a-grow" style={{ height: "100%", width: tl.pct, borderRadius: "999px", background: accent }} />
+                  </div>
+                </div>
+              </Fragment>
+            ))}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", paddingTop: "2px" }}>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Photoshop</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Jitter</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Illustrator</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Lightroom</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>DaVinci Resolve</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Claude</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>ChatGPT</span>
+            </div>
+          </div>
+          <div className="a-right lift glass" style={{ "--d": "511ms", padding: "20px 22px", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))", display: "flex", flexDirection: "column", gap: "12px" }}>
+            <span style={{ fontSize: "14px", fontWeight: "700" }}>Expertise</span>
+            {/* Ordered the way a project flows: research → framing → structure → testing → craft. */}
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "6px" }}>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>User research</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Problem framing</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Information architecture</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Interaction design</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Usability testing</span>
+              <span style={{ fontSize: "12px", fontWeight: "500", padding: "5px 10px", borderRadius: "6px", background: "#ECEDF5", color: "#34364A" }}>Design systems</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+      {startOpen && (
+        <>
+          <div role="dialog" aria-label="Start menu" style={{ position: "absolute", left: "0", right: "0", bottom: "68px", display: "flex", justifyContent: "center", pointerEvents: "none", zIndex: "5" }}>
+            <div className="a-pop glass" style={{ pointerEvents: "auto", width: "min(600px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden", zIndex: "5" }}>
+              <div style={{ padding: "24px 28px", display: "flex", flexDirection: "column", gap: "16px" }}>
+                <span style={{ fontSize: "14px", fontWeight: "700" }}>Pinned</span>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: "6px" }}>
+                  {icons.map((s, i) => (
+                    <Fragment key={i}>
+                      <button type="button" className="a-up wiggle" onClick={s.openBar} style={{ "--d": s.delay, minHeight: "84px", padding: "10px 6px", border: "0", borderRadius: "8px", background: "transparent", color: "#15161C", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+                        {s.isFolder ? (
+                          <svg width="40" height="34" viewBox="0 0 52 44" aria-hidden="true">
+                            <path d="M2 7a5 5 0 0 1 5-5h13l5 5h20a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={s.color2} />
+                            <path d="M2 15a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={s.color} />
+                            <path d="M10 34h14" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="2.5" strokeLinecap="round" />
+                          </svg>
+                        ) : (
+                          <svg width="32" height="35" viewBox="0 0 44 48" aria-hidden="true">
+                            <path d="M6 2h22l12 12v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF" stroke="#C9CBD9" strokeWidth="1.5" />
+                            <path d="M28 2v12h12" fill="#D9DCEA" />
+                            <path d="M10 22h20M10 28h24M10 34h16" stroke={s.color} strokeWidth="2.5" strokeLinecap="round" />
+                          </svg>
+                        )}
+                        <span style={{ fontSize: "13px", fontWeight: "500", textAlign: "center" }}>{s.label}</span>
+                      </button>
+                    </Fragment>
+                  ))}
+                </div>
+              </div>
+              {/* Social links live here when the taskbar is too narrow to show them (see Desktop.css). */}
+              <div className="start-socials" aria-label="Social links" role="group">
+                {SOCIALS.map((x) => (
+                  <a key={x.label} href={x.href} className="press" aria-label={x.label} title={x.label}>
+                    <img src={x.icon} alt="" width="28" height="28" />
+                  </a>
+                ))}
+              </div>
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px", padding: "14px 28px", background: "rgba(255,255,255,0.18)", borderTop: "1px solid rgba(255,255,255,0.4)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                  <span aria-hidden="true" style={{ width: "36px", height: "36px", borderRadius: "50%", background: "#15161C", color: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Space Grotesk', sans-serif", fontSize: "13px", fontWeight: "700" }}>AA</span>
+                  <div style={{ display: "flex", flexDirection: "column" }}>
+                    <span style={{ fontSize: "14px", fontWeight: "600" }}>Aditya Aurodipta</span>
+                    <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Product Designer</span>
+                  </div>
+                </div>
+                <a href="https://calendly.com/workwith-adiiityaa/30min" className="press" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", boxSizing: "border-box", borderRadius: "8px", background: accent, color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>Book a call</a>
+              </div>
+            </div>
+          </div>
+        </>
+      )}
+      {showResults && (
+        <div style={{ position: "absolute", left: "0", right: "0", bottom: "68px", display: "flex", justifyContent: "center", pointerEvents: "none", zIndex: "5" }}>
+          <div className="a-pop glass" style={{ pointerEvents: "auto", width: "min(480px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden" }}>
+            <div style={{ padding: "18px 14px 14px", display: "flex", flexDirection: "column", gap: "10px" }}>
+              <span style={{ fontSize: "14px", fontWeight: "700", padding: "0 10px" }}>{results.length ? 'Results' : 'No results'}</span>
+              {results.length > 0 ? (
+                <ul id="taskbar-search-results" role="listbox" aria-label="Search results" className="sr-list">
+                  {results.map((r) => {
+                    const active = r.id === activeResult?.id;
+                    return (
+                      <li
+                        key={r.id}
+                        id={'search-opt-' + r.id}
+                        role="option"
+                        aria-selected={active}
+                        className={'sr-opt' + (active ? ' is-active' : '')}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onMouseEnter={() => setActiveIdx(results.indexOf(r))}
+                        onClick={() => openResult(r.id)}
+                      >
+                        {r.isFolder ? (
+                          <svg width="28" height="24" viewBox="0 0 52 44" aria-hidden="true">
+                            <path d="M2 7a5 5 0 0 1 5-5h13l5 5h20a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={r.color2} />
+                            <path d="M2 15a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={r.color} />
+                          </svg>
+                        ) : (
+                          <svg width="28" height="26" viewBox="0 0 44 48" aria-hidden="true">
+                            <path d="M6 2h22l12 12v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF" stroke="#C9CBD9" strokeWidth="1.5" />
+                            <path d="M28 2v12h12" fill="#D9DCEA" />
+                            <path d="M10 22h20M10 28h24M10 34h16" stroke={r.color} strokeWidth="2.5" strokeLinecap="round" />
+                          </svg>
+                        )}
+                        <span className="sr-text">
+                          <span className="sr-name">{r.title}</span>
+                          <span className="sr-meta">{r.meta}</span>
+                        </span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ) : (
+                <p id="taskbar-search-results" role="status" className="sr-empty">Nothing matches “{query.trim()}”. Try a project name like DZap, or a topic like design systems.</p>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+      <footer className="a-bar taskbar" style={{ "--d": "70ms", position: "relative", zIndex: "6", borderLeft: "0", borderRight: "0", borderBottom: "0", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 16px", minHeight: "60px", padding: "6px 14px", boxSizing: "border-box", background: "transparent", color: "#FFFFFF" }}>
+        <div className="tb-location" style={{ flex: "1 1 160px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13px" }}>
+          <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+            <circle cx="12" cy="9.5" r="2.5" />
+          </svg>
+          <div style={{ display: "flex", flexDirection: "column", lineHeight: "1.25" }}>
+            <span style={{ fontWeight: "600" }}>Odisha, India</span>
+            <span style={{ color: "rgba(255,255,255,0.7)", fontSize: "12px" }}>Available for projects</span>
+          </div>
+        </div>
+        <div className="tb-center" style={{ flex: "0 1 auto", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "4px" }}>
+          <button type="button" className="press tb-start" onClick={toggleStart} aria-label="Start" aria-expanded={startOpen} style={{ width: "44px", height: "44px", border: "0", borderRadius: "8px", background: startBg, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <span aria-hidden="true" style={{ width: "26px", height: "26px", borderRadius: "7px", background: "#FFFFFF", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: "700" }}>AA</span>
+          </button>
+          <label className="tb-search" style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", padding: "0 14px", margin: "0 4px", borderRadius: "999px", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)", fontSize: "13px", color: "rgba(255,255,255,0.7)" }}>
+            <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+            <span style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>Search projects</span>
+            <input
+              ref={searchInput}
+              type="search"
+              placeholder="Search Aditya’s work"
+              role="combobox"
+              aria-expanded={showResults}
+              aria-controls="taskbar-search-results"
+              aria-autocomplete="list"
+              aria-activedescendant={showResults && activeResult ? 'search-opt-' + activeResult.id : undefined}
+              value={query}
+              onChange={(e) => { setQuery(e.target.value); setActiveIdx(0); setSearchOpen(true); }}
+              onFocus={() => { setSearchOpen(true); if (st.current.startOpen) setState({ startOpen: false }); }}
+              onBlur={() => setSearchOpen(false)}
+              onKeyDown={onSearchKey}
+              style={{ border: "0", outline: "none", background: "transparent", width: "160px", font: "inherit", color: "#FFFFFF" }}
+            />
+          </label>
+          {icons.map((tb, i) => (
+            <Fragment key={i}>
+              <button type="button" className="press tb-app" onClick={tb.openBar} aria-label={tb.label} title={tb.label} style={{ position: "relative", width: "44px", height: "44px", border: "0", borderRadius: "8px", background: tb.tbBg, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                {tb.isFolder && (
+                  <>
+                    <svg width="28" height="24" viewBox="0 0 52 44" aria-hidden="true">
+                      <path d="M2 7a5 5 0 0 1 5-5h13l5 5h20a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={tb.color2} />
+                      <path d="M2 15a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={tb.color} />
+                      <path d="M10 34h14" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="2.5" strokeLinecap="round" />
+                    </svg>
+                  </>
+                )}
+                {tb.isFile && (
+                  <>
+                    <svg width="24" height="26" viewBox="0 0 44 48" aria-hidden="true">
+                      <path d="M6 2h22l12 12v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF" stroke="#C9CBD9" strokeWidth="1.5" />
+                      <path d="M28 2v12h12" fill="#D9DCEA" />
+                      <path d="M10 22h20M10 28h24M10 34h16" stroke={tb.color} strokeWidth="2.5" strokeLinecap="round" />
+                    </svg>
+                  </>
+                )}
+                <span aria-hidden="true" style={{ position: "absolute", bottom: "3px", left: "50%", transform: "translateX(-50%)", height: "3px", borderRadius: "999px", width: tb.barW, background: accent }} />
+              </button>
+            </Fragment>
+          ))}
+        </div>
+        <div className="tb-right" style={{ flex: "1 1 160px", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "2px", fontSize: "12px" }}>
+          <a href="https://www.linkedin.com/in/adityaaurodipta" className="press tb-social" aria-label="LinkedIn" title="LinkedIn" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
+            <img src="/assets/linkedin.svg" alt="" width="28" height="28" style={{ display: "block", width: "28px", height: "28px", borderRadius: "7px" }} />
+          </a>
+          <a href="https://www.instagram.com/theidlewireframer/" className="press tb-social" aria-label="Instagram" title="Instagram" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
+            <img src="/assets/instagram.svg" alt="" width="28" height="28" style={{ display: "block", width: "28px", height: "28px", borderRadius: "7px" }} />
+          </a>
+          <a href="https://x.com/onchainadi" className="press tb-social" aria-label="X" title="X" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
+            <img src="/assets/x.svg" alt="" width="28" height="28" style={{ display: "block", width: "28px", height: "28px", borderRadius: "7px" }} />
+          </a>
+          <a href="https://www.behance.net/adityaaurodipta" className="press tb-social" aria-label="Behance" title="Behance" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
+            <img src="/assets/behance.svg" alt="" width="28" height="28" style={{ display: "block", width: "28px", height: "28px", borderRadius: "7px" }} />
+          </a>
+          <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", lineHeight: "1.25", paddingLeft: "10px", fontSize: "12px" }}>
+            <span>{time}</span>
+            <span>{shortDate}</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}

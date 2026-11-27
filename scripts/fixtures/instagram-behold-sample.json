@@ -1,0 +1,237 @@
+{
+ "username": "theidlewireframer",
+ "posts": [
+  {
+   "id": "1000",
+   "timestamp": "2026-11-03T10:00:00+0000",
+   "permalink": "https://www.instagram.com/reel/sample0/",
+   "mediaType": "VIDEO",
+   "mediaUrl": "/assets/video.mp4",
+   "prunedCaption": "Sample post from Nov 3\nsecond line\nMade with After Effects and a lot of coffee.",
+   "caption": "Sample post from Nov 3 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/video-poster.png",
+     "width": 700,
+     "height": 875
+    }
+   },
+   "isReel": true,
+   "thumbnailUrl": "/assets/video-poster.png"
+  },
+  {
+   "id": "1001",
+   "timestamp": "2026-11-01T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample1/",
+   "mediaType": "IMAGE",
+   "mediaUrl": "/assets/avatar.webp",
+   "prunedCaption": "Sample post from Nov 1\nsecond line",
+   "caption": "Sample post from Nov 1 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/avatar.webp",
+     "width": 700,
+     "height": 875
+    }
+   }
+  },
+  {
+   "id": "1002",
+   "timestamp": "2026-11-09T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample2/",
+   "mediaType": "CAROUSEL_ALBUM",
+   "mediaUrl": "/assets/placeholder.svg",
+   "prunedCaption": "Sample post from Nov 9\nsecond line",
+   "caption": "Sample post from Nov 9 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/placeholder.svg",
+     "width": 700,
+     "height": 875
+    }
+   },
+   "children": [
+    {
+     "id": "1002a",
+     "mediaType": "IMAGE",
+     "mediaUrl": "/assets/avatar.webp",
+     "sizes": {
+      "medium": {
+       "mediaUrl": "/assets/avatar.webp"
+      }
+     }
+    },
+    {
+     "id": "1002b",
+     "mediaType": "VIDEO",
+     "mediaUrl": "/assets/video.mp4",
+     "sizes": {
+      "medium": {
+       "mediaUrl": "/assets/video-poster.png"
+      }
+     }
+    },
+    {
+     "id": "1002c",
+     "mediaType": "IMAGE",
+     "mediaUrl": "/assets/placeholder.svg",
+     "sizes": {
+      "medium": {
+       "mediaUrl": "/assets/placeholder.svg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "1003",
+   "timestamp": "2026-11-05T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample3/",
+   "mediaType": "IMAGE",
+   "mediaUrl": "/assets/video-poster.png",
+   "prunedCaption": "Sample post from Nov 5\nsecond line",
+   "caption": "Sample post from Nov 5 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/video-poster.png",
+     "width": 700,
+     "height": 875
+    }
+   }
+  },
+  {
+   "id": "1004",
+   "timestamp": "2026-11-02T10:00:00+0000",
+   "permalink": "https://www.instagram.com/reel/sample4/",
+   "mediaType": "VIDEO",
+   "mediaUrl": "/assets/video.mp4",
+   "prunedCaption": "Sample post from Nov 2\nsecond line\nMade with After Effects and a lot of coffee.",
+   "caption": "Sample post from Nov 2 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/avatar.webp",
+     "width": 700,
+     "height": 875
+    }
+   },
+   "isReel": false,
+   "thumbnailUrl": "/assets/avatar.webp"
+  },
+  {
+   "id": "1005",
+   "timestamp": "2026-11-10T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample5/",
+   "mediaType": "IMAGE",
+   "mediaUrl": "/assets/placeholder.svg",
+   "prunedCaption": "Sample post from Nov 10\nsecond line",
+   "caption": "Sample post from Nov 10 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/placeholder.svg",
+     "width": 700,
+     "height": 875
+    }
+   }
+  },
+  {
+   "id": "1006",
+   "timestamp": "2026-11-07T10:00:00+0000",
+   "permalink": "https://www.instagram.com/reel/sample6/",
+   "mediaType": "VIDEO",
+   "mediaUrl": "/assets/video.mp4",
+   "prunedCaption": "Sample post from Nov 7\nsecond line\nMade with After Effects and a lot of coffee.",
+   "caption": "Sample post from Nov 7 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/video-poster.png",
+     "width": 700,
+     "height": 875
+    }
+   },
+   "isReel": true,
+   "thumbnailUrl": "/assets/video-poster.png"
+  },
+  {
+   "id": "1007",
+   "timestamp": "2026-11-04T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample7/",
+   "mediaType": "CAROUSEL_ALBUM",
+   "mediaUrl": "/assets/avatar.webp",
+   "prunedCaption": "Sample post from Nov 4\nsecond line",
+   "caption": "Sample post from Nov 4 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/avatar.webp",
+     "width": 700,
+     "height": 875
+    }
+   },
+   "children": [
+    {
+     "id": "1007a",
+     "mediaType": "IMAGE",
+     "mediaUrl": "/assets/avatar.webp",
+     "sizes": {
+      "medium": {
+       "mediaUrl": "/assets/avatar.webp"
+      }
+     }
+    },
+    {
+     "id": "1007b",
+     "mediaType": "VIDEO",
+     "mediaUrl": "/assets/video.mp4",
+     "sizes": {
+      "medium": {
+       "mediaUrl": "/assets/video-poster.png"
+      }
+     }
+    },
+    {
+     "id": "1007c",
+     "mediaType": "IMAGE",
+     "mediaUrl": "/assets/placeholder.svg",
+     "sizes": {
+      "medium": {
+       "mediaUrl": "/assets/placeholder.svg"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "1008",
+   "timestamp": "2026-11-08T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample8/",
+   "mediaType": "IMAGE",
+   "mediaUrl": "/assets/placeholder.svg",
+   "prunedCaption": "Sample post from Nov 8\nsecond line",
+   "caption": "Sample post from Nov 8 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/placeholder.svg",
+     "width": 700,
+     "height": 875
+    }
+   }
+  },
+  {
+   "id": "1009",
+   "timestamp": "2026-11-06T10:00:00+0000",
+   "permalink": "https://www.instagram.com/reel/sample9/",
+   "mediaType": "VIDEO",
+   "mediaUrl": "/assets/video.mp4",
+   "prunedCaption": "Sample post from Nov 6\nsecond line\nMade with After Effects and a lot of coffee.",
+   "caption": "Sample post from Nov 6 #motion",
+   "sizes": {
+    "medium": {
+     "mediaUrl": "/assets/video-poster.png",
+     "width": 700,
+     "height": 875
+    }
+   },
+   "isReel": true,
+   "thumbnailUrl": "/assets/video-poster.png"
+  }
+ ]
+}

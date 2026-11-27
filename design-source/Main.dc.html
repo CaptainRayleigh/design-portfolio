@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aditya Aurodipta — Desktop portfolio</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>[style*="Space Grotesk"]{font-family:'Inter',Helvetica,Arial,sans-serif !important;font-weight:700 !important;letter-spacing:-0.03em !important}
+[style*="Space Grotesk"] span[style*="color"],.hl{font-family:'Instrument Serif',Georgia,serif !important;font-weight:400 !important;font-style:italic;letter-spacing:-0.01em !important}</style>
+<style>
+body{margin:0;background:#23285E}
+a{color:#0047CC}a:hover{color:#0036A0}
+.ph{background-color:#E9EAF2;background-image:repeating-linear-gradient(135deg,rgba(17,17,40,0.06) 0 1px,transparent 1px 14px)}
+button{font:inherit}
+.glass{position:relative;-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);border:1px solid rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.8),inset 0 -1px 0 rgba(255,255,255,.18),inset 0 0 28px rgba(255,255,255,.14),0 24px 60px rgba(60,10,20,.30)}
+.glass::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 0% 0%,rgba(255,255,255,.5),rgba(255,255,255,0) 45%),radial-gradient(80% 50% at 100% 100%,rgba(255,255,255,.2),rgba(255,255,255,0) 50%);mix-blend-mode:soft-light}
+.grain{isolation:isolate}.grain::before{content:'';position:absolute;inset:0;background:url(./assets/58d68ea18eafbaaae9c5c99922979ed5.png) repeat;background-size:256px 256px;opacity:.6;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
+@keyframes txWipe{from{clip-path:inset(-20% -4% 100% -4%);filter:blur(6px)}to{clip-path:inset(-20% -4% -20% -4%);filter:blur(0)}}
+@keyframes txRise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+h1,h2,h3,p,dt,dd,figcaption,blockquote,li{animation:txWipe .9s cubic-bezier(.22,1,.36,1) .08s both}
+@supports (animation-timeline: view()){h1,h2,h3,p,dt,dd,figcaption,blockquote,li{animation:txWipe .9s cubic-bezier(.22,1,.36,1) .08s both,txRise linear both;animation-timeline:auto,view();animation-range:normal,entry 0% cover 22%}}
+@keyframes aUp{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@keyframes aPop{from{opacity:0;translate:0 16px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+@keyframes aLeft{from{opacity:0;translate:-32px 0}to{opacity:1;translate:0 0}}
+@keyframes aRight{from{opacity:0;translate:40px 0}to{opacity:1;translate:0 0}}
+@keyframes aBar{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@keyframes aDrop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes aWall{0%{background-position:0% 0%}50%{background-position:100% 60%}100%{background-position:0% 0%}}
+@keyframes aFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes aGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aShine{from{background-position:-200% 0}to{background-position:200% 0}}
+.a-up{animation:aUp .9s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.a-pop{animation:aPop .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--d,0ms)}
+.a-left{animation:aLeft .8s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.a-right{animation:aRight .9s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.a-bar{animation:aBar .8s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.a-drop{animation:aDrop .7s cubic-bezier(.22,1,.36,1) both}
+.a-grow{transform-origin:left;animation:aGrow 1.4s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,600ms)}
+.lift{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,background-color .2s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(10,12,40,.16)}
+.lift:active{transform:translateY(-1px) scale(.98)}
+.press{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .2s ease,filter .2s ease}
+.press:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.press:active{transform:scale(.96)}
+.wiggle svg,.wiggle>span:first-child{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.wiggle:hover svg,.wiggle:hover>span:first-child{transform:translateY(-5px) rotate(-4deg) scale(1.08)}
+.wiggle:active svg{transform:scale(.92)}
+.cr:hover{background:#F2F3FA;padding-left:24px !important}
+@keyframes winOpenA{0%{opacity:0;scale:.7;translate:0 36px;filter:blur(10px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;scale:1;translate:0 0;filter:blur(0)}}
+@keyframes winOpenB{0%{opacity:0;scale:.7;translate:0 36px;filter:blur(10px)}55%{opacity:1;filter:blur(0)}100%{opacity:1;scale:1;translate:0 0;filter:blur(0)}}
+@keyframes winClose{0%{opacity:1;scale:1}100%{opacity:0;scale:.82;translate:0 28px;filter:blur(6px)}}
+.winOpenA{animation:winOpenA .65s cubic-bezier(.16,1,.3,1) both}
+.winOpenB{animation:winOpenB .65s cubic-bezier(.16,1,.3,1) both}
+.winClose{animation:winClose .26s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+@keyframes swapA{from{opacity:0;translate:18px 0;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+@keyframes swapB{from{opacity:0;translate:18px 0;filter:blur(4px)}to{opacity:1;translate:0 0;filter:blur(0)}}
+.swapA{animation:swapA .5s cubic-bezier(.22,1,.36,1) both}
+.swapB{animation:swapB .5s cubic-bezier(.22,1,.36,1) both}
+.float{animation:aFloat 5s ease-in-out infinite}
+@supports (animation-timeline: view()){
+.reveal{animation:aUp linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+.reveal-pop{animation:aPop linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+.zoom{animation:csZoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+.progress{animation:aGrow linear both;animation-timeline:scroll(root)}
+}
+@keyframes csZoom{from{scale:.9;opacity:.6}to{scale:1;opacity:1}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div class="grain" style="position: relative; min-height: 100vh; display: flex; flex-direction: column; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #15161C; background: {{wall}}; overflow: hidden">
+
+<!-- DESKTOP -->
+<div style="flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px; padding: 28px 28px 32px; box-sizing: border-box">
+
+<!-- Desktop icons -->
+<nav aria-label="Desktop" style="flex: 0 0 216px; max-width: 100%; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px">
+<sc-for list="{{icons}}" as="item" hint-placeholder-count="7">
+<button type="button" class="a-pop wiggle" onClick="{{item.open}}" aria-label="Open {{item.label}}" style="--d: {{item.delay}}; width: 100px; min-height: 104px; padding: 10px 6px 8px; border-radius: 10px; border: 1px solid {{item.ring}}; background: {{item.bg}}; color: {{iconText}}; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<sc-if value="{{item.isFolder}}" hint-placeholder-val="{{true}}">
+<svg width="52" height="44" viewBox="0 0 52 44" aria-hidden="true"><path d="M2 7a5 5 0 0 1 5-5h13l5 5h20a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="{{item.color2}}"></path><path d="M2 15a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="{{item.color}}"></path><path d="M10 34h14" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"></path></svg>
+</sc-if>
+<sc-if value="{{item.isFile}}" hint-placeholder-val="{{false}}">
+<svg width="44" height="48" viewBox="0 0 44 48" aria-hidden="true"><path d="M6 2h22l12 12v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF"></path><path d="M28 2v12h12" fill="#D9DCEA"></path><path d="M10 22h20M10 28h24M10 34h16" stroke="{{item.color}}" stroke-width="2.5" stroke-linecap="round"></path></svg>
+</sc-if>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.25; text-align: center; padding: 3px 9px; border-radius: 999px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-shadow: {{iconShadow}}">{{item.label}}</span>
+</button>
+</sc-for>
+<a href="https://calendly.com/workwith-adiiityaa/30min" class="a-pop wiggle" style="--d: 520ms; width: 100px; min-height: 104px; padding: 10px 6px 8px; box-sizing: border-box; border-radius: 10px; color: {{iconText}}; text-decoration: none; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<span aria-hidden="true" style="width: 48px; height: 48px; border-radius: 12px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; position: relative">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"></rect><path d="M8 2v4M16 2v4M3 10h18"></path></svg>
+<svg width="16" height="16" viewBox="0 0 24 24" style="position: absolute; left: -2px; bottom: -2px"><rect width="24" height="24" rx="6" fill="#FFFFFF"></rect><path d="M8 16 16 8M10 8h6v6" fill="none" stroke="#15161C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</span>
+<span style="font-size: 13px; font-weight: 600; line-height: 1.25; text-align: center; padding: 3px 9px; border-radius: 999px; background: rgba(40,8,20,0.42); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); text-shadow: {{iconShadow}}">Book a call</span>
+</a>
+</nav>
+
+<!-- Window area -->
+
+
+<!-- Widgets -->
+<main style="flex: 999 1 560px; min-width: 0; display: flex; justify-content: center">
+
+<sc-if value="{{noWindow}}" hint-placeholder-val="{{false}}">
+<div class="a-up float" style="margin-top: 120px; text-align: center; color: {{iconText}}; display: flex; flex-direction: column; gap: 10px; align-items: center">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; text-shadow: {{iconShadow}}">Aditya Aurodipta</span>
+<span style="font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: 28px; line-height: 1.2; letter-spacing: -0.01em; text-shadow: {{iconShadow}}">A little desktop. A lot of design</span>
+</div>
+</sc-if>
+
+<sc-if value="{{showWindow}}" hint-placeholder-val="{{true}}">
+<section aria-label="{{winTitle}}" class="glass {{winAnim}}" style="transform-origin: {{winOrigin}}; width: 100%; max-width: {{winMax}}; border-radius: 20px; overflow: hidden; background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))">
+
+<sc-if value="{{notExplorer}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 0 0 16px; height: 44px; background: rgba(255,255,255,0.2); border-bottom: 1px solid rgba(255,255,255,0.4)">
+<div style="display: flex; align-items: center; gap: 10px; min-width: 0">
+<span aria-hidden="true" style="width: 14px; height: 12px; border-radius: 3px; background: {{winColor}}"></span>
+<span style="font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{winTitle}}</span>
+</div>
+<div style="display: flex; height: 100%">
+<button type="button" aria-label="Minimise window" onClick="{{closeWin}}" style="width: 46px; height: 44px; border: 0; background: transparent; cursor: pointer; color: #15161C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.3"></path></svg></button>
+<button type="button" aria-label="Maximise window" style="width: 46px; height: 44px; border: 0; background: transparent; cursor: default; color: #15161C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"></rect></svg></button>
+<button type="button" aria-label="Close window" onClick="{{closeWin}}" style="width: 46px; height: 44px; border: 0; background: transparent; cursor: pointer; color: #15161C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.3"></path></svg></button>
+</div>
+</div>
+
+</sc-if>
+
+<!-- Explorer title bar with tabs -->
+<sc-if value="{{isExplorer}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; height: 44px; padding-left: 8px; background: rgba(255,255,255,0.14)">
+<div role="tablist" aria-label="Open folders" style="display: flex; align-items: flex-end; gap: 2px; min-width: 0; height: 100%; overflow: hidden">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="5">
+<button type="button" role="tab" class="press" aria-selected="{{tab.active}}" onClick="{{tab.open}}" style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 0; border-radius: 8px 8px 0 0; background: {{tab.bg}}; color: #15161C; font-size: 13px; font-weight: {{tab.weight}}; cursor: pointer; white-space: nowrap; max-width: 160px; flex-shrink: 0">
+<span aria-hidden="true" style="width: 14px; height: 11px; border-radius: 2px; background: {{tab.color}}; flex-shrink: 0"></span>
+<span style="overflow: hidden; text-overflow: ellipsis">{{tab.label}}</span>
+</button>
+</sc-for>
+</div>
+<div style="display: flex; height: 100%">
+<button type="button" aria-label="Minimise window" onClick="{{closeWin}}" style="width: 46px; height: 44px; border: 0; background: transparent; cursor: pointer; color: #15161C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M1 6h10" stroke="currentColor" stroke-width="1.3"></path></svg></button>
+<button type="button" aria-label="Maximise window" style="width: 46px; height: 44px; border: 0; background: transparent; cursor: default; color: #15161C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"></rect></svg></button>
+<button type="button" aria-label="Close window" onClick="{{closeWin}}" style="width: 46px; height: 44px; border: 0; background: transparent; cursor: pointer; color: #15161C; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12"><path d="M1.5 1.5l9 9M10.5 1.5l-9 9" stroke="currentColor" stroke-width="1.3"></path></svg></button>
+</div>
+</div>
+
+<!-- address row -->
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; padding: 8px 12px; background: rgba(255,255,255,0.3); border-bottom: 1px solid rgba(255,255,255,0.4)">
+<button type="button" aria-label="Back" onClick="{{goBack}}" disabled="{{noBack}}" style="width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; color: #15161C; opacity: {{backOp}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg></button>
+<button type="button" aria-label="Forward" onClick="{{goFwd}}" disabled="{{noFwd}}" style="width: 36px; height: 36px; border: 0; border-radius: 6px; background: transparent; color: #15161C; opacity: {{fwdOp}}; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+<div style="flex: 1 1 260px; min-width: 0; display: flex; align-items: center; gap: 4px; height: 36px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.7); font-size: 13px; color: #34364A; overflow: hidden; white-space: nowrap">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34364A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+<span style="padding: 0 4px">This PC</span><span aria-hidden="true" style="color: #8A8DA3">›</span>
+<span style="padding: 0 6px">Projects</span>
+<span aria-hidden="true" style="color: #8A8DA3">›</span><span style="padding: 0 6px; font-weight: 600; color: #15161C">{{proj.name}}</span>
+</div>
+</div>
+
+</sc-if>
+
+<!-- ABOUT window -->
+<sc-if value="{{isAbout}}" hint-placeholder-val="{{true}}">
+<div style="padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 24px">
+<div class="a-up" style="--d: 300ms; display: flex; flex-wrap: wrap; align-items: center; gap: 18px">
+<img src="./assets/c35b64e07454d132a79885168f2904d3.webp" alt="Aditya Aurodipta" width="84" height="84" style="width: 84px; height: 84px; border-radius: 50%; flex-shrink: 0; object-fit: cover; display: block">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 600">Aditya Aurodipta</span>
+<span style="font-size: 15px; color: #4A4C5C">Product Designer &amp; Design Lead · Odisha, India</span>
+</div>
+</div>
+<h1 class="a-up" style="--d: 390ms; margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(36px, 4.6vw, 60px); line-height: 1; letter-spacing: -0.035em">I make complex products feel <span style="color: {{accent}}">simple</span>.</h1>
+<p class="a-up" style="--d: 480ms; margin: 0; font-size: 17px; line-height: 1.65; color: #34364A; max-width: 620px">Product designer with 3+ years across complex product experiences, AI workflows and scalable design systems. I work where UX strategy, interaction design and visual craft meet — most recently leading product design at DZap.</p>
+<p class="a-up" style="--d: 570ms; margin: 0; font-size: 17px; line-height: 1.65; color: #34364A; max-width: 620px">I studied Biotechnology (B.Tech, GIET University), and that analytical, systematic way of thinking still shapes how I break problems down.</p>
+<div class="a-up" style="--d: 660ms; display: flex; flex-wrap: wrap; gap: 10px; padding-top: 4px">
+<button type="button" class="press" onClick="{{openRoot}}" style="min-height: 46px; padding: 0 22px; border-radius: 8px; border: 0; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer">Open projects</button>
+<a href="https://calendly.com/workwith-adiiityaa/30min" style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 22px; box-sizing: border-box; border-radius: 8px; border: 1px solid #C9CBD9; background: #FFFFFF; color: #15161C; font-size: 15px; font-weight: 600; text-decoration: none">Book a 30-min call</a>
+</div>
+</div>
+</sc-if>
+
+<!-- EXPLORER window -->
+<sc-if value="{{isExplorer}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; background: transparent">
+<nav aria-label="Projects" style="flex: 0 1 200px; max-width: 100%; padding: 14px 10px; box-sizing: border-box; border-right: 1px solid rgba(255,255,255,0.4); background: rgba(255,255,255,0.16); display: flex; flex-direction: column; gap: 2px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 0.06em; color: #4A4C5C; padding: 4px 10px 8px">PROJECTS</span>
+<sc-for list="{{navTree}}" as="n" hint-placeholder-count="4">
+<button type="button" class="a-left wiggle" onClick="{{n.open}}" aria-current="{{n.current}}" style="--d: {{n.delay}}; transition: background-color .2s ease; display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border: 0; border-radius: 6px; background: {{n.bg}}; color: #15161C; font-size: 14px; font-weight: {{n.weight}}; text-align: left; cursor: pointer">
+<svg aria-hidden="true" width="18" height="18" viewBox="0 0 48 48"><path d="M3 10a4 4 0 0 1 4-4h12l4 4h18a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="{{n.color2}}"></path><path d="M3 17a3 3 0 0 1 3-3h36a3 3 0 0 1 3 3v19a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="{{n.color}}"></path></svg>
+<span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{n.label}}</span>
+</button>
+</sc-for>
+</nav>
+
+<article class="{{swapAnim}}" style="flex: 999 1 380px; min-width: 0; padding: clamp(20px, 3vw, 32px); box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div class="ph a-up" style="--d: 250ms; aspect-ratio: 16 / 9; border-radius: 12px; display: flex; align-items: flex-end; padding: 14px; box-sizing: border-box"><span style="font-size: 12px; font-weight: 500; color: #4A4C5C; background: #FFFFFF; padding: 5px 10px; border-radius: 999px">{{proj.name}} cover image</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<span style="font-size: 13px; font-weight: 600; color: {{proj.ink}}; letter-spacing: 0.04em; text-transform: uppercase">{{proj.kind}}</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; line-height: 1.05; letter-spacing: -0.025em">{{proj.name}}</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: #34364A; max-width: 640px">{{proj.desc}}</p>
+</div>
+<div class="a-up" style="--d: 450ms; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1px; background: rgba(255,255,255,0.4); border: 1px solid rgba(255,255,255,0.6); border-radius: 14px; overflow: hidden">
+<div style="background: rgba(255,255,255,0.42); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #4A4C5C">Role</span><span style="font-size: 15px; font-weight: 600">{{proj.role}}</span></div>
+<div style="background: rgba(255,255,255,0.42); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #4A4C5C">Timeline</span><span style="font-size: 15px; font-weight: 600">{{proj.date}}</span></div>
+<div style="background: rgba(255,255,255,0.42); padding: 14px 16px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #4A4C5C">Type</span><span style="font-size: 15px; font-weight: 600">{{proj.kind}}</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<sc-for list="{{proj.tags}}" as="t" hint-placeholder-count="4">
+<span style="font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; border: 1px solid #D6D8E4; color: #34364A">{{t}}</span>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-top: 6px">
+<a href="{{proj.page}}" class="press" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 22px; box-sizing: border-box; border-radius: 8px; background: {{accent}}; color: #FFFFFF; font-size: 15px; font-weight: 600; text-decoration: none">Read the full case study
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"></path></svg></a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<button type="button" class="press" onClick="{{prevProj}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.75); background: rgba(255,255,255,0.5); color: #15161C; font-size: 14px; font-weight: 600; cursor: pointer">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Previous: {{prevName}}</button>
+<button type="button" class="press" onClick="{{nextProj}}" style="display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.75); background: rgba(255,255,255,0.5); color: #15161C; font-size: 14px; font-weight: 600; cursor: pointer">Next: {{nextName}}
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></button>
+</div>
+</div>
+</article>
+</div>
+</sc-if>
+
+<!-- WHAT ELSE I DO window -->
+<sc-if value="{{isExtra}}" hint-placeholder-val="{{false}}">
+<div style="padding: clamp(24px, 3.4vw, 40px); display: flex; flex-direction: column; gap: 24px; background: transparent">
+<div class="a-up" style="--d: 250ms; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 560px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #B8336A">Off the clock</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.4vw, 42px); font-weight: 600; line-height: 1.05; letter-spacing: -0.025em">What else I do</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #34364A">Motion pieces, visuals and creative experiments I share on Instagram.</p>
+</div>
+<a href="https://www.instagram.com/theidlewireframer/" class="press" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px; box-sizing: border-box; border-radius: 8px; background: #15161C; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>@theidlewireframer</a>
+</div>
+<div role="group" aria-label="Filter" class="a-up" style="--d: 350ms; display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+<button type="button" class="press" onClick="{{f.pick}}" aria-pressed="{{f.active}}" style="min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid {{f.border}}; background: {{f.bg}}; color: {{f.fg}}; font-size: 13px; font-weight: 600; cursor: pointer">{{f.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px">
+<sc-for list="{{extras}}" as="x" hint-placeholder-count="9">
+<a href="{{x.href}}" class="a-pop lift" style="--d: {{x.delay}}; display: flex; flex-direction: column; gap: 8px; padding: 6px; border-radius: 12px; text-decoration: none; color: #15161C">
+<div class="ph" style="position: relative; aspect-ratio: 4 / 5; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<sc-if value="{{x.isVideo}}" hint-placeholder-val="{{false}}">
+<span aria-hidden="true" class="float" style="width: 44px; height: 44px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 16px rgba(10,12,40,0.18)"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#15161C"></path></svg></span>
+</sc-if>
+<span style="position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 999px; background: #FFFFFF; color: #34364A">{{x.kind}}</span>
+</div>
+<span style="display: flex; justify-content: space-between; gap: 8px; padding: 0 2px 2px; font-size: 13px"><span style="font-weight: 600">{{x.label}}</span><span aria-hidden="true" style="color: #4A4C5C">↗</span></span>
+</a>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<!-- CONTACT window -->
+<sc-if value="{{isContact}}" hint-placeholder-val="{{false}}">
+<div style="padding: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 22px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(32px, 4vw, 48px); line-height: 1.05; letter-spacing: -0.03em">Let’s make something complex feel <span class="hl" style="color: {{accent}}">simple</span>.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #34364A">Starting a project or need a design consult? Send an email or grab 30 minutes on my calendar.</p>
+<div style="display: flex; flex-direction: column; border: 1px solid rgba(255,255,255,0.6); border-radius: 16px; overflow: hidden; background: rgba(255,255,255,0.42)">
+<a href="mailto:workwith.adiiityaa@gmail.com" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px; min-height: 52px; box-sizing: border-box; text-decoration: none; color: #15161C; border-bottom: 1px solid #E3E4EE; flex-wrap: wrap; transition: background-color .2s ease, padding .35s cubic-bezier(.34,1.56,.64,1)" class="cr"><span style="font-weight: 600">Email</span><span style="color: #34364A">workwith.adiiityaa@gmail.com</span></a>
+<a href="https://calendly.com/workwith-adiiityaa/30min" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px; min-height: 52px; box-sizing: border-box; text-decoration: none; color: #15161C; border-bottom: 1px solid #E3E4EE; flex-wrap: wrap; transition: background-color .2s ease, padding .35s cubic-bezier(.34,1.56,.64,1)" class="cr"><span style="font-weight: 600">Calendly</span><span style="color: #34364A">30-min intro call ↗</span></a>
+<a href="https://www.linkedin.com/in/adityaaurodipta" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px; min-height: 52px; box-sizing: border-box; text-decoration: none; color: #15161C; border-bottom: 1px solid #E3E4EE; flex-wrap: wrap; transition: background-color .2s ease, padding .35s cubic-bezier(.34,1.56,.64,1)" class="cr"><span style="font-weight: 600">LinkedIn</span><span style="color: #34364A">/in/adityaaurodipta ↗</span></a>
+<a href="https://x.com/onchainadi" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px; min-height: 52px; box-sizing: border-box; text-decoration: none; color: #15161C; border-bottom: 1px solid #E3E4EE; flex-wrap: wrap; transition: background-color .2s ease, padding .35s cubic-bezier(.34,1.56,.64,1)" class="cr"><span style="font-weight: 600">X</span><span style="color: #34364A">@onchainadi ↗</span></a>
+<a href="https://www.instagram.com/theidlewireframer/" class="cr" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px; min-height: 52px; box-sizing: border-box; text-decoration: none; color: #15161C; border-bottom: 1px solid #E3E4EE; flex-wrap: wrap; transition: background-color .2s ease, padding .35s cubic-bezier(.34,1.56,.64,1)"><span style="font-weight: 600">Instagram</span><span style="color: #34364A">@theidlewireframer ↗</span></a>
+<a href="https://www.behance.net/adityaaurodipta" class="cr" style="display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px; min-height: 52px; box-sizing: border-box; text-decoration: none; color: #15161C; flex-wrap: wrap; transition: background-color .2s ease, padding .35s cubic-bezier(.34,1.56,.64,1)"><span style="font-weight: 600">Behance</span><span style="color: #34364A">/adityaaurodipta ↗</span></a>
+</div>
+</div>
+</sc-if>
+
+</section>
+</sc-if>
+</main><aside aria-label="Widgets" style="flex: 1 1 300px; max-width: 340px; display: flex; flex-direction: column; gap: 14px">
+
+<div class="a-right lift glass" style="--d: 370ms; padding: 20px 22px; border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6)); display: flex; justify-content: space-between; align-items: flex-end; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">{{time}}</span>
+<span style="font-size: 14px; color: #34364A">{{date}}</span>
+</div>
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right">
+<span style="font-size: 14px; font-weight: 600">Odisha, India</span>
+<span style="font-size: 13px; color: #4A4C5C">IST · UTC+5:30</span>
+</div>
+</div>
+
+<div class="a-right lift glass" style="--d: 490ms; padding: 20px 22px; border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6)); display: flex; flex-direction: column; gap: 14px; opacity: 1">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<span style="font-size: 14px; font-weight: 700">Experience</span>
+<span style="font-size: 12px; font-weight: 600; color: #34364A; padding: 4px 8px; border-radius: 6px; background: #ECEDF5">3+ yrs</span>
+</div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{experience}}" as="e" hint-placeholder-count="5">
+<li class="a-left" style="--d: {{e.delay}}; display: flex; gap: 12px">
+<span aria-hidden="true" style="width: 10px; height: 10px; margin-top: 5px; border-radius: 50%; flex-shrink: 0; background: {{e.dot}}; box-shadow: 0 0 0 3px {{e.halo}}"></span>
+<div style="display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<span style="font-size: 14px; font-weight: 600">{{e.role}}</span>
+<span style="font-size: 13px; color: #34364A">{{e.co}}</span>
+<span style="font-size: 12px; color: #4A4C5C">{{e.dates}}</span>
+</div>
+</li>
+</sc-for>
+</ol>
+</div>
+
+<div class="a-right lift glass" style="--d: 610ms; padding: 20px 22px; border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6)); display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 14px; font-weight: 700">Tools</span>
+<sc-for list="{{tools}}" as="tl" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between; font-size: 13px"><span style="font-weight: 600">{{tl.name}}</span><span style="color: #34364A">{{tl.pct}}</span></div>
+<div style="height: 6px; border-radius: 999px; overflow: hidden; background-color: #ffffff"><div class="a-grow" style="height: 100%; width: {{tl.pct}}; border-radius: 999px; background: {{accent}}"></div></div>
+</div>
+</sc-for>
+<div style="display: flex; flex-wrap: wrap; gap: 6px; padding-top: 2px">
+<span style="font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; background: #ECEDF5; color: #34364A">Photoshop</span>
+<span style="font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; background: #ECEDF5; color: #34364A">Jitter</span>
+</div>
+</div>
+
+<div class="a-right lift glass" style="--d: 730ms; padding: 20px 22px; border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6)); display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 14px; font-weight: 700">Expertise</span>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; background: #ECEDF5; color: #34364A">Product design</span>
+<span style="font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; background: #ECEDF5; color: #34364A">Interaction design</span>
+<span style="font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; background: #ECEDF5; color: #34364A">UX strategy</span>
+<span style="font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; background: #ECEDF5; color: #34364A">Design systems</span>
+<span style="font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; background: #ECEDF5; color: #34364A">Design leadership</span>
+<span style="font-size: 12px; font-weight: 500; padding: 5px 10px; border-radius: 6px; background: #ECEDF5; color: #34364A">AI &amp; complex workflows</span>
+</div>
+</div>
+</aside>
+</div>
+
+<!-- START MENU -->
+<sc-if value="{{startOpen}}" hint-placeholder-val="{{false}}">
+<div role="dialog" aria-label="Start menu" style="position: absolute; left: 0; right: 0; bottom: 68px; display: flex; justify-content: center; pointer-events: none; z-index: 5"><div class="a-pop glass" style="pointer-events: auto; width: min(600px, calc(100% - 24px)); border-radius: 22px; background: linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64)); overflow: hidden; z-index: 5">
+<div style="padding: 24px 28px; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 14px; font-weight: 700">Pinned</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 6px">
+<sc-for list="{{icons}}" as="s" hint-placeholder-count="6">
+<button type="button" class="a-up wiggle" onClick="{{s.openBar}}" style="--d: {{s.delay}}; min-height: 84px; padding: 10px 6px; border: 0; border-radius: 8px; background: transparent; color: #15161C; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px">
+<span aria-hidden="true" style="width: 32px; height: 26px; border-radius: 5px; background: {{s.color}}"></span>
+<span style="font-size: 13px; font-weight: 500; text-align: center">{{s.label}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 28px; background: rgba(255,255,255,0.18); border-top: 1px solid rgba(255,255,255,0.4)">
+<div style="display: flex; align-items: center; gap: 12px">
+<span aria-hidden="true" style="width: 36px; height: 36px; border-radius: 50%; background: #15161C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700">AA</span>
+<div style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600">Aditya Aurodipta</span><span style="font-size: 12px; color: #4A4C5C">Product Designer</span></div>
+</div>
+<a href="https://calendly.com/workwith-adiiityaa/30min" class="press" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; box-sizing: border-box; border-radius: 8px; background: {{accent}}; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none">Book a call</a>
+</div>
+</div>
+</div>
+</sc-if>
+
+<!-- TASKBAR -->
+<footer class="a-bar glass" style="--d: 100ms; position: relative; z-index: 6; border-left: 0; border-right: 0; border-bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; min-height: 60px; padding: 6px 14px; box-sizing: border-box; background: linear-gradient(180deg, rgba(255,255,255,0.76), rgba(255,255,255,0.6))">
+<div style="flex: 1 1 160px; display: flex; align-items: center; gap: 10px; font-size: 13px">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#15161C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg>
+<div style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-weight: 600">Odisha, India</span><span style="color: #4A4C5C; font-size: 12px">Available for projects</span></div>
+</div>
+
+<div style="flex: 0 1 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px">
+<button type="button" class="press" onClick="{{toggleStart}}" aria-label="Start" aria-expanded="{{startOpen}}" style="width: 44px; height: 44px; border: 0; border-radius: 8px; background: {{startBg}}; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<span aria-hidden="true" style="width: 26px; height: 26px; border-radius: 7px; background: #15161C; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 11px; font-weight: 700">AA</span>
+</button>
+<label style="display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; margin: 0 4px; border-radius: 999px; background: #FFFFFF; border: 1px solid #DCDDE8; font-size: 13px; color: #4A4C5C">
+<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+<span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search projects</span>
+<input type="search" placeholder="Search Aditya’s work" style="border: 0; outline: none; background: transparent; width: 160px; font: inherit; color: #15161C">
+</label>
+<sc-for list="{{icons}}" as="tb" hint-placeholder-count="6">
+<button type="button" class="press" onClick="{{tb.openBar}}" aria-label="{{tb.label}}" title="{{tb.label}}" style="position: relative; width: 44px; height: 44px; border: 0; border-radius: 8px; background: {{tb.tbBg}}; cursor: pointer; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{tb.isFolder}}" hint-placeholder-val="{{true}}">
+<svg width="28" height="24" viewBox="0 0 52 44" aria-hidden="true"><path d="M2 7a5 5 0 0 1 5-5h13l5 5h20a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="{{tb.color2}}"></path><path d="M2 15a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="{{tb.color}}"></path><path d="M10 34h14" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2.5" stroke-linecap="round"></path></svg>
+</sc-if>
+<sc-if value="{{tb.isFile}}" hint-placeholder-val="{{false}}">
+<svg width="24" height="26" viewBox="0 0 44 48" aria-hidden="true"><path d="M6 2h22l12 12v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF" stroke="#C9CBD9" stroke-width="1.5"></path><path d="M28 2v12h12" fill="#D9DCEA"></path><path d="M10 22h20M10 28h24M10 34h16" stroke="{{tb.color}}" stroke-width="2.5" stroke-linecap="round"></path></svg>
+</sc-if>
+<span aria-hidden="true" style="position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); height: 3px; border-radius: 999px; width: {{tb.barW}}; background: {{accent}}"></span>
+</button>
+</sc-for>
+</div>
+
+<div style="flex: 1 1 160px; display: flex; align-items: center; justify-content: flex-end; gap: 2px; font-size: 12px">
+<a href="https://www.linkedin.com/in/adityaaurodipta" class="press" aria-label="LinkedIn" title="LinkedIn" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px"><img src="./assets/50fdab054fc4bc35976390fd5424710e.svg" alt="" width="28" height="28" style="display: block; width: 28px; height: 28px; border-radius: 7px"></a>
+<a href="https://www.instagram.com/theidlewireframer/" class="press" aria-label="Instagram" title="Instagram" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px"><img src="./assets/80225467f9dedcc368b0f6ff8bfaa52b.svg" alt="" width="28" height="28" style="display: block; width: 28px; height: 28px; border-radius: 7px"></a>
+<a href="https://x.com/onchainadi" class="press" aria-label="X" title="X" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px"><img src="./assets/1069589403428998f7c8924bf67e52bb.svg" alt="" width="28" height="28" style="display: block; width: 28px; height: 28px; border-radius: 7px"></a>
+<a href="https://www.behance.net/adityaaurodipta" class="press" aria-label="Behance" title="Behance" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border-radius: 8px"><img src="./assets/f8cc64da1dc70562930cd93f74a911e2.svg" alt="" width="28" height="28" style="display: block; width: 28px; height: 28px; border-radius: 7px"></a>
+<div style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.25; padding-left: 10px; font-size: 12px"><span>{{time}}</span><span>{{shortDate}}</span></div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0059FF&quot;,&quot;options&quot;:[&quot;#0059FF&quot;,&quot;#7C2D12&quot;,&quot;#6B1F4F&quot;,&quot;#0F7A5A&quot;]},&quot;wallpaper&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;Mono&quot;,&quot;options&quot;:[&quot;Mono&quot;,&quot;Sunset&quot;,&quot;Dusk&quot;,&quot;Dawn&quot;]},&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1180}}">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { openId: 'about', startOpen: false, now: Date.now(), back: [], fwd: [], filter: 'All', anim: 0, swap: 0, origin: '50% 30%', closing: false };
+}
+componentDidMount() {
+this.timer = setInterval(() => this.setState({ now: Date.now() }), 20000);
+}
+componentWillUnmount() {
+clearInterval(this.timer);
+clearTimeout(this.closeT);
+}
+isProj(id) {
+return ['dzap', 'buildbear', 'lms', 'carpanda'].indexOf(id) >= 0;
+}
+nav(id, origin) {
+var cur = this.state.openId;
+if (cur === id && !this.state.closing) { this.setState({ startOpen: false }); return; }
+clearTimeout(this.closeT);
+var back = (cur && cur !== id) ? this.state.back.concat([cur]) : this.state.back;
+var swap = this.isProj(cur) && this.isProj(id) && !this.state.closing;
+this.setState({ openId: id, back: back, fwd: [], startOpen: false, closing: false, anim: swap ? this.state.anim : this.state.anim + 1, swap: this.state.swap + 1, origin: swap ? this.state.origin : (origin || '50% 30%') });
+}
+close(origin) {
+var self = this;
+if (!this.state.openId || this.state.closing) return;
+this.setState({ closing: true, origin: origin || '50% 40%' });
+clearTimeout(this.closeT);
+this.closeT = setTimeout(function () { var o = self.state.openId; self.setState({ openId: null, closing: false, back: o ? self.state.back.concat([o]) : self.state.back, fwd: [] }); }, 260);
+}
+renderVals() {
+var self = this;
+var accent = this.props.accent ?? '#0059FF';
+var wp = this.props.wallpaper ?? 'Mono';
+var walls = {
+Sunset: 'radial-gradient(900px 700px at 14% 8%, #E8692C 0%, rgba(232,105,44,0) 60%), radial-gradient(820px 700px at 92% 28%, #C6392A 0%, rgba(198,57,42,0) 58%), radial-gradient(1100px 820px at 50% 118%, #3E0F30 0%, rgba(62,15,48,0) 66%), #8C2434',
+Dusk: 'radial-gradient(900px 620px at 12% 18%, #4C56D9 0%, rgba(76,86,217,0) 62%), radial-gradient(820px 640px at 88% 26%, #B04B8C 0%, rgba(176,75,140,0) 58%), radial-gradient(1000px 760px at 52% 112%, #0F1646 0%, rgba(15,22,70,0) 64%), #262B66',
+Dawn: 'radial-gradient(900px 620px at 14% 16%, #FFD3A6 0%, rgba(255,211,166,0) 60%), radial-gradient(820px 640px at 86% 24%, #C3CCFF 0%, rgba(195,204,255,0) 58%), radial-gradient(1000px 760px at 50% 110%, #F3C2DA 0%, rgba(243,194,218,0) 62%), #EEF0FA',
+Mono: 'radial-gradient(1000px 700px at 30% 20%, #34363F 0%, rgba(52,54,63,0) 60%), #17181D'
+};
+var light = wp === 'Dawn';
+var openId = this.state.openId;
+var projects = [
+{ id: 'dzap', name: 'DZap', color: '#7B6CF6', color2: '#5A4BD6', kind: 'DeFi platform', ink: '#5446CF', role: 'Product Design Lead', date: 'Jan 2025 – Jun 2026', year: '2026', desc: 'Simplifying complex DeFi workflows — batch swaps, cross-chain bridging, Earn and AI agents — and building one consistent brand across product, marketing and motion.', tags: ['DeFi', 'Product design', 'Design system', 'Brand & motion'], href: 'https://adityaaurodipta.framer.website/projects/dzap', page: 'CaseStudy-DZap.dc.html' },
+{ id: 'buildbear', name: 'BuildBear', color: '#F2A93B', color2: '#D2861A', kind: 'Web3 developer SaaS', ink: '#A0600B', role: 'Product Designer', date: 'Mar 2023 – Aug 2024', year: '2024', desc: 'Making Web3 developer tooling clearer and more approachable — product UI, a design system planned and built from scratch, plus landing pages and campaign visuals.', tags: ['Web3 SaaS', 'Developer tools', 'Design system', 'Landing pages'], href: 'https://adityaaurodipta.framer.website/projects/buildbear', page: 'CaseStudy-BuildBear.dc.html' },
+{ id: 'lms', name: 'LMS', fullName: 'Learning Management System', color: '#2BB3A3', color2: '#178F82', kind: 'SaaS case study', ink: '#0F7A6E', role: 'UX/UI Designer', date: 'Dec 2022', year: '2022', desc: 'A SaaS case study rethinking course management, content discovery and student engagement on online learning platforms.', tags: ['SaaS', 'Research', 'Information architecture', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-1', page: 'CaseStudy-LMS.dc.html' },
+{ id: 'carpanda', name: 'Car Panda', color: '#F07263', color2: '#CF5143', kind: 'Mobile app case study', ink: '#B23A2C', role: 'UX/UI Designer', date: 'Nov 2022', year: '2022', desc: 'A second-hand car buy & sell app focused on easier search, clearer listings and trust between buyers and sellers.', tags: ['Mobile app', 'Research', 'Wireframing', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-2', page: 'CaseStudy-CarPanda.dc.html' }
+];
+var open = function (id, o) { return function () { self.nav(id, o); }; };
+
+// desktop icons
+var files = [
+{ id: 'about', name: 'About me.txt', color: accent },
+{ id: 'contact', name: 'Contact.txt', color: '#2BB3A3' }
+];
+var all = projects.map(function (p) { return { id: p.id, label: p.name, color: p.color, color2: p.color2, isFolder: true, isFile: false }; })
+.concat([{ id: 'extra', label: 'What else I do', color: '#E5679B', color2: '#C44A7E', isFolder: true, isFile: false }])
+.concat(files.map(function (f) { return { id: f.id, label: f.name, color: f.color, color2: f.color, isFolder: false, isFile: true }; }));
+var icons = all.map(function (it) {
+var sel = it.id === openId;
+return Object.assign({}, it, {
+open: open(it.id, '0% 20%'),
+openBar: open(it.id, '50% 100%'),
+bg: sel ? (light ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.18)') : 'transparent',
+ring: sel ? (light ? 'rgba(21,22,28,0.18)' : 'rgba(255,255,255,0.35)') : 'transparent',
+tbBg: sel ? 'rgba(255,255,255,0.9)' : 'transparent',
+delay: (80 + all.indexOf(it) * 70) + 'ms',
+barW: sel ? '18px' : '0px'
+});
+});
+
+// explorer
+var idx = -1;
+projects.forEach(function (p, i) { if (p.id === openId) idx = i; });
+var proj = idx >= 0 ? Object.assign({}, projects[idx], { name: projects[idx].fullName || projects[idx].name }) : null;
+var isExplorer = !!proj;
+var next = idx >= 0 ? projects[(idx + 1) % projects.length] : projects[0];
+var prev = idx >= 0 ? projects[(idx - 1 + projects.length) % projects.length] : projects[projects.length - 1];
+var tabs = projects.map(function (p) { var a = p.id === openId; return { id: p.id, label: p.name, color: p.color, open: open(p.id), active: a, bg: a ? 'rgba(255,255,255,0.55)' : 'transparent', weight: a ? '600' : '500' }; });
+var navTree = projects.map(function (p, i) { var a = p.id === openId; return { delay: (200 + i * 70) + 'ms', label: p.fullName || p.name, color: p.color, color2: p.color2, open: open(p.id), current: a ? 'page' : 'false', bg: a ? 'rgba(255,255,255,0.6)' : 'transparent', weight: a ? '600' : '500' }; });
+var back = this.state.back, fwd = this.state.fwd;
+var winTitle = openId === 'about' ? 'About me.txt' : openId === 'contact' ? 'Contact.txt' : openId === 'extra' ? 'What else I do' : '';
+var winColor = openId === 'about' ? accent : openId === 'extra' ? '#E5679B' : '#2BB3A3';
+// Instagram posts: replace each href with the post or reel link
+var IG = 'https://www.instagram.com/theidlewireframer/';
+var posts = [
+{ kind: 'Reel', label: 'Reel 01', href: IG },
+{ kind: 'Photo', label: 'Post 01', href: IG },
+{ kind: 'Reel', label: 'Reel 02', href: IG },
+{ kind: 'Photo', label: 'Post 02', href: IG },
+{ kind: 'Photo', label: 'Post 03', href: IG },
+{ kind: 'Reel', label: 'Reel 03', href: IG },
+{ kind: 'Photo', label: 'Post 04', href: IG },
+{ kind: 'Reel', label: 'Reel 04', href: IG }
+];
+var filter = this.state.filter;
+var extras = posts.filter(function (x) { return filter === 'All' || (filter === 'Videos' ? x.kind === 'Reel' : x.kind === 'Photo'); })
+.map(function (x, i) { return Object.assign({}, x, { isVideo: x.kind === 'Reel', delay: (250 + i * 60) + 'ms' }); });
+var filters = ['All', 'Photos', 'Videos'].map(function (f) { var a = f === filter; return { label: f, active: a, bg: a ? '#15161C' : '#FFFFFF', fg: a ? '#FFFFFF' : '#15161C', border: a ? '#15161C' : '#D6D8E4', pick: function () { self.setState({ filter: f }); } }; });
+var d = new Date(this.state.now);
+var tz = { timeZone: 'Asia/Kolkata' };
+var time, date, shortDate;
+try {
+time = d.toLocaleTimeString('en-IN', Object.assign({ hour: '2-digit', minute: '2-digit', hour12: false }, tz));
+date = d.toLocaleDateString('en-GB', Object.assign({ weekday: 'long', day: 'numeric', month: 'long' }, tz));
+shortDate = d.toLocaleDateString('en-GB', Object.assign({ day: '2-digit', month: '2-digit', year: 'numeric' }, tz));
+} catch (e) { time = '--:--'; date = ''; shortDate = ''; }
+var exp = [
+{ role: 'Product Design Lead', co: 'DZap', dates: 'Jan 2025 — Jun 2026' },
+{ role: 'Product Designer', co: 'BuildBear', dates: 'Mar 2023 — Aug 2024' },
+{ role: 'Community Builder', co: 'Chapterr by get hired.design', dates: 'May 2023 — Feb 2026' },
+{ role: 'Junior Designer', co: 'Girlscript Gunupur', dates: 'Aug 2021 — Sep 2022' },
+{ role: 'Graphic Design Intern', co: 'Zaiko Tiffinboxes', dates: 'Aug — Sep 2021' }
+].map(function (e, i) { return Object.assign({}, e, { delay: (700 + i * 90) + 'ms', dot: i === 0 ? accent : '#9A9CB0', halo: i === 0 ? 'rgba(0,89,255,0.2)' : 'transparent' }); });
+return {
+accent: accent,
+wall: walls[wp] || walls.Dusk,
+iconText: light ? '#15161C' : '#FFFFFF',
+iconShadow: light ? 'none' : '0 1px 2px rgba(40,6,16,0.6), 0 2px 14px rgba(40,6,16,0.45)',
+icons: icons,
+isAbout: openId === 'about',
+isContact: openId === 'contact',
+isExplorer: isExplorer,
+notExplorer: !isExplorer,
+showWindow: !!openId,
+noWindow: !openId,
+winTitle: winTitle,
+winColor: winColor,
+winMax: (isExplorer || openId === 'extra') ? '100%' : '780px',
+isExtra: openId === 'extra',
+extras: extras,
+filters: filters,
+closeWin: function () { self.close('50% 100%'); },
+winAnim: this.state.closing ? 'winClose' : (this.state.anim % 2 ? 'winOpenB' : 'winOpenA'),
+swapAnim: this.state.swap % 2 ? 'swapB' : 'swapA',
+winOrigin: this.state.origin,
+openRoot: open('dzap'),
+proj: proj || { name: '', role: '', date: '', kind: '', ink: '#34364A', tags: [], href: '#', page: 'CaseStudy-DZap.dc.html' },
+tabs: tabs,
+navTree: navTree,
+nextName: next.fullName || next.name,
+nextProj: open(next.id),
+prevName: prev.fullName || prev.name,
+prevProj: open(prev.id),
+noBack: back.length === 0,
+noFwd: fwd.length === 0,
+backOp: back.length ? '1' : '0.35',
+fwdOp: fwd.length ? '1' : '0.35',
+goBack: function () { var b = self.state.back; if (!b.length) return; var prev = b[b.length - 1]; self.setState({ openId: prev, back: b.slice(0, -1), fwd: [self.state.openId].concat(self.state.fwd), closing: false, anim: (self.isProj(prev) && self.isProj(self.state.openId)) ? self.state.anim : self.state.anim + 1, swap: self.state.swap + 1 }); },
+goFwd: function () { var f = self.state.fwd; if (!f.length) return; var nx = f[0]; self.setState({ openId: nx, fwd: f.slice(1), back: self.state.back.concat([self.state.openId]), closing: false, anim: (self.isProj(nx) && self.isProj(self.state.openId)) ? self.state.anim : self.state.anim + 1, swap: self.state.swap + 1 }); },
+startOpen: this.state.startOpen,
+startBg: this.state.startOpen ? 'rgba(255,255,255,0.9)' : 'transparent',
+toggleStart: function () { self.setState({ startOpen: !self.state.startOpen }); },
+time: time, date: date, shortDate: shortDate,
+experience: exp,
+tools: [{ name: 'Figma', pct: '98%' }, { name: 'Maze', pct: '90%' }, { name: 'Framer', pct: '80%' }]
+};
+}
+}
+</script>
+</body>
+</html>

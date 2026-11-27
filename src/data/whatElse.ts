@@ -1,0 +1,53 @@
+import type { IgKind, IgPost } from '../lib/instagram';
+import type { IgViewerPost } from '../components/IgViewer';
+
+/* Shared by the desktop and phone versions of the "What else I do" folder and the socials. */
+
+// Your own posts, hosted with the site (files in public/media). Always shown first in the folder.
+export const FEATURED: IgViewerPost[] = [
+  {
+    key: 'gengar-keeb',
+    kind: 'Reel',
+    label: 'Gengar Keeb',
+    video: '/media/gengar-keeb.mp4',
+    image: '/media/gengar-keeb.jpg',
+    alt: 'Gengar Keeb: a custom mechanical keyboard with purple, pink and black keycaps',
+    aspect: '16 / 9',
+    timestamp: '2026-11-11T00:44:00+05:30',
+  },
+];
+
+// Placeholder tiles shown until Instagram is connected: one of each post type, repeated.
+export const POSTS: { kind: IgKind; label: string; slides?: number }[] = [
+  { kind: 'Reel', label: 'Reel 01' },
+  { kind: 'Photo', label: 'Photo 01' },
+  { kind: 'Carousel', label: 'Carousel 01', slides: 3 },
+  { kind: 'Reel', label: 'Reel 02' },
+  { kind: 'Photo', label: 'Photo 02' },
+  { kind: 'Carousel', label: 'Carousel 02', slides: 4 },
+  { kind: 'Reel', label: 'Reel 03' },
+  { kind: 'Photo', label: 'Photo 03' },
+];
+
+export const SOCIALS = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/adityaaurodipta', icon: '/assets/linkedin.svg' },
+  { label: 'Instagram', href: 'https://www.instagram.com/theidlewireframer/', icon: '/assets/instagram.svg' },
+  { label: 'X', href: 'https://x.com/onchainadi', icon: '/assets/x.svg' },
+  { label: 'Behance', href: 'https://www.behance.net/adityaaurodipta', icon: '/assets/behance.svg' },
+];
+
+/** Folder filters → post type. */
+export const FILTERS: { label: string; kind?: IgKind }[] = [
+  { label: 'All' }, { label: 'Photos', kind: 'Photo' }, { label: 'Reels', kind: 'Reel' }, { label: 'Carousels', kind: 'Carousel' },
+];
+
+/** Tile data for the folder: pinned posts first, then the Instagram feed (or placeholders). */
+export function folderTiles(feed: { status: string; posts: IgPost[] }): IgViewerPost[] {
+  return [...FEATURED, ...(feed.status === 'ready'
+    ? feed.posts.map((p) => ({
+      key: p.id, kind: p.kind, image: p.image, video: p.video, alt: p.alt, slides: p.slides,
+      caption: p.fullCaption, timestamp: p.timestamp,
+      label: p.caption || (p.timestamp ? new Date(p.timestamp).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Instagram post'),
+    }))
+    : POSTS.map((x) => ({ key: x.label, kind: x.kind, label: x.label, slides: Array.from({ length: x.slides || 0 }, () => ({})) })))];
+}

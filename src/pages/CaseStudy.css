@@ -1,0 +1,49 @@
+/* Case study — CaseStudy.dc.html-only rules (shared kit lives in styles/global.css). */
+[style*="color: #3347E6"],[style*="color: #7C2D12"]{color:#0059FF !important}
+.tw{display:inline-block;margin-right:.26em;transition:opacity 420ms ease,translate 560ms cubic-bezier(.22,1,.36,1),filter 420ms ease}
+:where(.page-case) .ph{background-color:#E6E7F0;background-image:repeating-linear-gradient(135deg,rgba(17,17,40,0.06) 0 1px,transparent 1px 14px)}
+
+/* Photos & videos gallery: uniform 16:10 tiles in two columns. With an odd count,
+   the first item becomes a full-width 21:9 feature so the rest pair up evenly. */
+.cs-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cs-gallery img,.cs-gallery video{aspect-ratio:16 / 10}
+.cs-gallery>figure:first-child:nth-last-child(odd){grid-column:1 / -1}
+.cs-gallery>figure:first-child:nth-last-child(odd) img,.cs-gallery>figure:first-child:nth-last-child(odd) video{aspect-ratio:21 / 9}
+@media (max-width: 760px){
+.cs-gallery{grid-template-columns:minmax(0,1fr)}
+.cs-gallery>figure:first-child:nth-last-child(odd) img,.cs-gallery>figure:first-child:nth-last-child(odd) video{aspect-ratio:16 / 10}
+}
+
+/* "From structure to screens" figures read as a sequence, so the odd one out is the
+   last item (the final UI) rather than the first. */
+.cs-gallery--end>figure:first-child:nth-last-child(odd){grid-column:auto}
+.cs-gallery--end>figure:first-child:nth-last-child(odd) img{aspect-ratio:16 / 10}
+.cs-gallery--end>figure:last-child:nth-child(odd){grid-column:1 / -1}
+.cs-gallery--end>figure:last-child:nth-child(odd) img{aspect-ratio:21 / 9}
+@media (max-width: 760px){.cs-gallery--end>figure:last-child:nth-child(odd) img{aspect-ratio:16 / 10}}
+
+/* ---- Tablets and phones: one-row header (tabs scroll sideways if they don't fit) ---- */
+@media (max-width: 899px){
+  .cs-bar{flex-wrap:nowrap !important;padding:8px 12px !important;gap:8px !important}
+  .cs-bar-label,.cs-back-text{display:none}
+  .cs-back{padding:0 12px !important;flex-shrink:0}
+  .cs-tabs{flex:1 1 auto;min-width:0;flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;padding:0 6px}
+  .cs-tabs::-webkit-scrollbar{display:none}
+  .cs-tabs>button{flex-shrink:0}
+  .cs-talk{flex-shrink:0;white-space:nowrap;padding:0 12px !important}
+}
+/* Phones: soft fade on the scrolling tab row, 20px page gutters, shorter top spacing. */
+@media (max-width: 679px){
+  .cs-tabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 12px),transparent 100%)}
+  .page-case section{padding-left:20px !important;padding-right:20px !important}
+  .cs-body>section:first-of-type{padding-top:40px !important}
+  .page-case footer>div{padding-left:20px !important;padding-right:20px !important}
+}
+
+/* ---- Switching projects: content cross-fades in (one keyframe name per project so it replays) ---- */
+@keyframes csIn0{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes csIn1{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes csIn2{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes csIn3{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+.cs-body{animation-duration:320ms;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:both}
+.cs-in-0{animation-name:csIn0}.cs-in-1{animation-name:csIn1}.cs-in-2{animation-name:csIn2}.cs-in-3{animation-name:csIn3}

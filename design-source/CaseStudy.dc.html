@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Aditya Aurodipta — Case study</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>[style*="Space Grotesk"]{font-family:'Inter',Helvetica,Arial,sans-serif !important;font-weight:700 !important;letter-spacing:-0.03em !important}
+[style*="Space Grotesk"] span[style*="color"],.hl{font-family:'Instrument Serif',Georgia,serif !important;font-weight:400 !important;font-style:italic;letter-spacing:-0.01em !important}</style>
+<style>
+body{margin:0;background:#F4F4F8}
+a{color:#0047CC}a:hover{color:#0036A0}
+button{font:inherit}
+[style*="color: #3347E6"],[style*="color: #7C2D12"]{color:#0059FF !important}
+@keyframes txWipe{from{clip-path:inset(-20% -4% 100% -4%);filter:blur(6px)}to{clip-path:inset(-20% -4% -20% -4%);filter:blur(0)}}
+@keyframes txRise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+h1,h2,h3,p,dt,dd,figcaption,blockquote,li{animation:txWipe .9s cubic-bezier(.22,1,.36,1) .08s both}
+@supports (animation-timeline: view()){h1,h2,h3,p,dt,dd,figcaption,blockquote,li{animation:txWipe .9s cubic-bezier(.22,1,.36,1) .08s both,txRise linear both;animation-timeline:auto,view();animation-range:normal,entry 0% cover 22%}}
+.tw{display:inline-block;margin-right:.26em;transition:opacity .6s ease,translate .8s cubic-bezier(.22,1,.36,1),filter .6s ease}
+@keyframes aUp{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
+@keyframes aPop{from{opacity:0;translate:0 16px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
+@keyframes aLeft{from{opacity:0;translate:-32px 0}to{opacity:1;translate:0 0}}
+@keyframes aRight{from{opacity:0;translate:40px 0}to{opacity:1;translate:0 0}}
+@keyframes aBar{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
+@keyframes aDrop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
+@keyframes aWall{0%{background-position:0% 0%}50%{background-position:100% 60%}100%{background-position:0% 0%}}
+@keyframes aFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes aGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes aShine{from{background-position:-200% 0}to{background-position:200% 0}}
+.a-up{animation:aUp .9s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.a-pop{animation:aPop .7s cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--d,0ms)}
+.a-left{animation:aLeft .8s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.a-right{animation:aRight .9s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.a-bar{animation:aBar .8s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
+.a-drop{animation:aDrop .7s cubic-bezier(.22,1,.36,1) both}
+.a-grow{transform-origin:left;animation:aGrow 1.4s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,600ms)}
+.lift{transition:transform .45s cubic-bezier(.34,1.56,.64,1),box-shadow .35s ease,background-color .2s ease}
+.lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(10,12,40,.16)}
+.lift:active{transform:translateY(-1px) scale(.98)}
+.press{transition:transform .3s cubic-bezier(.34,1.56,.64,1),background-color .2s ease,filter .2s ease}
+.press:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.press:active{transform:scale(.96)}
+.wiggle svg,.wiggle>span:first-child{transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.wiggle:hover svg,.wiggle:hover>span:first-child{transform:translateY(-5px) rotate(-4deg) scale(1.08)}
+.wiggle:active svg{transform:scale(.92)}
+.float{animation:aFloat 5s ease-in-out infinite}
+@supports (animation-timeline: view()){
+.reveal{animation:aUp linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
+.reveal-pop{animation:aPop linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+.zoom{animation:csZoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
+.progress{animation:aGrow linear both;animation-timeline:scroll(root)}
+}
+@keyframes csZoom{from{scale:.9;opacity:.6}to{scale:1;opacity:1}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+.ph{background-color:#E6E7F0;background-image:repeating-linear-gradient(135deg,rgba(17,17,40,0.06) 0 1px,transparent 1px 14px)}
+</style>
+</helmet>
+<div id="cs-top" style="position: relative; font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; color: #15161C; background: #F4F4F8; min-height: 100vh">
+
+<!-- APP BAR -->
+<header class="a-drop" style="position: sticky; top: 0; z-index: 10; background: rgba(21,22,28,0.92); backdrop-filter: blur(16px); color: #FFFFFF">
+<div aria-hidden="true" class="progress" style="position: absolute; left: 0; right: 0; bottom: 0; height: 3px; transform: scaleX(0); transform-origin: left; background: {{p.color}}"></div>
+<div style="max-width: 1280px; margin: 0 auto; padding: 10px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px">
+<div style="display: flex; align-items: center; gap: 14px">
+<a href="Main.dc.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 8px; background: rgba(255,255,255,0.1); color: #FFFFFF; font-size: 13px; font-weight: 600; text-decoration: none">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>Desktop</a>
+<span style="font-size: 13px; color: #B9BBCC">Case Study Viewer</span>
+</div>
+<div role="tablist" aria-label="Case studies" style="display: flex; flex-wrap: wrap; gap: 4px">
+<sc-for list="{{tabs}}" as="tab" hint-placeholder-count="4">
+<button type="button" role="tab" class="press" aria-selected="{{tab.active}}" onClick="{{tab.pick}}" style="display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border: 0; border-radius: 8px; background: {{tab.bg}}; color: {{tab.fg}}; font-size: 13px; font-weight: 600; cursor: pointer">
+<span aria-hidden="true" style="width: 12px; height: 10px; border-radius: 2px; background: {{tab.color}}"></span>{{tab.label}}</button>
+</sc-for>
+</div>
+<a href="https://calendly.com/workwith-adiiityaa/30min" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 8px; background: #FFFFFF; color: #15161C; font-size: 13px; font-weight: 600; text-decoration: none" class="press">Let’s talk</a>
+</div>
+</header>
+
+<!-- HERO -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div class="a-up" style="--d: 150ms; display: flex; align-items: center; gap: 12px; font-size: 14px; color: #4A4C5C">
+<svg aria-hidden="true" width="28" height="24" viewBox="0 0 48 42"><path d="M2 7a5 5 0 0 1 5-5h12l5 5h17a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="{{p.color2}}"></path><path d="M2 14a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="{{p.color}}"></path></svg>
+<span>Projects</span><span aria-hidden="true">›</span><span style="font-weight: 600; color: #15161C">{{p.name}}</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 18px; max-width: 980px">
+<span class="a-up" style="--d: 260ms; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{p.ink}}">{{p.kind}}</span>
+<h1 class="a-up" style="--d: 370ms; margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(44px, 6vw, 88px); line-height: 0.98; letter-spacing: -0.04em">{{p.title}}</h1>
+<p class="a-up" style="--d: 480ms; margin: 0; font-size: 21px; line-height: 1.55; color: #34364A; max-width: 760px">{{p.intro}}</p>
+</div>
+<dl class="a-up" style="--d: 590ms; margin: 8px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: #DCDDE8; border: 1px solid #DCDDE8; border-radius: 14px; overflow: hidden">
+<sc-for list="{{p.meta}}" as="m" hint-placeholder-count="4">
+<div class="a-pop" style="--d: {{m.delay}}; background: #FFFFFF; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px">
+<dt style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4C5C">{{m.k}}</dt>
+<dd style="margin: 0; font-size: 16px; font-weight: 600">{{m.v}}</dd>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<!-- COVER -->
+<section aria-label="Cover" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+<sc-if value="{{isDZap}}" hint-placeholder-val="{{false}}">
+<div class="zoom"><img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="DZap product walkthrough" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 20px; background: #EEF0F6"></div>
+</sc-if>
+<sc-if value="{{isBuildBear}}" hint-placeholder-val="{{false}}">
+<div class="zoom"><img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="BuildBear product image" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 20px; background: #EEF0F6"></div>
+</sc-if>
+<sc-if value="{{isLMS}}" hint-placeholder-val="{{false}}">
+<div class="zoom"><img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="LMS cover image" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 20px; background: #EEF0F6"></div>
+</sc-if>
+<sc-if value="{{isCarPanda}}" hint-placeholder-val="{{false}}">
+<div class="zoom"><img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Car Panda cover image" style="display: block; width: 100%; aspect-ratio: 16 / 8; object-fit: cover; border-radius: 20px; background: #EEF0F6"></div>
+</sc-if>
+</section>
+
+<!-- STORY -->
+<sc-if value="{{p.isBrand}}" hint-placeholder-val="{{true}}">
+<section style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 64px">
+<sc-for list="{{p.sections}}" as="s" hint-placeholder-count="3">
+<div class="reveal" style="display: flex; flex-wrap: wrap; gap: 20px 64px">
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 8px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; color: {{p.ink}}">{{s.num}}</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">{{s.t1}} <span style="color: #3347E6; font-size: 1.15em">{{s.t2}}</span></h2>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0; font-size: 19px; line-height: 1.7; color: #2A2C3C">{{s.body}}</p>
+<sc-if value="{{s.hasCards}}" hint-placeholder-val="{{false}}">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{s.cards}}" as="c" hint-placeholder-count="3">
+<div class="reveal-pop lift" style="padding: 18px; border-radius: 12px; background: #FFFFFF; border: 1px solid #E3E4EE; display: flex; flex-direction: column; gap: 10px">
+<span aria-hidden="true" style="width: 28px; height: 28px; border-radius: 8px; background: {{p.soft}}; color: {{p.ink}}; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700">{{c.n}}</span>
+<span style="font-size: 15px; font-weight: 600; line-height: 1.4">{{c.t}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-for>
+</section>
+</sc-if>
+
+<!-- UX RESEARCH CASE STUDY -->
+<sc-if value="{{p.isUX}}" hint-placeholder-val="{{false}}">
+
+<section class="reveal" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{p.ink}}">01 · Overview</span><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em">The <span style="color: #3347E6; font-size: 1.12em">problem</span></h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 16px">
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E4EE; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 700; color: #4A4C5C">Problem statement</span>
+<p style="margin: 0; font-size: 20px; line-height: 1.55; color: #15161C">{{p.ux.problem}}</p>
+</div>
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E4EE; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 700; color: #4A4C5C">Goals</span>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{p.ux.goals}}" as="g" hint-placeholder-count="3">
+<li style="display: flex; gap: 12px; align-items: flex-start"><span aria-hidden="true" style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px; background: {{p.soft}}; color: {{p.ink}}; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">{{g.n}}</span><span style="font-size: 17px; line-height: 1.5">{{g.t}}</span></li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="reveal" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{p.ink}}">02 · Process</span><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em">How I <span style="color: #3347E6; font-size: 1.12em">approached it</span></h2></div>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{p.ux.process}}" as="st" hint-placeholder-count="5">
+<li class="reveal-pop lift" style="background: #FFFFFF; border: 1px solid #E3E4EE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 10px; position: relative">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 600; color: {{p.ink}}">{{st.n}}</span>
+<span style="font-size: 17px; font-weight: 700">{{st.t}}</span>
+<span style="font-size: 14px; line-height: 1.5; color: #4A4C5C">{{st.b}}</span>
+</li>
+</sc-for>
+</ol>
+</section>
+
+<section class="reveal" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{p.ink}}">03 · Research</span><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em">Qualitative &amp; <span style="color: #3347E6; font-size: 1.12em">quantitative</span></h2><p style="margin: 0; font-size: 18px; line-height: 1.6; color: #34364A">{{p.ux.researchSub}}</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px">
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E4EE; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-size: 20px; font-weight: 700">{{p.ux.quali.title}}</span><span style="font-size: 14px; color: #4A4C5C">{{p.ux.quali.who}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{p.ux.quali.methods}}" as="mt" hint-placeholder-count="3"><span style="font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: {{p.soft}}; color: {{p.ink}}">{{mt}}</span></sc-for></div>
+<sc-if value="{{p.ux.hasPoints}}" hint-placeholder-val="{{false}}">
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{p.ux.quali.points}}" as="pt" hint-placeholder-count="3">
+<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.5"><span aria-hidden="true" style="color: {{p.ink}}; font-weight: 700">→</span><span>{{pt}}</span></li>
+</sc-for>
+</ul>
+</sc-if>
+<sc-if value="{{p.ux.hasQuote}}" hint-placeholder-val="{{true}}">
+<blockquote style="margin: 0; padding: 20px 22px; border-radius: 12px; background: #F4F4F8; display: flex; flex-direction: column; gap: 10px">
+<p style="margin: 0; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-size: 24px; line-height: 1.35; color: #15161C">“{{p.ux.quali.quote}}”</p>
+<span style="font-size: 13px; color: #4A4C5C">{{p.ux.quali.quoteBy}}</span>
+</blockquote>
+</sc-if>
+</div>
+<div class="lift" style="background: #FFFFFF; border: 1px solid #E3E4EE; border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-size: 20px; font-weight: 700">{{p.ux.quant.title}}</span><span style="font-size: 14px; color: #4A4C5C">{{p.ux.quant.who}}</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{p.ux.quant.methods}}" as="mt" hint-placeholder-count="2"><span style="font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: {{p.soft}}; color: {{p.ink}}">{{mt}}</span></sc-for></div>
+<sc-if value="{{p.ux.hasContext}}" hint-placeholder-val="{{false}}"><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #34364A">{{p.ux.quant.context}}</p></sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{p.ux.quant.stats}}" as="sx" hint-placeholder-count="3">
+<div style="padding: 16px; border-radius: 12px; background: #F4F4F8; display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 600; color: #3347E6">{{sx.v}}</span>
+<span style="font-size: 13px; line-height: 1.45; color: #34364A">{{sx.l}}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section class="reveal" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{p.ink}}">04 · Synthesis</span><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em">Key <span style="color: #3347E6; font-size: 1.12em">insights</span></h2></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px">
+<sc-for list="{{p.ux.insights}}" as="ins" hint-placeholder-count="3">
+<div class="reveal-pop lift" style="background: #FFFFFF; border: 1px solid #E3E4EE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 12px; border-top: 4px solid {{p.color}}">
+<span style="font-size: 13px; font-weight: 700; color: {{p.ink}}">Insight {{ins.n}}</span>
+<span style="font-size: 19px; font-weight: 700; line-height: 1.3">{{ins.t}}</span>
+<span style="font-size: 15px; line-height: 1.55; color: #4A4C5C">{{ins.b}}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section class="reveal" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{p.ink}}">05 · Users</span><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em">Persona &amp; <span style="color: #3347E6; font-size: 1.12em">journey</span></h2></div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div class="lift" style="flex: 1 1 300px; background: #FFFFFF; border: 1px solid #E3E4EE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 14px">
+<sc-if value="{{isLMS}}" hint-placeholder-val="{{false}}">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Persona photo" style="width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; object-fit: cover; display: block; background: #EEF0F6">
+</sc-if>
+<sc-if value="{{isCarPanda}}" hint-placeholder-val="{{false}}">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Persona photo" style="width: 64px; height: 64px; border-radius: 50%; flex-shrink: 0; object-fit: cover; display: block; background: #EEF0F6">
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 18px; font-weight: 700">{{p.ux.persona.name}}</span><span style="font-size: 14px; color: #4A4C5C">{{p.ux.persona.role}}</span></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4C5C">Goals</span><span style="font-size: 15px; line-height: 1.5">{{p.ux.persona.goals}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #4A4C5C">Frustrations</span><span style="font-size: 15px; line-height: 1.5">{{p.ux.persona.pains}}</span></div>
+</div>
+<div style="background: #FFFFFF; border: 1px solid #E3E4EE; border-radius: 16px; padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 999 1 560px; min-width: 0">
+<span style="font-size: 13px; font-weight: 700; color: #4A4C5C">{{p.ux.journeyLabel}}</span>
+<ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px">
+<sc-for list="{{p.ux.journey}}" as="j" hint-placeholder-count="5">
+<li style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 12px; background: #F4F4F8">
+<span style="font-size: 12px; font-weight: 700; color: {{p.ink}}">{{j.n}}</span>
+<span style="font-size: 16px; font-weight: 700">{{j.stage}}</span>
+<span style="font-size: 13px; line-height: 1.45; color: #4A4C5C">{{j.pain}}</span>
+</li>
+</sc-for>
+</ol>
+</div>
+</div>
+</section>
+
+<section class="reveal" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 12px; max-width: 760px"><span style="font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{p.ink}}">06 · Design</span><h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(30px, 3.2vw, 44px); font-weight: 600; line-height: 1.05; letter-spacing: -0.02em">From structure to <span style="color: #3347E6; font-size: 1.12em">screens</span></h2></div>
+<sc-if value="{{p.ux.hasFeatures}}" hint-placeholder-val="{{false}}">
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: stretch">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 700; color: #4A4C5C">{{p.ux.featuresTitle}}</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px">
+<sc-for list="{{p.ux.features}}" as="ft" hint-placeholder-count="3">
+<div class="reveal-pop lift" style="background: #FFFFFF; border: 1px solid #E3E4EE; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 17px; font-weight: 700">{{ft.t}}</span><span style="font-size: 14px; line-height: 1.5; color: #4A4C5C">{{ft.b}}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 280px; padding: 20px; border-radius: 16px; background: #15161C; color: #FFFFFF; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 13px; font-weight: 700; color: {{p.onDark}}">My aims for the solution</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{p.ux.aims}}" as="am" hint-placeholder-count="3"><li style="display: flex; gap: 10px; font-size: 15px; line-height: 1.45"><span aria-hidden="true" style="color: {{p.onDark}}">→</span><span>{{am}}</span></li></sc-for>
+</ul>
+</div>
+</div>
+</sc-if>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 20px">
+<sc-if value="{{isLMS}}" hint-placeholder-val="{{false}}">
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Sketches" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Sketches</span><span style="font-size: 14px; color: #4A4C5C">Dashboard, cohort chat and live session on paper</span></figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="High-fidelity wireframes" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">High-fidelity wireframes</span><span style="font-size: 14px; color: #4A4C5C">Dashboard, inbox, cohort chat and live session</span></figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Final UI" style="display: block; width: 100%; aspect-ratio: 1512 / 982; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Final UI</span><span style="font-size: 14px; color: #4A4C5C">Login, OTP, dashboard, journey, inbox, cohort chat and live session</span></figcaption>
+</figure>
+</sc-if>
+<sc-if value="{{isCarPanda}}" hint-placeholder-val="{{false}}">
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Information architecture" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Information architecture</span><span style="font-size: 14px; color: #4A4C5C">App structure and core flows</span></figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Wireframes" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Wireframes</span><span style="font-size: 14px; color: #4A4C5C">Low-fidelity mobile screens</span></figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Visual design" style="display: block; width: 100%; aspect-ratio: 1512 / 908; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 700">Visual design</span><span style="font-size: 14px; color: #4A4C5C">Final high-fidelity UI</span></figcaption>
+</figure>
+</sc-if>
+</div>
+</section>
+
+</sc-if>
+
+<!-- GALLERY -->
+<sc-if value="{{p.hasGallery}}" hint-placeholder-val="{{true}}">
+<section style="max-width: 1280px; margin: 0 auto; padding: 64px 32px 24px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<h2 class="reveal" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Photos &amp; <span style="color: #3347E6; font-size: 1.12em">videos</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 20px">
+<sc-if value="{{isDZap}}" hint-placeholder-val="{{false}}">
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Product UI screens" style="display: block; width: 100%; aspect-ratio: 2940 / 1912; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Product UI screens</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Marketing creatives" style="display: block; width: 100%; aspect-ratio: 4096 / 3626; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Marketing creatives</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<video src="./assets/6f6c8780dac4b6c8b9f8c7d479cbd2b5.mp4" poster="./assets/8c737b3ebd1645890ebee6a19d2a129b.png" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Product walkthrough" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6"></video>
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Product walkthrough · video</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<video src="./assets/6f6c8780dac4b6c8b9f8c7d479cbd2b5.mp4" poster="./assets/8c737b3ebd1645890ebee6a19d2a129b.png" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Feature launch animation" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6"></video>
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Feature launch animation · video</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<video src="./assets/6f6c8780dac4b6c8b9f8c7d479cbd2b5.mp4" poster="./assets/8c737b3ebd1645890ebee6a19d2a129b.png" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Campaign motion graphic" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6"></video>
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Campaign motion graphic · video</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Brand visual" style="display: block; width: 100%; aspect-ratio: 6 / 5; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Brand visual</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Product showcase" style="display: block; width: 100%; aspect-ratio: 3376 / 2110; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Product showcase</figcaption>
+</figure>
+</sc-if>
+<sc-if value="{{isBuildBear}}" hint-placeholder-val="{{false}}">
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Product interface" style="display: block; width: 100%; aspect-ratio: 3376 / 2108; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Product interface</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Brand shape study" style="display: block; width: 100%; aspect-ratio: 6 / 5; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Brand shape study</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<video src="./assets/6f6c8780dac4b6c8b9f8c7d479cbd2b5.mp4" poster="./assets/8c737b3ebd1645890ebee6a19d2a129b.png" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Product demo" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6"></video>
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Product demo · video</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<video src="./assets/6f6c8780dac4b6c8b9f8c7d479cbd2b5.mp4" poster="./assets/8c737b3ebd1645890ebee6a19d2a129b.png" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Campaign reel" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6"></video>
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Campaign reel · video</figcaption>
+</figure>
+</sc-if>
+<sc-if value="{{isLMS}}" hint-placeholder-val="{{false}}">
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="Concept artwork" style="display: block; width: 100%; aspect-ratio: 6 / 5; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Concept artwork</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<video src="./assets/6f6c8780dac4b6c8b9f8c7d479cbd2b5.mp4" poster="./assets/8c737b3ebd1645890ebee6a19d2a129b.png" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Prototype walkthrough" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6"></video>
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Prototype walkthrough · video</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<video src="./assets/6f6c8780dac4b6c8b9f8c7d479cbd2b5.mp4" poster="./assets/8c737b3ebd1645890ebee6a19d2a129b.png" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Live session flow" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6"></video>
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Live session flow · video</figcaption>
+</figure>
+</sc-if>
+<sc-if value="{{isCarPanda}}" hint-placeholder-val="{{false}}">
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<img src="./assets/ad8847a3a7d71df7e9883d4e2fd0a29d.svg" alt="App concept artwork" style="display: block; width: 100%; aspect-ratio: 6 / 5; object-fit: cover; border-radius: 16px; background: #EEF0F6">
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">App concept artwork</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<video src="./assets/6f6c8780dac4b6c8b9f8c7d479cbd2b5.mp4" poster="./assets/8c737b3ebd1645890ebee6a19d2a129b.png" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Prototype walkthrough" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6"></video>
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Prototype walkthrough · video</figcaption>
+</figure>
+<figure class="reveal-pop" style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="lift" style="position: relative">
+<video src="./assets/6f6c8780dac4b6c8b9f8c7d479cbd2b5.mp4" poster="./assets/8c737b3ebd1645890ebee6a19d2a129b.png" autoplay="" muted="" loop="" playsinline="" preload="metadata" aria-label="Buy and sell flow" style="display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 16px; background: #EEF0F6"></video>
+</div>
+<figcaption style="font-size: 14px; color: #4A4C5C">Buy &amp; sell flow · video</figcaption>
+</figure>
+</sc-if>
+</div>
+</section>
+</sc-if>
+
+<!-- TAKEAWAY -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 72px 32px; box-sizing: border-box">
+<div class="reveal" style="border-radius: 24px; background: #15161C; color: #FFFFFF; padding: clamp(32px, 5vw, 64px); display: flex; flex-direction: column; gap: 18px">
+<span style="font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: {{p.onDark}}">Takeaway</span>
+<p ref="{{setTake}}" aria-label="{{p.takeaway}}" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 3vw, 40px); font-weight: 500; line-height: 1.2; letter-spacing: -0.02em; max-width: 960px"><sc-for list="{{takeWords}}" as="w" hint-placeholder-count="12"><span aria-hidden="true" class="tw" style="transition-delay: {{w.d}}; opacity: {{w.op}}; translate: {{w.y}}; filter: {{w.blur}}">{{w.w}}</span></sc-for></p>
+</div>
+</section>
+
+<!-- MORE PROJECTS -->
+<section style="max-width: 1280px; margin: 0 auto; padding: 24px 32px 96px; box-sizing: border-box; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 12px">
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">More projects</h2>
+<a href="Main.dc.html" style="font-size: 15px; font-weight: 600">Back to desktop</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<sc-for list="{{others}}" as="o" hint-placeholder-count="3">
+<button type="button" class="reveal-pop lift wiggle" onClick="{{o.pick}}" style="padding: 20px; border-radius: 16px; border: 1px solid #DCDDE8; background: #FFFFFF; color: #15161C; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 14px">
+<svg aria-hidden="true" width="40" height="35" viewBox="0 0 48 42"><path d="M2 7a5 5 0 0 1 5-5h12l5 5h17a5 5 0 0 1 5 5v23a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="{{o.color2}}"></path><path d="M2 14a3 3 0 0 1 3-3h38a3 3 0 0 1 3 3v21a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="{{o.color}}"></path></svg>
+<span style="display: flex; flex-direction: column; gap: 4px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 600">{{o.name}}</span>
+<span style="font-size: 14px; color: #4A4C5C">{{o.kind}} · {{o.year}}</span>
+</span>
+<span style="font-size: 14px; font-weight: 600; color: {{o.ink}}">Read case study →</span>
+</button>
+</sc-for>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #FFFFFF; border-top: 1px solid #DCDDE8">
+<div class="reveal" style="max-width: 1280px; margin: 0 auto; padding: 48px 32px; box-sizing: border-box; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.02em">Have a project in <span class="hl">mind</span>?</span>
+<a href="mailto:workwith.adiiityaa@gmail.com" style="font-size: 16px; font-weight: 500">workwith.adiiityaa@gmail.com</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<a href="https://calendly.com/workwith-adiiityaa/30min" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 8px; background: #15161C; color: #FFFFFF; font-size: 14px; font-weight: 600; text-decoration: none" class="press">Book a 30-min call</a>
+<a href="https://www.linkedin.com/in/adityaaurodipta" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #DCDDE8; color: #15161C; font-size: 14px; font-weight: 600; text-decoration: none">LinkedIn</a>
+<a href="https://x.com/onchainadi" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #DCDDE8; color: #15161C; font-size: 14px; font-weight: 600; text-decoration: none">X</a>
+<a href="https://www.instagram.com/theidlewireframer/" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; border: 1px solid #DCDDE8; color: #15161C; font-size: 14px; font-weight: 600; text-decoration: none">Instagram</a>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"project":{"editor":"enum","default":"DZap","options":["DZap","BuildBear","LMS","Car Panda"]},"$preview":{"width":1440,"height":4400}}'>
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+this.state = { picked: null, seen: false };
+}
+componentDidMount() {
+var self = this;
+try {
+this.io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting !== self.state.seen) self.setState({ seen: e.isIntersecting }); }); }, { threshold: 0.35 });
+if (this.takeEl) this.io.observe(this.takeEl);
+} catch (e) { this.setState({ seen: true }); }
+}
+componentWillUnmount() {
+try { if (this.io) this.io.disconnect(); } catch (e) {}
+}
+renderVals() {
+var self = this;
+var P = [
+{
+id: 'DZap', name: 'DZap', year: '2025–26', kind: 'DeFi platform', color: '#7B6CF6', color2: '#5A4BD6', ink: '#5446CF', soft: '#ECEAFE', onDark: '#B7AEFF',
+title: 'DZap',
+intro: 'I led product and marketing design at DZap, simplifying DeFi experiences and building the brand’s visual identity across the product, website and social channels.',
+meta: [{ k: 'Industry', v: 'Crypto / DeFi / Web3' }, { k: 'Client', v: 'DZap' }, { k: 'Role', v: 'Product Design Lead' }, { k: 'Timeline', v: 'Jan 2025 – Jun 2026' }],
+cover: 'Product walkthrough video',
+sections: [
+{ title: 'Product design', body: 'DZap packs a lot of powerful DeFi features into one product. My job was to make complex flows feel user-friendly and easy to follow, from single swaps to multi-step, cross-chain transactions.', cards: ['Batch Swaps', 'Ghost Mode', 'Unified Liquidity', 'DZap Agents', 'Cross-chain transactions'], media: 'Product UI screens', ratio: '2940 / 1912' },
+{ title: 'Marketing & motion', body: 'Alongside the product, I created marketing creatives, motion graphics and animated visuals for the website, X and campaigns: landing page illustrations, product animations, partnership announcements and feature launches.', media: 'Marketing creatives', ratio: '4096 / 3626' }
+],
+gallery: [{ label: 'Feature launch animation', ratio: '16 / 10', video: true }, { label: 'Campaign motion graphic', ratio: '16 / 10', video: true }, { label: 'Brand visual', ratio: '6 / 5', video: false }, { label: 'Product showcase', ratio: '3376 / 2110', video: false }],
+takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.'
+},
+{
+id: 'BuildBear', name: 'BuildBear', year: '2023–24', kind: 'Web3 developer SaaS', color: '#F2A93B', color2: '#D2861A', ink: '#9A5A08', soft: '#FDF0DC', onDark: '#FFC977',
+title: 'BuildBear',
+intro: 'I worked on product and marketing design at BuildBear.io, turning complex Web3 developer workflows into clear, intuitive and engaging interfaces.',
+meta: [{ k: 'Industry', v: 'Web3 / SaaS' }, { k: 'Client', v: 'BuildBear' }, { k: 'Role', v: 'UI/UX & Marketing' }, { k: 'Timeline', v: 'Mar 2023 – Aug 2024' }],
+cover: 'BuildBear product image',
+sections: [
+{ title: 'Product design', body: 'BuildBear serves developers working with technical Web3 tooling. I focused on simplifying those technical concepts and improving user journeys, so the product felt approachable without losing depth. I also planned and implemented the design system that kept it consistent.', cards: ['Simplified technical concepts', 'Clearer user journeys', 'Design system'] },
+{ title: 'Marketing design', body: 'Beyond the product, I designed marketing creatives, campaign visuals, landing pages and product announcements for social and promotional campaigns, building a consistent visual language for crypto and DeFi topics.', cards: ['Campaign visuals', 'Landing pages', 'Product announcements'] }
+],
+gallery: [{ label: 'Product interface', ratio: '3376 / 2108', video: false }, { label: 'Brand shape study', ratio: '6 / 5', video: false }],
+takeaway: 'Good UX thinking and strong visual design together can bridge the gap between a technical product and the people who use it.'
+},
+{
+id: 'LMS', name: 'LMS', year: '2022', kind: 'UX research case study', color: '#2BB3A3', color2: '#178F82', ink: '#0F7268', soft: '#DDF4F1', onDark: '#7FE0D3',
+title: 'Learning Management System',
+intro: 'A UX case study for MyCaptain’s learning platform: bringing courses, projects, chats and live sessions into one web app, so mentees stop switching between tools to get work done.',
+meta: [{ k: 'Client', v: 'MyCaptain' }, { k: 'Type', v: 'UX case study · SaaS' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: '7 December 2022' }],
+cover: 'LMS cover image',
+sections: [
+{ title: 'The focus', body: 'The project centred on understanding user needs, identifying pain points in existing learning platforms, and designing intuitive solutions for three core areas.', cards: ['Course management', 'Content discovery', 'Student engagement'] },
+{ title: 'Process', body: 'I worked through research, information architecture, wireframing and visual design to shape the product end to end.', cards: ['Research', 'Information architecture', 'Wireframing', 'Visual design'], media: 'LMS interface', ratio: '1512 / 982' }
+],
+ux: {"problem": "On the MyCaptain web app, information is scattered across the website. As a mentee and student, I had to keep switching between apps and websites to submit projects and chat with other mentees and captains, and it got in the way of actually working.", "goals": ["Reduce frustration by making the MyCaptain web app easier for everyone who uses it", "Bring courses, projects and profile details together in one place", "Add in-built meetings and a personal messenger from MyCaptain itself"], "process": [["Discover", "Surveyed mentees and analysed competing UI/UX bootcamps"], ["Define", "Persona, pain points and the mentee task flow"], ["Ideate", "Paper sketches of the dashboard, cohort chat and live session"], ["Design", "High-fidelity wireframes and the final UI"]], "quali": {"title": "Competitor analysis", "methods": ["10K Designers", "Designwings"], "who": "2 UI/UX bootcamps", "points": ["Neither bootcamp has its own LMS, so learners juggle third-party tools", "10K Designers is quite expensive", "Designwings has buttons that don’t work"], "quote": "", "quoteBy": ""}, "quant": {"title": "Quantitative research", "methods": ["Survey of mentees"], "who": "17–28 responses per question", "context": "Mentees were using Zoom or Google Meet for calls and live sessions, and Slack, Discord or WhatsApp for course and deadline updates.", "stats": [{"v": "72%", "l": "(14 of 20) would prefer in-built meetings and chat, to save time switching between apps"}, {"v": "53%", "l": "(9 of 17) use Discord for its voice channels, text channels and live streaming"}, {"v": "35%", "l": "(10 of 28) want the app to look aesthetic"}]}, "insights": [["Switching apps is the biggest drain", "Most mentees wanted meetings and chat built into the platform instead of spread across tools."], ["Mentees already think in channels", "Discord’s voice and text channels and live streaming are what people use today, so the LMS should feel familiar."], ["Looks matter too", "A clean, aesthetic interface was a stated need, not a nice-to-have."], ["Competitors leave a gap", "Neither 10K Designers nor Designwings has its own LMS."]], "persona": {"name": "Amani Waheed", "role": "Community Manager · 22 · Bangalore · B.Tech graduate", "goals": "A recent graduate working in IT who has loved UX since school, looking for a UI/UX cohort to kick-start her design career.", "pains": "Constantly switching between apps for information about the cohort and projects, and keeping track of session dates."}, "researchSub": "A survey of mentees showed how widespread the problem was, and a look at competing bootcamps showed what the market was missing.", "journeyLabel": "Task flow · a mentee going through the LMS", "journey": [["Login", "Sign in and verify with a one-time code"], ["Dashboard", "Projects, calendar and today’s to-do list"], ["Group chats", "Cohort text and voice channels"], ["Inbox", "Personal messages with mentees and captains"], ["Meetings", "Join live sessions without leaving the app"]], "featuresTitle": "Features to resolve user needs", "features": [["Personal & group chat", "Message mentees and captains, or the whole cohort."], ["Voice channels", "Discord-style voice and text channels for mentees."], ["In-built meetings", "Live sessions with chat, right inside the LMS."]], "aims": ["Stay true to the subtleties of the MyCaptain website", "Keep colour changes minimal", "Build in the features users asked for"], "design": [["Sketches", "Dashboard, cohort chat and live session on paper", "16 / 10"], ["High-fidelity wireframes", "Dashboard, inbox, cohort chat and live session", "16 / 10"], ["Final UI", "Login, OTP, dashboard, journey, inbox, cohort chat and live session", "1512 / 982"]]},
+gallery: [{ label: 'Concept artwork', ratio: '6 / 5', video: false }],
+takeaway: 'Putting courses, chats, voice channels and live sessions in one place tackles the frustration mentees raised most: switching between apps.'
+},
+{
+id: 'Car Panda', name: 'Car Panda', year: '2022', kind: 'UX research case study · Mobile', color: '#F07263', color2: '#CF5143', ink: '#A9372A', soft: '#FDE5E1', onDark: '#FFA79B',
+title: 'Car Panda',
+intro: 'A UX/UI case study for Car Panda, a mobile app for buying and selling second-hand cars.',
+meta: [{ k: 'Type', v: 'UI/UX case study' }, { k: 'Platform', v: 'Mobile app' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: 'November 2022' }],
+cover: 'Car Panda cover image',
+sections: [
+{ title: 'The problem', body: 'Buying or selling a used car is stressful. People struggle at three points in the journey.', cards: ['Searching for pre-owned cars', 'Judging whether a listing is good', 'Connecting with buyers or sellers'] },
+{ title: 'Process', body: 'Through user research, information architecture, wireframing and visual design, the goal was a car-buying experience that feels seamless, intuitive and trustworthy.', cards: ['User research', 'Information architecture', 'Wireframing', 'Visual design'] },
+{ title: 'The solution', body: 'The case study walks through the design process, the key user pain points, and the solutions that make the second-hand car market easier to navigate.', media: 'Car Panda app screens', ratio: '1512 / 908' }
+],
+ux: {"problem": "People find it hard to search for pre-owned cars, judge whether a listing can be trusted, and connect with buyers or sellers.", "goals": ["Make searching for a used car fast and focused", "Help buyers judge listings with confidence", "Make it easy and safe to connect buyers and sellers"], "process": [["Research", "Interviews and a survey with buyers and sellers"], ["Synthesis", "Affinity mapping into themes and insights"], ["Information architecture", "App structure and core flows"], ["Wireframing", "Low-fidelity mobile screens"], ["Visual design", "High-fidelity UI and components"]], "quali": {"methods": ["User interviews", "Competitive analysis"], "who": "[N] buyers & sellers", "quote": "[Add a quote from an interview]", "quoteBy": "[Participant role]"}, "quant": {"methods": ["Online survey"], "who": "[N] respondents", "stats": [{"v": "[XX%]", "l": "[What this number measures]"}, {"v": "[XX%]", "l": "[What this number measures]"}, {"v": "[XX%]", "l": "[What this number measures]"}]}, "insights": [["Searching", "[What you learned about how people search for used cars]"], ["Trust", "[What you learned about judging whether a listing is genuine]"], ["Connecting", "[What you learned about reaching buyers or sellers]"]], "persona": {"name": "[Persona name]", "role": "[Buyer / seller, age]", "goals": "[What they want to achieve]", "pains": "[What gets in their way today]"}, "journey": [["Search", "[Pain point at this stage]"], ["Compare", "[Pain point at this stage]"], ["Inspect", "[Pain point at this stage]"], ["Contact", "[Pain point at this stage]"], ["Buy", "[Pain point at this stage]"]], "design": [["Information architecture", "App structure and core flows", "16 / 10"], ["Wireframes", "Low-fidelity mobile screens", "16 / 10"], ["Visual design", "Final high-fidelity UI", "1512 / 908"]]},
+gallery: [{ label: 'App concept artwork', ratio: '6 / 5', video: false }],
+takeaway: 'Clear listings and a trustworthy flow make it much easier to navigate the second-hand car market with confidence.'
+}
+];
+var cur = this.state.picked || this.props.project || 'DZap';
+var idx = 0;
+P.forEach(function (x, i) { if (x.id === cur) idx = i; });
+var pick = function (id) { return function () { self.setState({ picked: id }); try { var el = document.getElementById('cs-top'); if (el) el.scrollIntoView({ behavior: 'smooth' }); } catch (e) {} }; };
+var raw = P[idx];
+var prepUX = function (u) {
+var n = function (i) { return String(i + 1); };
+return {
+problem: u.problem,
+goals: u.goals.map(function (t, i) { return { t: t, n: n(i) }; }),
+process: u.process.map(function (s, i) { return { n: '0' + (i + 1), t: s[0], b: s[1] }; }),
+quali: Object.assign({ title: 'Qualitative', points: [] }, u.quali),
+quant: Object.assign({ title: 'Quantitative', context: '' }, u.quant),
+hasPoints: !!(u.quali.points && u.quali.points.length),
+hasQuote: !!u.quali.quote,
+hasContext: !!u.quant.context,
+journeyLabel: u.journeyLabel || 'User journey',
+featuresTitle: u.featuresTitle || '',
+features: (u.features || []).map(function (s) { return { t: s[0], b: s[1] }; }),
+aims: u.aims || [],
+hasFeatures: !!(u.features && u.features.length),
+researchSub: u.researchSub || 'Two lenses on the same problem: talking to people to understand why, and surveying at scale to understand how many.',
+insights: u.insights.map(function (s, i) { return { n: n(i), t: s[0], b: s[1] }; }),
+persona: u.persona,
+journey: u.journey.map(function (s, i) { return { n: 'Stage ' + (i + 1), stage: s[0], pain: s[1] }; }),
+design: u.design.map(function (s) { return { t: s[0], b: s[1], ratio: s[2] }; })
+};
+};
+var EMPTY_UX = { problem: '', goals: [], process: [], quali: { title: '', methods: [], who: '', quote: '', quoteBy: '', points: [] }, quant: { title: '', methods: [], who: '', context: '', stats: [] }, hasPoints: false, hasQuote: false, hasContext: false, journeyLabel: '', featuresTitle: '', features: [], aims: [], hasFeatures: false, researchSub: '', insights: [], persona: { name: '', role: '', goals: '', pains: '' }, journey: [], design: [] };
+var p = Object.assign({}, raw, {
+hasGallery: raw.gallery.length > 0,
+isUX: !!raw.ux,
+isBrand: !raw.ux,
+ux: raw.ux ? prepUX(raw.ux) : EMPTY_UX,
+meta: raw.meta.map(function (m, i) { return Object.assign({}, m, { delay: (650 + i * 90) + 'ms' }); }),
+sections: raw.sections.map(function (s, i) {
+return Object.assign({}, s, {
+num: '0' + (i + 1),
+t1: s.title.split(' ').slice(0, -1).join(' '),
+t2: (function (w) { return w.charAt(0).toUpperCase() + w.slice(1); })(s.title.split(' ').slice(-1)[0]),
+hasCards: !!(s.cards && s.cards.length),
+cards: (s.cards || []).map(function (t, j) { return { t: t, n: String(j + 1) }; }),
+hasMedia: !!s.media,
+media: s.media || '',
+ratio: s.ratio || '16 / 9'
+});
+})
+});
+var seen = this.state.seen;
+return {
+p: p,
+isDZap: raw.id === 'DZap',
+isBuildBear: raw.id === 'BuildBear',
+isLMS: raw.id === 'LMS',
+isCarPanda: raw.id === 'Car Panda',
+setTake: function (el) { self.takeEl = el; },
+takeWords: raw.takeaway.split(' ').map(function (w, i) { return { w: w, d: (seen ? i * 55 : 0) + 'ms', op: seen ? '1' : '0', y: seen ? '0 0' : '0 18px', blur: seen ? 'blur(0)' : 'blur(8px)' }; }),
+tabs: P.map(function (x) { var a = x.id === raw.id; return { label: x.name, color: x.color, pick: pick(x.id), active: a, bg: a ? '#FFFFFF' : 'transparent', fg: a ? '#15161C' : '#FFFFFF' }; }),
+others: P.filter(function (x) { return x.id !== raw.id; }).map(function (x) { return { name: x.title, kind: x.kind, year: x.year, color: x.color, color2: x.color2, ink: x.ink, pick: pick(x.id) }; })
+};
+}
+}
+</script>
+</body>
+</html>

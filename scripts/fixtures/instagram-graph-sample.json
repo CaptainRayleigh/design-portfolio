@@ -1,0 +1,122 @@
+{
+ "data": [
+  {
+   "id": "1000",
+   "timestamp": "2026-11-03T10:00:00+0000",
+   "permalink": "https://www.instagram.com/reel/sample0/",
+   "media_type": "VIDEO",
+   "media_url": "/assets/video.mp4",
+   "caption": "Graph post Nov 3",
+   "thumbnail_url": "/assets/video-poster.png"
+  },
+  {
+   "id": "1001",
+   "timestamp": "2026-11-01T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample1/",
+   "media_type": "IMAGE",
+   "media_url": "/assets/avatar.webp",
+   "caption": "Graph post Nov 1"
+  },
+  {
+   "id": "1002",
+   "timestamp": "2026-11-09T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample2/",
+   "media_type": "CAROUSEL_ALBUM",
+   "media_url": "/assets/placeholder.svg",
+   "caption": "Graph post Nov 9",
+   "children": {
+    "data": [
+     {
+      "media_type": "IMAGE",
+      "media_url": "/assets/avatar.webp"
+     },
+     {
+      "media_type": "VIDEO",
+      "media_url": "/assets/video.mp4",
+      "thumbnail_url": "/assets/video-poster.png"
+     },
+     {
+      "media_type": "IMAGE",
+      "media_url": "/assets/placeholder.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1003",
+   "timestamp": "2026-11-05T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample3/",
+   "media_type": "IMAGE",
+   "media_url": "/assets/video-poster.png",
+   "caption": "Graph post Nov 5"
+  },
+  {
+   "id": "1004",
+   "timestamp": "2026-11-02T10:00:00+0000",
+   "permalink": "https://www.instagram.com/reel/sample4/",
+   "media_type": "VIDEO",
+   "media_url": "/assets/video.mp4",
+   "caption": "Graph post Nov 2",
+   "thumbnail_url": "/assets/avatar.webp"
+  },
+  {
+   "id": "1005",
+   "timestamp": "2026-11-10T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample5/",
+   "media_type": "IMAGE",
+   "media_url": "/assets/placeholder.svg",
+   "caption": "Graph post Nov 10"
+  },
+  {
+   "id": "1006",
+   "timestamp": "2026-11-07T10:00:00+0000",
+   "permalink": "https://www.instagram.com/reel/sample6/",
+   "media_type": "VIDEO",
+   "media_url": "/assets/video.mp4",
+   "caption": "Graph post Nov 7",
+   "thumbnail_url": "/assets/video-poster.png"
+  },
+  {
+   "id": "1007",
+   "timestamp": "2026-11-04T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample7/",
+   "media_type": "CAROUSEL_ALBUM",
+   "media_url": "/assets/avatar.webp",
+   "caption": "Graph post Nov 4",
+   "children": {
+    "data": [
+     {
+      "media_type": "IMAGE",
+      "media_url": "/assets/avatar.webp"
+     },
+     {
+      "media_type": "VIDEO",
+      "media_url": "/assets/video.mp4",
+      "thumbnail_url": "/assets/video-poster.png"
+     },
+     {
+      "media_type": "IMAGE",
+      "media_url": "/assets/placeholder.svg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "1008",
+   "timestamp": "2026-11-08T10:00:00+0000",
+   "permalink": "https://www.instagram.com/p/sample8/",
+   "media_type": "IMAGE",
+   "media_url": "/assets/placeholder.svg",
+   "caption": "Graph post Nov 8"
+  },
+  {
+   "id": "1009",
+   "timestamp": "2026-11-06T10:00:00+0000",
+   "permalink": "https://www.instagram.com/reel/sample9/",
+   "media_type": "VIDEO",
+   "media_url": "/assets/video.mp4",
+   "caption": "Graph post Nov 6",
+   "thumbnail_url": "/assets/video-poster.png"
+  }
+ ]
+}
