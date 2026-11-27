@@ -15,13 +15,22 @@ export const FEATURED: IgViewerPost[] = [
     aspect: '16 / 9',
     timestamp: '2026-11-11T00:44:00+05:30',
   },
+  {
+    key: 'keeb-stills',
+    kind: 'Carousel',
+    label: 'stills from the latest⌨',
+    caption: 'stills from the latest⌨',
+    image: '/media/keeb-stills-01.jpg',
+    slides: [1, 2, 3, 4, 5, 6].map((n) => ({ image: `/media/keeb-stills-0${n}.jpg` })),
+    alt: 'Stills from the Gengar keyboard build: the bare plate with switches, piles of green and clear switches, and the finished keyboard held up in front of the desk setup',
+    timestamp: '2026-11-28T00:00:00+05:30',
+  },
 ];
 
 // Placeholder tiles shown until Instagram is connected: one of each post type, repeated.
 export const POSTS: { kind: IgKind; label: string; slides?: number }[] = [
   { kind: 'Reel', label: 'Reel 01' },
   { kind: 'Photo', label: 'Photo 01' },
-  { kind: 'Carousel', label: 'Carousel 01', slides: 3 },
   { kind: 'Reel', label: 'Reel 02' },
   { kind: 'Photo', label: 'Photo 02' },
   { kind: 'Carousel', label: 'Carousel 02', slides: 4 },
