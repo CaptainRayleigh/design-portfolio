@@ -25,6 +25,16 @@ export const FEATURED: IgViewerPost[] = [
     alt: 'Stills from the Gengar keyboard build: the bare plate with switches, piles of green and clear switches, and the finished keyboard held up in front of the desk setup',
     timestamp: '2026-11-28T00:00:00+05:30',
   },
+  {
+    key: 'setup-makeover',
+    kind: 'Reel',
+    label: 'Never Recover · Setup Makeover',
+    video: '/media/setup-makeover.mp4',
+    image: '/media/setup-makeover.jpg',
+    alt: 'Never Recover, a setup makeover: rebuilding the desk with a standing desk, dual monitors and the PC tower',
+    aspect: '16 / 9',
+    timestamp: '2026-09-09T01:48:00+05:30',
+  },
 ];
 
 // Placeholder tiles shown until Instagram is connected: one of each post type, repeated.
