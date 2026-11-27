@@ -5,7 +5,7 @@ import { formatIST, useNow, useTitle } from '../lib/ist';
 import { POST_LIMIT, useInstagramFeed } from '../lib/instagram';
 import IgTile from '../components/IgTile';
 import FolderIcon from '../components/FolderIcon';
-import { FEATURED, FILTERS, SOCIALS, folderTiles } from '../data/whatElse';
+import { FEATURED, FILTERS, SOCIALS, folderTiles, inFilter } from '../data/whatElse';
 import { COVERS } from '../data/covers';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import { scrollTabIntoView } from '../lib/scrollTabIntoView';
@@ -145,9 +145,8 @@ export default function Desktop() {
   const feed = useInstagramFeed(openId === 'extra');
   const tiles = folderTiles(feed);
   const feedLoading = feed.status === 'loading';
-  const filterKind = FILTERS.find((f) => f.label === filter)?.kind;
   const extras = (feedLoading ? FEATURED : tiles)
-    .filter((x) => !filterKind || x.kind === filterKind)
+    .filter((x) => inFilter(filter, x.kind))
     .map((x, i) => ({ ...x, delay: (175 + i * 42) + 'ms' }));
   const filters = FILTERS.map(({ label: f }) => { const a = f === filter; return { label: f, active: a, bg: a ? '#15161C' : '#FFFFFF', fg: a ? '#FFFFFF' : '#15161C', border: a ? '#15161C' : '#D6D8E4', pick: () => setState({ filter: f }) }; });
   // Post opened inside the folder (index into the current filtered list), or null for the grid.

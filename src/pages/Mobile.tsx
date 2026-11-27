@@ -5,7 +5,7 @@ import { formatIST, useNow, useTitle } from '../lib/ist';
 import { useInstagramFeed, POST_LIMIT } from '../lib/instagram';
 import IgTile from '../components/IgTile';
 import IgViewer from '../components/IgViewer';
-import { FEATURED, FILTERS, folderTiles } from '../data/whatElse';
+import { FEATURED, FILTERS, folderTiles, inFilter } from '../data/whatElse';
 import { COVERS } from '../data/covers';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import './Mobile.css';
@@ -172,8 +172,7 @@ export default function Mobile() {
   // "What else I do": same posts, filters and in-folder viewer as the desktop (your later changes).
   const feed = useInstagramFeed(isExtra);
   const feedLoading = feed.status === 'loading';
-  const filterKind = FILTERS.find((f) => f.label === state.filter)?.kind;
-  const extras = (feedLoading ? FEATURED : folderTiles(feed)).filter((x) => !filterKind || x.kind === filterKind).map((x, i) => ({ ...x, delay: (105 + i * 35) + 'ms' }));
+  const extras = (feedLoading ? FEATURED : folderTiles(feed)).filter((x) => inFilter(state.filter, x.kind)).map((x, i) => ({ ...x, delay: (105 + i * 35) + 'ms' }));
   const filters = FILTERS.map(({ label: f }) => { const a = f === state.filter; return { label: f, active: a, bg: a ? '#15161C' : '#FFFFFF', fg: a ? '#FFFFFF' : '#15161C', border: a ? '#15161C' : '#D6D8E4', pick: () => setState({ filter: f }) }; });
   const [viewing, setViewing] = useState<number | null>(null);
   useEffect(() => { setViewing(null); }, [open, state.filter]);

@@ -55,10 +55,16 @@ export const SOCIALS = [
   { label: 'Behance', href: 'https://www.behance.net/adityaaurodipta', icon: '/assets/behance.svg' },
 ];
 
-/** Folder filters → post type. */
-export const FILTERS: { label: string; kind?: IgKind }[] = [
-  { label: 'All' }, { label: 'Photos', kind: 'Photo' }, { label: 'Reels', kind: 'Reel' }, { label: 'Carousels', kind: 'Carousel' },
+/** Folder filters → the post types each one shows. Carousels are mostly photos, so they live under Photos. */
+export const FILTERS: { label: string; kinds?: IgKind[] }[] = [
+  { label: 'All' }, { label: 'Photos', kinds: ['Photo', 'Carousel'] }, { label: 'Reels', kinds: ['Reel'] },
 ];
+
+/** Whether a post of this type shows under the named filter. */
+export function inFilter(filter: string, kind: IgKind) {
+  const kinds = FILTERS.find((f) => f.label === filter)?.kinds;
+  return !kinds || kinds.includes(kind);
+}
 
 /** Tile data for the folder: pinned posts first, then the Instagram feed (or placeholders). */
 export function folderTiles(feed: { status: string; posts: IgPost[] }): IgViewerPost[] {
