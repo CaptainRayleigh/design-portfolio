@@ -675,7 +675,8 @@ function CaseStudyView({ cur }: { cur: string }) {
         </div>
       </section>
       <footer style={{ background: "#FFFFFF", borderTop: "1px solid #DCDDE8" }}>
-        <div className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "48px 32px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "24px" }}>
+        {/* No scroll reveal here: the footer ends the page, so a view-timeline fade could never finish and left it stuck half-faded. */}
+        <div style={{ maxWidth: "1280px", margin: "0 auto", padding: "48px 32px", boxSizing: "border-box", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "24px" }}>
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "26px", fontWeight: "600", letterSpacing: "-0.02em" }}>
               Have a project in{" "}
