@@ -17,6 +17,8 @@ type UXRaw = {
 };
 type ProjectRaw = {
   id: string; name: string; year: string; kind: string; color: string; color2: string; ink: string; soft: string; onDark: string;
+  /** Highlighted word in section titles: the project colour, deepened just enough to read as large text (3:1+). */
+  hl: string;
   title: string; intro: string; note?: string; meta: { k: string; v: string }[]; cover: string;
   sections: { title: string; body: string; cards?: string[]; media?: string; ratio?: string }[];
   gallery: { label: string; ratio: string; video: boolean }[];
@@ -41,7 +43,7 @@ const LMS_DESIGN_SYSTEM: { title: string; note: string; src: string; w: number; 
 
 const P: ProjectRaw[] = [
 {
-id: 'DZap', name: 'DZap', year: '2025–26', kind: 'DeFi platform', color: '#82C70C', color2: '#6BA30A', ink: '#4E7807', soft: '#EEF7DD', onDark: '#82C70C',
+id: 'DZap', name: 'DZap', year: '2025–26', kind: 'DeFi platform', color: '#82C70C', color2: '#6BA30A', ink: '#4E7807', soft: '#EEF7DD', onDark: '#82C70C', hl: '#5F9209',
 title: 'DZap',
 intro: 'I led product and marketing design at DZap, simplifying DeFi experiences and building the brand’s visual identity across the product, website and social channels.',
 meta: [{ k: 'Industry', v: 'Crypto / DeFi / Web3' }, { k: 'Client', v: 'DZap' }, { k: 'Role', v: 'Product Design Lead' }, { k: 'Timeline', v: 'Jan 2025 – Jun 2026' }],
@@ -54,7 +56,7 @@ gallery: [{ label: 'Feature launch animation', ratio: '16 / 10', video: true }, 
 takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.'
 },
 {
-id: 'BuildBear', name: 'BuildBear', year: '2023–24', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4', onDark: '#69B3BC',
+id: 'BuildBear', name: 'BuildBear', year: '2023–24', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4', onDark: '#69B3BC', hl: '#438E96',
 title: 'BuildBear',
 intro: 'BuildBear Labs was building “the GitHub of Web3”: production-grade testing environments where dApp teams could fork mainnet, test against real chain state and ship through CI/CD. As its product and marketing designer, I turned that deeply technical tooling into interfaces and stories developers could pick up quickly.',
 note: 'BuildBear has since shut down. Product details here come from its public posts and my own work.',
@@ -69,7 +71,7 @@ gallery: [{ label: 'Product interface', ratio: '3376 / 2108', video: false }, { 
 takeaway: 'Good UX thinking and strong visual design together can bridge the gap between a technical product and the people who use it.'
 },
 {
-id: 'LMS', name: 'LMS', year: '2022', kind: 'UX research case study', color: '#F17848', color2: '#ED5114', ink: '#BF410F', soft: '#FDECE5', onDark: '#F38E65',
+id: 'LMS', name: 'LMS', year: '2022', kind: 'UX research case study', color: '#F17848', color2: '#ED5114', ink: '#BF410F', soft: '#FDECE5', onDark: '#F38E65', hl: '#EA4F12',
 title: 'Learning Management System',
 intro: 'A UX case study for MyCaptain’s learning platform: bringing courses, projects, chats and live sessions into one web app, so mentees stop switching between tools to get work done.',
 meta: [{ k: 'Client', v: 'MyCaptain' }, { k: 'Type', v: 'UX case study · SaaS' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: '7 December 2022' }],
@@ -83,7 +85,7 @@ gallery: [{ label: 'Concept artwork', ratio: '6 / 5', video: false }],
 takeaway: 'Putting courses, chats, voice channels and live sessions in one place tackles the frustration mentees raised most: switching between apps.'
 },
 {
-id: 'Car Panda', name: 'Car Panda', year: '2022', kind: 'UX research case study · Mobile', color: '#534CC5', color2: '#3D37A9', ink: '#534CC5', soft: '#E7E6F7', onDark: '#A6A2E1',
+id: 'Car Panda', name: 'Car Panda', year: '2022', kind: 'UX research case study · Mobile', color: '#534CC5', color2: '#3D37A9', ink: '#534CC5', soft: '#E7E6F7', onDark: '#A6A2E1', hl: '#534CC5',
 title: 'Car Panda',
 intro: 'A UX/UI case study for Car Panda, a mobile app for buying and selling second-hand cars, built around verified buyers and sellers, clearly organised car details and an easier way to book a test drive.',
 meta: [{ k: 'Type', v: 'UI/UX case study' }, { k: 'Platform', v: 'Mobile app' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: 'November 2022' }],
@@ -291,7 +293,7 @@ function CaseStudyView({ cur }: { cur: string }) {
                     <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "15px", fontWeight: "600", color: p.ink }}>{s.num}</span>
                     <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", letterSpacing: "-0.02em" }}>
                       {s.t1}{" "}
-                      <span style={{ color: "#3347E6", fontSize: "1.15em" }}>{s.t2}</span>
+                      <span style={{ color: p.hl, fontSize: "1.15em" }}>{s.t2}</span>
                     </h2>
                   </div>
                   <div style={{ flex: "999 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
@@ -324,7 +326,7 @@ function CaseStudyView({ cur }: { cur: string }) {
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>01 · Overview</span>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 The{" "}
-                <span style={{ color: "#3347E6", fontSize: "1.12em" }}>problem</span>
+                <span style={{ color: p.hl, fontSize: "1.12em" }}>problem</span>
               </h2>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "16px" }}>
@@ -352,7 +354,7 @@ function CaseStudyView({ cur }: { cur: string }) {
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>02 · Process</span>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 How I{" "}
-                <span style={{ color: "#3347E6", fontSize: "1.12em" }}>approached it</span>
+                <span style={{ color: p.hl, fontSize: "1.12em" }}>approached it</span>
               </h2>
             </div>
             <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px" }}>
@@ -372,7 +374,7 @@ function CaseStudyView({ cur }: { cur: string }) {
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>03 · Research</span>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 Qualitative &{" "}
-                <span style={{ color: "#3347E6", fontSize: "1.12em" }}>quantitative</span>
+                <span style={{ color: p.hl, fontSize: "1.12em" }}>quantitative</span>
               </h2>
               <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#34364A" }}>{p.ux.researchSub}</p>
             </div>
@@ -433,7 +435,7 @@ function CaseStudyView({ cur }: { cur: string }) {
                   {p.ux.quant.stats.map((sx, i) => (
                     <Fragment key={i}>
                       <div style={{ padding: "16px", borderRadius: "12px", background: "#F4F4F8", display: "flex", flexDirection: "column", gap: "6px" }}>
-                        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "34px", fontWeight: "600", color: "#3347E6" }}>{sx.v}</span>
+                        <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "34px", fontWeight: "600", color: p.hl }}>{sx.v}</span>
                         <span style={{ fontSize: "13px", lineHeight: "1.45", color: "#34364A" }}>{sx.l}</span>
                       </div>
                     </Fragment>
@@ -447,7 +449,7 @@ function CaseStudyView({ cur }: { cur: string }) {
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>04 · Synthesis</span>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 Key{" "}
-                <span style={{ color: "#3347E6", fontSize: "1.12em" }}>insights</span>
+                <span style={{ color: p.hl, fontSize: "1.12em" }}>insights</span>
               </h2>
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "14px" }}>
@@ -467,7 +469,7 @@ function CaseStudyView({ cur }: { cur: string }) {
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>05 · Users</span>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 Persona &{" "}
-                <span style={{ color: "#3347E6", fontSize: "1.12em" }}>journey</span>
+                <span style={{ color: p.hl, fontSize: "1.12em" }}>journey</span>
               </h2>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start" }}>
@@ -509,7 +511,7 @@ function CaseStudyView({ cur }: { cur: string }) {
                 <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>06 · Design System</span>
                 <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                   Design{" "}
-                  <span style={{ color: "#3347E6", fontSize: "1.12em" }}>System</span>
+                  <span style={{ color: p.hl, fontSize: "1.12em" }}>System</span>
                 </h2>
               </div>
               <div className="cs-ds">
@@ -533,7 +535,7 @@ function CaseStudyView({ cur }: { cur: string }) {
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>{isLMS ? '07' : '06'} · Design</span>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 From structure to{" "}
-                <span style={{ color: "#3347E6", fontSize: "1.12em" }}>screens</span>
+                <span style={{ color: p.hl, fontSize: "1.12em" }}>screens</span>
               </h2>
             </div>
             {p.ux.hasFeatures && (
@@ -602,7 +604,7 @@ function CaseStudyView({ cur }: { cur: string }) {
           <section className="cs-media" style={{ maxWidth: "1280px", margin: "0 auto", padding: "64px 32px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "24px" }}>
             <h2 className="reveal" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", letterSpacing: "-0.02em" }}>
               Photos &{" "}
-              <span style={{ color: "#3347E6", fontSize: "1.12em" }}>videos</span>
+              <span style={{ color: p.hl, fontSize: "1.12em" }}>videos</span>
             </h2>
             <div className="cs-gallery">
               {isDZap && (
