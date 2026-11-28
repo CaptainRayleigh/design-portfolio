@@ -41,7 +41,7 @@ const LMS_DESIGN_SYSTEM: { title: string; note: string; src: string; w: number; 
 
 const P: ProjectRaw[] = [
 {
-id: 'DZap', name: 'DZap', year: '2025–26', kind: 'DeFi platform', color: '#7B6CF6', color2: '#5A4BD6', ink: '#5446CF', soft: '#ECEAFE', onDark: '#B7AEFF',
+id: 'DZap', name: 'DZap', year: '2025–26', kind: 'DeFi platform', color: '#82C70C', color2: '#6BA30A', ink: '#4E7807', soft: '#EEF7DD', onDark: '#82C70C',
 title: 'DZap',
 intro: 'I led product and marketing design at DZap, simplifying DeFi experiences and building the brand’s visual identity across the product, website and social channels.',
 meta: [{ k: 'Industry', v: 'Crypto / DeFi / Web3' }, { k: 'Client', v: 'DZap' }, { k: 'Role', v: 'Product Design Lead' }, { k: 'Timeline', v: 'Jan 2025 – Jun 2026' }],
@@ -54,7 +54,7 @@ gallery: [{ label: 'Feature launch animation', ratio: '16 / 10', video: true }, 
 takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.'
 },
 {
-id: 'BuildBear', name: 'BuildBear', year: '2023–24', kind: 'Web3 developer SaaS', color: '#F2A93B', color2: '#D2861A', ink: '#9A5A08', soft: '#FDF0DC', onDark: '#FFC977',
+id: 'BuildBear', name: 'BuildBear', year: '2023–24', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4', onDark: '#69B3BC',
 title: 'BuildBear',
 intro: 'BuildBear Labs was building “the GitHub of Web3”: production-grade testing environments where dApp teams could fork mainnet, test against real chain state and ship through CI/CD. As its product and marketing designer, I turned that deeply technical tooling into interfaces and stories developers could pick up quickly.',
 note: 'BuildBear has since shut down. Product details here come from its public posts and my own work.',
@@ -69,7 +69,7 @@ gallery: [{ label: 'Product interface', ratio: '3376 / 2108', video: false }, { 
 takeaway: 'Good UX thinking and strong visual design together can bridge the gap between a technical product and the people who use it.'
 },
 {
-id: 'LMS', name: 'LMS', year: '2022', kind: 'UX research case study', color: '#2BB3A3', color2: '#178F82', ink: '#0F7268', soft: '#DDF4F1', onDark: '#7FE0D3',
+id: 'LMS', name: 'LMS', year: '2022', kind: 'UX research case study', color: '#F17848', color2: '#ED5114', ink: '#BF410F', soft: '#FDECE5', onDark: '#F38E65',
 title: 'Learning Management System',
 intro: 'A UX case study for MyCaptain’s learning platform: bringing courses, projects, chats and live sessions into one web app, so mentees stop switching between tools to get work done.',
 meta: [{ k: 'Client', v: 'MyCaptain' }, { k: 'Type', v: 'UX case study · SaaS' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: '7 December 2022' }],
@@ -83,7 +83,7 @@ gallery: [{ label: 'Concept artwork', ratio: '6 / 5', video: false }],
 takeaway: 'Putting courses, chats, voice channels and live sessions in one place tackles the frustration mentees raised most: switching between apps.'
 },
 {
-id: 'Car Panda', name: 'Car Panda', year: '2022', kind: 'UX research case study · Mobile', color: '#F07263', color2: '#CF5143', ink: '#A9372A', soft: '#FDE5E1', onDark: '#FFA79B',
+id: 'Car Panda', name: 'Car Panda', year: '2022', kind: 'UX research case study · Mobile', color: '#534CC5', color2: '#3D37A9', ink: '#534CC5', soft: '#E7E6F7', onDark: '#A6A2E1',
 title: 'Car Panda',
 intro: 'A UX/UI case study for Car Panda, a mobile app for buying and selling second-hand cars, built around verified buyers and sellers, clearly organised car details and an easier way to book a test drive.',
 meta: [{ k: 'Type', v: 'UI/UX case study' }, { k: 'Platform', v: 'Mobile app' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: 'November 2022' }],

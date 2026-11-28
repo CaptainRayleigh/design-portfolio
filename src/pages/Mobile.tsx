@@ -24,7 +24,7 @@ type Project = {
 
 // Verbatim from Mobile.dc.html renderVals().
 const P: Project[] = [
-{ id: 'dzap', name: 'DZap', full: 'DZap', kind: 'DeFi platform', color: '#7B6CF6', color2: '#5A4BD6', ink: '#5446CF', soft: '#ECEAFE',
+{ id: 'dzap', name: 'DZap', full: 'DZap', kind: 'DeFi platform', color: '#82C70C', color2: '#6BA30A', ink: '#4E7807', soft: '#EEF7DD',
 intro: 'I led product and marketing design at DZap, simplifying DeFi experiences and building the brand’s visual identity across the product, website and social channels.',
 meta: [{ k: 'Industry', v: 'Crypto / DeFi / Web3' }, { k: 'Client', v: 'DZap' }, { k: 'Role', v: 'Product Design Lead' }, { k: 'Timeline', v: 'Jan 2025 – Jun 2026' }],
 tags: ['DeFi', 'Product design', 'Design system', 'Brand & motion'],
@@ -35,7 +35,7 @@ sections: [
 gallery: [{ label: 'DZap Landing Page Walkthrough', src: '/media/dzap-landing-walkthrough.mp4', poster: '/media/dzap-landing-walkthrough.jpg', alt: 'DZap landing page walkthrough: the developer landing page from the hero through the Pathfinder engine section' }, { label: 'Feature launch animation', src: '/media/dzap-feature-launch-astralis.mp4', poster: '/media/dzap-feature-launch-astralis.jpg', alt: 'DZap feature launch animation: Astralis chain added to the Select Chain menu' }, { label: 'Campaign motion graphic', src: '/media/dzap-campaign-solana-earn.mp4', poster: '/media/dzap-campaign-solana-earn.jpg', alt: 'DZap campaign motion graphic: A new standard for earning on Solana' }, { label: 'Product showcase', src: '/media/dzap-product-showcase.webp', alt: 'DZap Trade screen: swap card with Pay and Receive token pickers' }],
 takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.',
 href: 'https://adityaaurodipta.framer.website/projects/dzap' },
-{ id: 'buildbear', name: 'BuildBear', full: 'BuildBear', kind: 'Web3 developer SaaS', color: '#F2A93B', color2: '#D2861A', ink: '#9A5A08', soft: '#FDF0DC',
+{ id: 'buildbear', name: 'BuildBear', full: 'BuildBear', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4',
 intro: 'BuildBear Labs was building “the GitHub of Web3”: production-grade testing environments where dApp teams could fork mainnet, test against real chain state and ship through CI/CD. As its product and marketing designer, I turned that deeply technical tooling into interfaces and stories developers could pick up quickly.',
 meta: [{ k: 'Industry', v: 'Web3 developer tools' }, { k: 'Client', v: 'BuildBear Labs, Singapore' }, { k: 'Role', v: 'UI/UX & Marketing' }, { k: 'Timeline', v: 'Mar 2023 – Aug 2024' }],
 tags: ['Web3 SaaS', 'Developer tools', 'Design system', 'Landing pages'],
@@ -47,7 +47,7 @@ sections: [
 gallery: [],
 takeaway: 'Good UX thinking and strong visual design together can bridge the gap between a technical product and the people who use it.',
 href: 'https://adityaaurodipta.framer.website/projects/buildbear' },
-{ id: 'lms', name: 'LMS', full: 'Learning Management System', kind: 'SaaS case study', color: '#2BB3A3', color2: '#178F82', ink: '#0F7268', soft: '#DDF4F1',
+{ id: 'lms', name: 'LMS', full: 'Learning Management System', kind: 'SaaS case study', color: '#F17848', color2: '#ED5114', ink: '#BF410F', soft: '#FDECE5',
 intro: 'A UX/UI case study of a SaaS learning management system, aiming to simplify online education and improve the experience for both students and educators.',
 meta: [{ k: 'Type', v: 'UI/UX case study' }, { k: 'Platform', v: 'SaaS' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: '7 December 2022' }],
 tags: ['SaaS', 'Research', 'Information architecture', 'UI'],
@@ -65,7 +65,7 @@ system: [
 ],
 takeaway: 'Thoughtful UX can make complex educational workflows more seamless, accessible and engaging for everyone involved.',
 href: 'https://adityaaurodipta.framer.website/projects/case-study-1' },
-{ id: 'carpanda', name: 'Car Panda', full: 'Car Panda', kind: 'Mobile app case study', color: '#F07263', color2: '#CF5143', ink: '#A9372A', soft: '#FDE5E1',
+{ id: 'carpanda', name: 'Car Panda', full: 'Car Panda', kind: 'Mobile app case study', color: '#534CC5', color2: '#3D37A9', ink: '#534CC5', soft: '#E7E6F7',
 intro: 'A UX/UI case study for Car Panda, a mobile app for buying and selling second-hand cars, built around verified buyers and sellers, clearly organised car details and an easier way to book a test drive.',
 meta: [{ k: 'Type', v: 'UI/UX case study' }, { k: 'Platform', v: 'Mobile app' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: 'November 2022' }],
 tags: ['Mobile app', 'Research', 'Wireframing', 'UI'],
