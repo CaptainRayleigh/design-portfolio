@@ -35,17 +35,16 @@ export const FEATURED: IgViewerPost[] = [
     aspect: '16 / 9',
     timestamp: '2026-09-09T01:48:00+05:30',
   },
-];
-
-// Placeholder tiles shown until Instagram is connected: one of each post type, repeated.
-export const POSTS: { kind: IgKind; label: string; slides?: number }[] = [
-  { kind: 'Reel', label: 'Reel 01' },
-  { kind: 'Photo', label: 'Photo 01' },
-  { kind: 'Reel', label: 'Reel 02' },
-  { kind: 'Photo', label: 'Photo 02' },
-  { kind: 'Carousel', label: 'Carousel 02', slides: 4 },
-  { kind: 'Reel', label: 'Reel 03' },
-  { kind: 'Photo', label: 'Photo 03' },
+  {
+    key: 'day-in-life',
+    kind: 'Reel',
+    label: 'A day in life of a Designer',
+    video: '/media/day-in-life.mp4',
+    image: '/media/day-in-life.jpg',
+    alt: 'A day in life of a Designer: camera gear, a Hot Wheels Fast & Furious car at the desk, and gaming on a handheld',
+    aspect: '16 / 9',
+    timestamp: '2026-03-25T22:31:00+05:30',
+  },
 ];
 
 export const SOCIALS = [
@@ -66,7 +65,7 @@ export function inFilter(filter: string, kind: IgKind) {
   return !kinds || kinds.includes(kind);
 }
 
-/** Tile data for the folder: pinned posts first, then the Instagram feed (or placeholders). */
+/** Tile data for the folder: pinned posts first, then the Instagram feed once it's connected. No empty placeholder tiles. */
 export function folderTiles(feed: { status: string; posts: IgPost[] }): IgViewerPost[] {
   return [...FEATURED, ...(feed.status === 'ready'
     ? feed.posts.map((p) => ({
@@ -74,5 +73,5 @@ export function folderTiles(feed: { status: string; posts: IgPost[] }): IgViewer
       caption: p.fullCaption, timestamp: p.timestamp,
       label: p.caption || (p.timestamp ? new Date(p.timestamp).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Instagram post'),
     }))
-    : POSTS.map((x) => ({ key: x.label, kind: x.kind, label: x.label, slides: Array.from({ length: x.slides || 0 }, () => ({})) })))];
+    : [])];
 }
