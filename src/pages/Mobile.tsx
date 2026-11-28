@@ -55,7 +55,7 @@ sections: [
 { title: 'The focus', body: 'The project centred on understanding user needs, identifying pain points in existing learning platforms, and designing intuitive solutions for three core areas.', cards: ['Course management', 'Content discovery', 'Student engagement'] },
 { title: 'Process', body: 'I worked through research, information architecture, wireframing and visual design to shape the product end to end.', cards: ['Research', 'Information architecture', 'Wireframing', 'Visual design'] }
 ],
-gallery: [{ label: 'High-fidelity wireframes', src: '/media/lms-hifi-wireframes.png', alt: 'High-fidelity wireframes of the LMS: dashboard, personal messages, group chat and live session screens' }],
+gallery: [{ label: 'High-fidelity wireframes', src: '/media/lms-hifi-wireframes.png', alt: 'High-fidelity wireframes of the LMS: dashboard, personal messages, group chat and live session screens' }, { label: 'Case Study UI walkthrough', src: '/media/lms-ui-walkthrough.mp4', poster: '/media/lms-ui-walkthrough.jpg', alt: 'LMS UI walkthrough: signing in with a mobile number and OTP, then the dashboard with the course journey and to-do list' }],
 system: [
   { label: 'Typography', src: '/media/lms-ds-typography.webp', w: 2000, h: 1920, alt: 'Typography: Poppins with a type scale from 61px down to 10px' },
   { label: 'Components', src: '/media/lms-ds-components.webp', w: 1152, h: 2000, alt: 'Components: buttons, navigation items, call controls, inputs and OTP fields' },

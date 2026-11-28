@@ -583,6 +583,17 @@ function CaseStudyView({ cur }: { cur: string }) {
                 </>
               )}
             </div>
+            {isLMS && (
+              <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
+                <div className="lift" style={{ position: "relative" }}>
+                  <video src="/media/lms-ui-walkthrough.mp4" poster="/media/lms-ui-walkthrough.jpg" width="1540" height="1080" autoPlay muted loop playsInline preload="metadata" aria-label="LMS UI walkthrough: signing in with a mobile number and OTP, then the dashboard with the course journey and to-do list" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "1540 / 1080", objectFit: "cover", borderRadius: "16px", background: "#D9634A" }} />
+                </div>
+                <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                  <span style={{ fontSize: "16px", fontWeight: "700" }}>Case Study UI walkthrough</span>
+                  <span style={{ fontSize: "14px", color: "#4A4C5C" }}>Sign in with OTP, then the dashboard, course journey and to-do list</span>
+                </figcaption>
+              </figure>
+            )}
           </section>
         </>
       )}
