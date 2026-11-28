@@ -503,9 +503,34 @@ function CaseStudyView({ cur }: { cur: string }) {
               </div>
             </div>
           </section>
+          {isLMS && (
+            <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+                <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>06 · Design System</span>
+                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+                  Design{" "}
+                  <span style={{ color: "#3347E6", fontSize: "1.12em" }}>System</span>
+                </h2>
+              </div>
+              <div className="cs-ds">
+                {LMS_DESIGN_SYSTEM.map((d) => (
+                  <figure key={d.src} className={'reveal-pop' + (d.wide ? ' cs-ds-wide' : '')} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
+                    <div className="lift cs-ds-board" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", overflow: "hidden" }}>
+                      {d.boardTitle && <span className="cs-ds-board-title" aria-hidden="true">{d.boardTitle}</span>}
+                      <img src={d.src} alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto" }} />
+                    </div>
+                    <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      <span style={{ fontSize: "16px", fontWeight: "700" }}>{d.title}</span>
+                      <span style={{ fontSize: "14px", color: "#4A4C5C" }}>{d.note}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
           <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
-              <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>06 · Design</span>
+              <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>{isLMS ? '07' : '06'} · Design</span>
               <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 From structure to{" "}
                 <span style={{ color: "#3347E6", fontSize: "1.12em" }}>screens</span>
@@ -559,31 +584,6 @@ function CaseStudyView({ cur }: { cur: string }) {
               )}
             </div>
           </section>
-          {isLMS && (
-            <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
-                <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>07 · Design System</span>
-                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
-                  Design{" "}
-                  <span style={{ color: "#3347E6", fontSize: "1.12em" }}>System</span>
-                </h2>
-              </div>
-              <div className="cs-ds">
-                {LMS_DESIGN_SYSTEM.map((d) => (
-                  <figure key={d.src} className={'reveal-pop' + (d.wide ? ' cs-ds-wide' : '')} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift cs-ds-board" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", overflow: "hidden" }}>
-                      {d.boardTitle && <span className="cs-ds-board-title" aria-hidden="true">{d.boardTitle}</span>}
-                      <img src={d.src} alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto" }} />
-                    </div>
-                    <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                      <span style={{ fontSize: "16px", fontWeight: "700" }}>{d.title}</span>
-                      <span style={{ fontSize: "14px", color: "#4A4C5C" }}>{d.note}</span>
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </section>
-          )}
         </>
       )}
       {p.hasGallery && (
