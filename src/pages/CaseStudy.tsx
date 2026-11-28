@@ -27,12 +27,15 @@ type ProjectRaw = {
 const SLUGS: Record<string, string> = { dzap: 'DZap', buildbear: 'BuildBear', lms: 'LMS', carpanda: 'Car Panda' };
 const slugOf = (id: string) => Object.keys(SLUGS).find((k) => SLUGS[k] === id) as string;
 
-/** LMS design system boards (section 07). Wide boards span both columns; the two tall ones sit side by side. */
-const LMS_DESIGN_SYSTEM = [
+/**
+ * LMS design system boards (section 07). Wide boards span both columns; the two tall ones sit side by side.
+ * boardTitle draws a heading on a board whose image doesn't include one, matching the others.
+ */
+const LMS_DESIGN_SYSTEM: { title: string; note: string; src: string; w: number; h: number; wide: boolean; alt: string; boardTitle?: string }[] = [
   { title: 'Typography', note: 'Poppins on a 1.25 scale from a 16px base', src: '/media/lms-ds-typography.webp', w: 2000, h: 1920, wide: true, alt: 'Typography: Poppins by Indian Type Foundry, with a type scale from 61px down to 10px (base 16, scale 1.25)' },
   { title: 'Components', note: 'Buttons, navigation, call controls, inputs and OTP fields', src: '/media/lms-ds-components.webp', w: 1152, h: 2000, wide: false, alt: 'Components: button states, navigation items for Home, Inbox, Discussions, Live Session, Settings and Log Out, call controls, inputs, OTP fields, checkboxes and course menu items' },
   { title: 'Color palette', note: 'Mandarin, 10 shades with contrast ratings', src: '/media/lms-ds-colors.webp', w: 1189, h: 2000, wide: false, alt: 'Color palette: Mandarin, ten shades from 100 (#FDF4F2) to 1000 (#6B3520) with accessibility ratings' },
-  { title: 'Illustrations', note: 'Flat spot illustrations in the Mandarin palette', src: '/media/lms-ds-illustrations.webp', w: 2000, h: 1230, wide: true, alt: 'Illustrations: a person stepping through a doorway and a person pointing at a form, in orange and grey' },
+  { title: 'Illustrations', note: 'Flat spot illustrations in the Mandarin palette', src: '/media/lms-ds-illustrations.webp', w: 2000, h: 1230, wide: true, boardTitle: 'Illustrations', alt: 'Illustrations: a person stepping through a doorway and a person pointing at a form, in orange and grey' },
   { title: 'Profile pictures', note: 'Avatars in six sizes on soft tinted backgrounds', src: '/media/lms-ds-avatars.webp', w: 2000, h: 787, wide: true, alt: 'Profile pictures: eleven people shown as circular avatars in six sizes on coloured backgrounds' },
 ];
 
@@ -568,7 +571,8 @@ function CaseStudyView({ cur }: { cur: string }) {
               <div className="cs-ds">
                 {LMS_DESIGN_SYSTEM.map((d) => (
                   <figure key={d.src} className={'reveal-pop' + (d.wide ? ' cs-ds-wide' : '')} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", overflow: "hidden" }}>
+                    <div className="lift cs-ds-board" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", overflow: "hidden" }}>
+                      {d.boardTitle && <span className="cs-ds-board-title" aria-hidden="true">{d.boardTitle}</span>}
                       <img src={d.src} alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto" }} />
                     </div>
                     <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>

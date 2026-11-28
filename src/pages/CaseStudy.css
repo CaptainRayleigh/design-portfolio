@@ -56,3 +56,6 @@
 .cs-ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
 .cs-ds>.cs-ds-wide{grid-column:1 / -1}
 @media (max-width: 760px){.cs-ds{grid-template-columns:minmax(0,1fr)}}
+/* Heading drawn on a board whose image has none, sized and placed like the titles baked into the other boards. */
+.cs-ds-board{position:relative;container-type:inline-size}
+.cs-ds-board-title{position:absolute;left:2.9cqw;top:5.5cqw;font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:1.6cqw;letter-spacing:-0.01em;color:#3B3B40;pointer-events:none}

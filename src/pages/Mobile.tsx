@@ -19,7 +19,7 @@ type Project = {
   intro: string; meta: { k: string; v: string }[]; tags: string[]; sections: Section[];
   gallery: { label: string; src: string; poster?: string; alt: string }[]; takeaway: string; href: string;
   /** Design system boards, shown uncropped in their own block (LMS). */
-  system?: { label: string; src: string; w: number; h: number; alt: string }[];
+  system?: { label: string; src: string; w: number; h: number; alt: string; boardTitle?: string }[];
 };
 
 // Verbatim from Mobile.dc.html renderVals().
@@ -60,7 +60,7 @@ system: [
   { label: 'Typography', src: '/media/lms-ds-typography.webp', w: 2000, h: 1920, alt: 'Typography: Poppins with a type scale from 61px down to 10px' },
   { label: 'Components', src: '/media/lms-ds-components.webp', w: 1152, h: 2000, alt: 'Components: buttons, navigation items, call controls, inputs and OTP fields' },
   { label: 'Color palette', src: '/media/lms-ds-colors.webp', w: 1189, h: 2000, alt: 'Color palette: Mandarin, ten shades from #FDF4F2 to #6B3520' },
-  { label: 'Illustrations', src: '/media/lms-ds-illustrations.webp', w: 2000, h: 1230, alt: 'Illustrations in orange and grey' },
+  { label: 'Illustrations', boardTitle: 'Illustrations', src: '/media/lms-ds-illustrations.webp', w: 2000, h: 1230, alt: 'Illustrations in orange and grey' },
   { label: 'Profile pictures', src: '/media/lms-ds-avatars.webp', w: 2000, h: 787, alt: 'Profile pictures: circular avatars in six sizes' },
 ],
 takeaway: 'Thoughtful UX can make complex educational workflows more seamless, accessible and engaging for everyone involved.',
@@ -386,7 +386,10 @@ export default function Mobile() {
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "12px" }}>
                         {proj.system.map((d) => (
                           <figure key={d.src} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
-                            <img src={d.src} alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", borderRadius: "12px", border: "1px solid #E3E4EE", background: "#FFFFFF", boxSizing: "border-box" }} />
+                            <div style={{ position: "relative", containerType: "inline-size" }}>
+                              {d.boardTitle && <span aria-hidden="true" style={{ position: "absolute", left: "2.9cqw", top: "5.5cqw", fontFamily: "'Inter', Helvetica, Arial, sans-serif", fontWeight: 700, fontSize: "max(1.6cqw, 9px)", color: "#3B3B40" }}>{d.boardTitle}</span>}
+                              <img src={d.src} alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", borderRadius: "12px", border: "1px solid #E3E4EE", background: "#FFFFFF", boxSizing: "border-box" }} />
+                            </div>
                             <figcaption style={{ fontSize: "13px", color: "#4A4C5C" }}>{d.label}</figcaption>
                           </figure>
                         ))}
