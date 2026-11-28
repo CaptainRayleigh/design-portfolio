@@ -18,6 +18,8 @@ type Project = {
   id: string; name: string; full: string; kind: string; color: string; color2: string; ink: string; soft: string;
   intro: string; meta: { k: string; v: string }[]; tags: string[]; sections: Section[];
   gallery: { label: string; src: string; poster?: string; alt: string }[]; takeaway: string; href: string;
+  /** Design system boards, shown uncropped in their own block (LMS). */
+  system?: { label: string; src: string; w: number; h: number; alt: string }[];
 };
 
 // Verbatim from Mobile.dc.html renderVals().
@@ -54,6 +56,13 @@ sections: [
 { title: 'Process', body: 'I worked through research, information architecture, wireframing and visual design to shape the product end to end.', cards: ['Research', 'Information architecture', 'Wireframing', 'Visual design'] }
 ],
 gallery: [{ label: 'High-fidelity wireframes', src: '/media/lms-hifi-wireframes.png', alt: 'High-fidelity wireframes of the LMS: dashboard, personal messages, group chat and live session screens' }],
+system: [
+  { label: 'Typography', src: '/media/lms-ds-typography.webp', w: 2000, h: 1920, alt: 'Typography: Poppins with a type scale from 61px down to 10px' },
+  { label: 'Components', src: '/media/lms-ds-components.webp', w: 1152, h: 2000, alt: 'Components: buttons, navigation items, call controls, inputs and OTP fields' },
+  { label: 'Color palette', src: '/media/lms-ds-colors.webp', w: 1189, h: 2000, alt: 'Color palette: Mandarin, ten shades from #FDF4F2 to #6B3520' },
+  { label: 'Illustrations', src: '/media/lms-ds-illustrations.webp', w: 2000, h: 1230, alt: 'Illustrations in orange and grey' },
+  { label: 'Profile pictures', src: '/media/lms-ds-avatars.webp', w: 2000, h: 787, alt: 'Profile pictures: circular avatars in six sizes' },
+],
 takeaway: 'Thoughtful UX can make complex educational workflows more seamless, accessible and engaging for everyone involved.',
 href: 'https://adityaaurodipta.framer.website/projects/case-study-1' },
 { id: 'carpanda', name: 'Car Panda', full: 'Car Panda', kind: 'Mobile app case study', color: '#F07263', color2: '#CF5143', ink: '#A9372A', soft: '#FDE5E1',
@@ -366,6 +375,19 @@ export default function Mobile() {
                               <img src={g.src} alt={g.alt} loading="lazy" decoding="async" style={{ display: "block", width: "100%", aspectRatio: "16 / 10", objectFit: g.src.includes('wireframes') ? "contain" : "cover", borderRadius: "12px", background: g.src.includes('wireframes') ? "#282828" : "#E6E7F0" }} />
                             )}
                             <figcaption style={{ fontSize: "13px", color: "#4A4C5C" }}>{g.label}</figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    </div>
+                    )}
+                    {proj.system && (
+                    <div className="m-reveal" style={{ display: "flex", flexDirection: "column", gap: "12px", paddingTop: "18px", borderTop: "1px solid #E3E4EE" }}>
+                      <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.02em" }}>Design System</h2>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "12px" }}>
+                        {proj.system.map((d) => (
+                          <figure key={d.src} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
+                            <img src={d.src} alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto", borderRadius: "12px", border: "1px solid #E3E4EE", background: "#FFFFFF", boxSizing: "border-box" }} />
+                            <figcaption style={{ fontSize: "13px", color: "#4A4C5C" }}>{d.label}</figcaption>
                           </figure>
                         ))}
                       </div>

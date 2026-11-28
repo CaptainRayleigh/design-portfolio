@@ -27,6 +27,15 @@ type ProjectRaw = {
 const SLUGS: Record<string, string> = { dzap: 'DZap', buildbear: 'BuildBear', lms: 'LMS', carpanda: 'Car Panda' };
 const slugOf = (id: string) => Object.keys(SLUGS).find((k) => SLUGS[k] === id) as string;
 
+/** LMS design system boards (section 07). Wide boards span both columns; the two tall ones sit side by side. */
+const LMS_DESIGN_SYSTEM = [
+  { title: 'Typography', note: 'Poppins on a 1.25 scale from a 16px base', src: '/media/lms-ds-typography.webp', w: 2000, h: 1920, wide: true, alt: 'Typography: Poppins by Indian Type Foundry, with a type scale from 61px down to 10px (base 16, scale 1.25)' },
+  { title: 'Components', note: 'Buttons, navigation, call controls, inputs and OTP fields', src: '/media/lms-ds-components.webp', w: 1152, h: 2000, wide: false, alt: 'Components: button states, navigation items for Home, Inbox, Discussions, Live Session, Settings and Log Out, call controls, inputs, OTP fields, checkboxes and course menu items' },
+  { title: 'Color palette', note: 'Mandarin, 10 shades with contrast ratings', src: '/media/lms-ds-colors.webp', w: 1189, h: 2000, wide: false, alt: 'Color palette: Mandarin, ten shades from 100 (#FDF4F2) to 1000 (#6B3520) with accessibility ratings' },
+  { title: 'Illustrations', note: 'Flat spot illustrations in the Mandarin palette', src: '/media/lms-ds-illustrations.webp', w: 2000, h: 1230, wide: true, alt: 'Illustrations: a person stepping through a doorway and a person pointing at a form, in orange and grey' },
+  { title: 'Profile pictures', note: 'Avatars in six sizes on soft tinted backgrounds', src: '/media/lms-ds-avatars.webp', w: 2000, h: 787, wide: true, alt: 'Profile pictures: eleven people shown as circular avatars in six sizes on coloured backgrounds' },
+];
+
 const P: ProjectRaw[] = [
 {
 id: 'DZap', name: 'DZap', year: '2025–26', kind: 'DeFi platform', color: '#7B6CF6', color2: '#5A4BD6', ink: '#5446CF', soft: '#ECEAFE', onDark: '#B7AEFF',
@@ -547,6 +556,30 @@ function CaseStudyView({ cur }: { cur: string }) {
               )}
             </div>
           </section>
+          {isLMS && (
+            <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+                <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>07 · Design System</span>
+                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+                  Design{" "}
+                  <span style={{ color: "#3347E6", fontSize: "1.12em" }}>System</span>
+                </h2>
+              </div>
+              <div className="cs-ds">
+                {LMS_DESIGN_SYSTEM.map((d) => (
+                  <figure key={d.src} className={'reveal-pop' + (d.wide ? ' cs-ds-wide' : '')} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
+                    <div className="lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", overflow: "hidden" }}>
+                      <img src={d.src} alt={d.alt} width={d.w} height={d.h} loading="lazy" decoding="async" style={{ display: "block", width: "100%", height: "auto" }} />
+                    </div>
+                    <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
+                      <span style={{ fontSize: "16px", fontWeight: "700" }}>{d.title}</span>
+                      <span style={{ fontSize: "14px", color: "#4A4C5C" }}>{d.note}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </section>
+          )}
         </>
       )}
       {p.hasGallery && (
