@@ -4,6 +4,7 @@ import { useTitle } from '../lib/ist';
 import { scrollTabIntoView } from '../lib/scrollTabIntoView';
 import { useTabIndicator } from '../lib/useTabIndicator';
 import FolderIcon from '../components/FolderIcon';
+import { LMS_TESTING } from '../data/lmsTesting';
 import './CaseStudy.css';
 
 type Pair = [string, string];
@@ -597,6 +598,39 @@ function CaseStudyView({ cur }: { cur: string }) {
               </figure>
             )}
           </section>
+          {isLMS && (
+            <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+                <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>08 · Usability Testing</span>
+                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+                  Usability testing{" "}
+                  <span style={{ color: p.hl, fontSize: "1.12em" }}>reports</span>
+                </h2>
+              </div>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "16px" }}>
+                {LMS_TESTING.stats.map((st) => (
+                  <div key={st.v} className="reveal-pop lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}>
+                    <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "48px", fontWeight: "600", lineHeight: "1", color: p.hl }}>{st.v}</span>
+                    <span style={{ fontSize: "17px", lineHeight: "1.5", color: "#34364A" }}>{st.l}</span>
+                  </div>
+                ))}
+              </div>
+              <div style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }}>
+                <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase", color: "#4A4C5C" }}>Reviews</span>
+                <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))", gap: "12px" }}>
+                  {LMS_TESTING.quotes.map((qt) => (
+                    <li key={qt.by} style={{ display: "flex", gap: "14px", alignItems: "flex-start", padding: "18px 20px", borderRadius: "12px", background: "#F4F4F8", borderLeft: `3px solid ${p.color}` }}>
+                      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" style={{ flexShrink: 0, marginTop: "3px" }}><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="#F2A93B" /></svg>
+                      <div style={{ display: "flex", flexDirection: "column", gap: "8px", minWidth: "0" }}>
+                        <span style={{ fontSize: "17px", lineHeight: "1.45", color: "#15161C" }}>“{qt.q}”</span>
+                        <span style={{ fontSize: "13px", color: "#4A4C5C" }}><span style={{ fontWeight: "700", color: p.ink }}>{qt.by}</span> · {qt.at}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          )}
         </>
       )}
       {p.hasGallery && (

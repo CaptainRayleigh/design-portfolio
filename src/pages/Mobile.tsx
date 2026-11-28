@@ -7,6 +7,7 @@ import IgTile from '../components/IgTile';
 import IgViewer from '../components/IgViewer';
 import { FEATURED, FILTERS, folderTiles, inFilter } from '../data/whatElse';
 import { COVERS } from '../data/covers';
+import { LMS_TESTING } from '../data/lmsTesting';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import './Mobile.css';
 
@@ -394,6 +395,27 @@ export default function Mobile() {
                           </figure>
                         ))}
                       </div>
+                    </div>
+                    )}
+                    {raw.id === 'lms' && (
+                    <div className="m-reveal" style={{ display: "flex", flexDirection: "column", gap: "12px", paddingTop: "18px", borderTop: "1px solid #E3E4EE" }}>
+                      <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.02em" }}>Usability testing</h2>
+                      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "10px" }}>
+                        {LMS_TESTING.stats.map((st) => (
+                          <div key={st.v} style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "12px", padding: "14px", display: "flex", flexDirection: "column", gap: "6px" }}>
+                            <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", lineHeight: "1", color: proj.ink }}>{st.v}</span>
+                            <span style={{ fontSize: "13px", lineHeight: "1.45", color: "#34364A" }}>{st.l}</span>
+                          </div>
+                        ))}
+                      </div>
+                      <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
+                        {LMS_TESTING.quotes.map((qt) => (
+                          <li key={qt.by} style={{ padding: "14px", borderRadius: "12px", background: "#FFFFFF", border: "1px solid #E3E4EE", borderLeft: `3px solid ${proj.color}`, display: "flex", flexDirection: "column", gap: "6px" }}>
+                            <span style={{ fontSize: "15px", lineHeight: "1.45", color: "#15161C" }}>“{qt.q}”</span>
+                            <span style={{ fontSize: "12px", color: "#4A4C5C" }}><span style={{ fontWeight: "700", color: proj.ink }}>{qt.by}</span> · {qt.at}</span>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                     )}
                     <div className="m-reveal" style={{ borderRadius: "18px", background: "#15161C", color: "#FFFFFF", padding: "22px", display: "flex", flexDirection: "column", gap: "10px" }}>
