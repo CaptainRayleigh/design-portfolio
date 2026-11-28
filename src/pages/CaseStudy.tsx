@@ -561,6 +561,12 @@ function CaseStudyView({ cur }: { cur: string }) {
                 <>
                   <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
                     <div className="lift" style={{ position: "relative" }}>
+                      <video src="/media/dzap-landing-walkthrough.mp4" poster="/media/dzap-landing-walkthrough.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap landing page walkthrough: the developer landing page from the hero through the Pathfinder engine section" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#0B0C0E" }} />
+                    </div>
+                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>DZap Landing Page Walkthrough · video</figcaption>
+                  </figure>
+                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
+                    <div className="lift" style={{ position: "relative" }}>
                       <video src="/media/dzap-feature-launch-astralis.mp4" poster="/media/dzap-feature-launch-astralis.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap feature launch animation: Astralis chain added to the Select Chain menu" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
                     </div>
                     <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Feature launch animation · video</figcaption>
