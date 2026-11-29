@@ -681,7 +681,7 @@ export default function Desktop() {
                     {(['autumn', 'summer', 'spring', 'rain', 'winter'] as Season[]).map((sn) => {
                       const on = seasonChoice === sn;
                       return (
-                        <button key={sn} type="button" className="press" aria-pressed={on} aria-label={LOOKS[sn].label} title={LOOKS[sn].label} onClick={() => pickSeason(sn)} style={{ width: "44px", height: "44px", borderRadius: "12px", border: "0", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", background: on ? "#FFFFFF" : "rgba(255,255,255,0.6)", boxShadow: on ? "0 0 0 2px #15161C, 0 4px 12px rgba(21,22,28,0.12)" : "inset 0 0 0 1px rgba(21,22,28,0.1)" }}>
+                        <button key={sn} type="button" className="press season-btn" aria-pressed={on} aria-label={LOOKS[sn].label} title={LOOKS[sn].label} onClick={() => pickSeason(sn)} style={{ width: "44px", height: "44px", borderRadius: "12px", border: "0", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", background: on ? "#FFFFFF" : "rgba(255,255,255,0.6)", boxShadow: on ? "0 0 0 2px #15161C, 0 4px 12px rgba(21,22,28,0.12)" : "inset 0 0 0 1px rgba(21,22,28,0.1)" }}>
                           <SeasonIcon season={sn} />
                         </button>
                       );

@@ -1,0 +1,27 @@
+/*
+ * Hover motion for the Start menu season icons. Each icon moves like its season's effect:
+ * the leaf sways, the firefly glows, the petal flutters down, the raindrop drips and ripples,
+ * the snowflake turns. Runs while its button is hovered or keyboard-focused.
+ */
+.season-icon{overflow:visible;transform-box:fill-box}
+.season-icon *{transform-box:fill-box}
+
+@keyframes siSway{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}}
+@keyframes siGlow{0%,100%{transform:scale(1);opacity:.3}50%{transform:scale(1.35);opacity:.75}}
+@keyframes siBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+@keyframes siFlutter{0%{transform:translate(0,-2px) rotate(-10deg)}50%{transform:translate(1.5px,1.5px) rotate(12deg)}100%{transform:translate(0,-2px) rotate(-10deg)}}
+@keyframes siDrip{0%{transform:translateY(-3px) scale(.9,1.05);opacity:.4}45%{transform:translateY(1px) scale(1);opacity:1}60%{transform:translateY(1.5px) scale(1.12,.9)}75%,100%{transform:translateY(0) scale(1);opacity:1}}
+@keyframes siRipple{0%,50%{transform:scale(.2);opacity:0}60%{opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@keyframes siSpin{to{transform:rotate(360deg)}}
+
+.season-btn:is(:hover,:focus-visible) .si-autumn{transform-origin:50% 8%;animation:siSway 1.1s ease-in-out infinite}
+.season-btn:is(:hover,:focus-visible) .si-summer{animation:siBob 1.2s ease-in-out infinite}
+.season-btn:is(:hover,:focus-visible) .si-summer .si-halo{transform-origin:center;animation:siGlow 1.2s ease-in-out infinite}
+.season-btn:is(:hover,:focus-visible) .si-summer .si-halo-2{animation-delay:.15s}
+.season-btn:is(:hover,:focus-visible) .si-spring{transform-origin:50% 30%;animation:siFlutter 1.4s ease-in-out infinite}
+.season-btn:is(:hover,:focus-visible) .si-rain .si-drop{transform-origin:50% 100%;animation:siDrip 1s cubic-bezier(.4,0,.6,1) infinite}
+.season-btn:is(:hover,:focus-visible) .si-rain .si-ripple{transform-origin:center;animation:siRipple 1s ease-out infinite}
+.season-btn:is(:hover,:focus-visible) .si-winter{transform-origin:center;animation:siSpin 3.2s linear infinite}
+
+.si-ripple{opacity:0}
+@media (prefers-reduced-motion: reduce){.season-btn .season-icon,.season-btn .season-icon *{animation:none !important}}

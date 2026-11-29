@@ -1,8 +1,12 @@
 import type { Season } from '../lib/season';
+import './SeasonIcon.css';
 
-/** Small icon for each season's effect: autumn leaf, firefly, blossom petal, raindrop, snowflake. */
+/**
+ * Small icon for each season's effect: autumn leaf, firefly, blossom petal, raindrop, snowflake.
+ * Each one animates in its own way when its button (.season-btn) is hovered or focused; see SeasonIcon.css.
+ */
 export default function SeasonIcon({ season, size = 22 }: { season: Season; size?: number }) {
-  const common = { width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': true } as const;
+  const common = { width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': true, className: 'season-icon si-' + season } as const;
   switch (season) {
     case 'autumn':
       return (
@@ -14,8 +18,8 @@ export default function SeasonIcon({ season, size = 22 }: { season: Season; size
     case 'summer':
       return (
         <svg {...common}>
-          <circle cx="12" cy="13" r="7.5" fill="#FFD36E" opacity="0.28" />
-          <circle cx="12" cy="13" r="4.6" fill="#FFC64A" opacity="0.55" />
+          <circle className="si-halo" cx="12" cy="13" r="7.5" fill="#FFD36E" opacity="0.28" />
+          <circle className="si-halo si-halo-2" cx="12" cy="13" r="4.6" fill="#FFC64A" opacity="0.55" />
           <circle cx="12" cy="13" r="2.4" fill="#FFF1B8" />
           <path d="M9.6 7.2c-1.1-1.3-2.9-1.6-4.2-.7M14.4 7.2c1.1-1.3 2.9-1.6 4.2-.7" stroke="#7A5A1E" strokeWidth="1.2" strokeLinecap="round" fill="none" />
         </svg>
@@ -30,8 +34,11 @@ export default function SeasonIcon({ season, size = 22 }: { season: Season; size
     case 'rain':
       return (
         <svg {...common}>
-          <path d="M12 2.8c2.9 4 5.8 7.5 5.8 11.1a5.8 5.8 0 0 1-11.6 0c0-3.6 2.9-7.1 5.8-11.1z" fill="#5B9BD5" />
-          <path d="M9.4 14.6a2.8 2.8 0 0 0 2.4 2.7" stroke="#DCEBFA" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+          <g className="si-drop">
+            <path d="M12 2.8c2.9 4 5.8 7.5 5.8 11.1a5.8 5.8 0 0 1-11.6 0c0-3.6 2.9-7.1 5.8-11.1z" fill="#5B9BD5" />
+            <path d="M9.4 14.6a2.8 2.8 0 0 0 2.4 2.7" stroke="#DCEBFA" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+          </g>
+          <ellipse className="si-ripple" cx="12" cy="21.6" rx="4" ry="1" fill="none" stroke="#5B9BD5" strokeWidth="1" />
         </svg>
       );
     case 'winter':
