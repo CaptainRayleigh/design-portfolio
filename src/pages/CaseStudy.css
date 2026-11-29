@@ -50,7 +50,7 @@
 
 /* Slots without real media aren't rendered; drop a gallery (and a gallery-only section) that ends up empty. */
 .cs-gallery:empty{display:none !important}
-.cs-media:has(> .cs-gallery:empty){display:none !important}
+.cs-media:has(.cs-gallery:empty){display:none !important}
 
 /* LMS design system boards: two columns, wide boards span both; one column on small screens. */
 .cs-ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}

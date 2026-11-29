@@ -288,22 +288,22 @@ function CaseStudyView({ cur }: { cur: string }) {
       </section>
       {p.isBrand && (
         <>
-          <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "96px 32px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "64px" }}>
+          <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "88px" }}>
             {p.sections.map((s, i) => (
               <Fragment key={i}>
-                <div className="reveal" style={{ display: "flex", flexWrap: "wrap", gap: "20px 64px" }}>
-                  <div style={{ flex: "1 1 240px", display: "flex", flexDirection: "column", gap: "8px" }}>
-                    <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "15px", fontWeight: "600", color: p.ink }}>{s.num}</span>
-                    <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", letterSpacing: "-0.02em" }}>
+                <div className="reveal cp-sec">
+                  <div className="cp-sec-head" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                    <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>{s.num} · {s.t1} {s.t2}</span>
+                    <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.08", letterSpacing: "-0.02em" }}>
                       {s.t1}{" "}
-                      <span style={{ color: p.hl, fontSize: "1.15em" }}>{s.t2}</span>
+                      <span style={{ color: p.hl, fontSize: "1.12em" }}>{s.t2}</span>
                     </h2>
                   </div>
-                  <div style={{ flex: "999 1 520px", minWidth: "0", display: "flex", flexDirection: "column", gap: "22px" }}>
+                  <div className="cp-sec-body" style={{ gap: "22px" }}>
                     <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.7", color: "#2A2C3C" }}>{s.body}</p>
                     {s.hasCards && (
                       <>
-                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px" }}>
+                        <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${s.cards.length === 4 ? 360 : 230}px), 1fr))`, gap: "12px" }}>
                           {s.cards.map((c, i) => (
                             <Fragment key={i}>
                               <div className="reveal-pop lift" style={{ padding: "18px", borderRadius: "12px", background: "#FFFFFF", border: "1px solid #E3E4EE", display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -326,14 +326,15 @@ function CaseStudyView({ cur }: { cur: string }) {
       {isCarPanda && <CarPandaBody c={{ ink: p.ink, hl: p.hl, soft: p.soft, color: p.color }} />}
       {p.isUX && !isCarPanda && (
         <>
-          <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+          <section className="reveal cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+            <div className="cp-sec-head" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>01 · Overview</span>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 The{" "}
                 <span style={{ color: p.hl, fontSize: "1.12em" }}>problem</span>
               </h2>
             </div>
+            <div className="cp-sec-body">
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: "16px" }}>
               <div className="lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "28px", display: "flex", flexDirection: "column", gap: "12px" }}>
                 <span style={{ fontSize: "13px", fontWeight: "700", color: "#4A4C5C" }}>Problem statement</span>
@@ -353,15 +354,17 @@ function CaseStudyView({ cur }: { cur: string }) {
                 </ol>
               </div>
             </div>
+            </div>
           </section>
-          <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+          <section className="reveal cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+            <div className="cp-sec-head" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>02 · Process</span>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 How I{" "}
                 <span style={{ color: p.hl, fontSize: "1.12em" }}>approached it</span>
               </h2>
             </div>
+            <div className="cp-sec-body">
             <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px" }}>
               {p.ux.process.map((st, i) => (
                 <Fragment key={i}>
@@ -373,16 +376,18 @@ function CaseStudyView({ cur }: { cur: string }) {
                 </Fragment>
               ))}
             </ol>
+            </div>
           </section>
-          <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+          <section className="reveal cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+            <div className="cp-sec-head" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>03 · Research</span>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 Qualitative &{" "}
                 <span style={{ color: p.hl, fontSize: "1.12em" }}>quantitative</span>
               </h2>
               <p style={{ margin: "0", fontSize: "18px", lineHeight: "1.6", color: "#34364A" }}>{p.ux.researchSub}</p>
             </div>
+            <div className="cp-sec-body">
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 440px), 1fr))", gap: "16px" }}>
               <div className="lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "28px", display: "flex", flexDirection: "column", gap: "18px" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: "12px", flexWrap: "wrap" }}>
@@ -448,16 +453,18 @@ function CaseStudyView({ cur }: { cur: string }) {
                 </div>
               </div>
             </div>
+            </div>
           </section>
-          <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+          <section className="reveal cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+            <div className="cp-sec-head" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>04 · Synthesis</span>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 Key{" "}
                 <span style={{ color: p.hl, fontSize: "1.12em" }}>insights</span>
               </h2>
             </div>
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "14px" }}>
+            <div className="cp-sec-body">
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))", gap: "14px" }}>
               {p.ux.insights.map((ins, i) => (
                 <Fragment key={i}>
                   <div className="reveal-pop lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", gap: "12px", borderTop: `4px solid ${p.color}` }}>
@@ -468,15 +475,17 @@ function CaseStudyView({ cur }: { cur: string }) {
                 </Fragment>
               ))}
             </div>
+            </div>
           </section>
-          <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+          <section className="reveal cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+            <div className="cp-sec-head" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>05 · Users</span>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 Persona &{" "}
                 <span style={{ color: p.hl, fontSize: "1.12em" }}>journey</span>
               </h2>
             </div>
+            <div className="cp-sec-body">
             <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start" }}>
               <div className="lift" style={{ flex: "1 1 300px", background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -509,16 +518,18 @@ function CaseStudyView({ cur }: { cur: string }) {
                 </ol>
               </div>
             </div>
+            </div>
           </section>
           {isLMS && (
-            <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+            <section className="reveal cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+              <div className="cp-sec-head" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>06 · Design System</span>
-                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                   Design{" "}
                   <span style={{ color: p.hl, fontSize: "1.12em" }}>System</span>
                 </h2>
               </div>
+              <div className="cp-sec-body">
               <div className="cs-ds">
                 {LMS_DESIGN_SYSTEM.map((d) => (
                   <figure key={d.src} className={'reveal-pop' + (d.wide ? ' cs-ds-wide' : '')} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -533,16 +544,18 @@ function CaseStudyView({ cur }: { cur: string }) {
                   </figure>
                 ))}
               </div>
+              </div>
             </section>
           )}
-          <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
-            <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+          <section className="reveal cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+            <div className="cp-sec-head" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>{isLMS ? '07' : '06'} · Design</span>
-              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+              <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                 From structure to{" "}
                 <span style={{ color: p.hl, fontSize: "1.12em" }}>screens</span>
               </h2>
             </div>
+            <div className="cp-sec-body">
             {p.ux.hasFeatures && (
               <>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "stretch" }}>
@@ -601,16 +614,18 @@ function CaseStudyView({ cur }: { cur: string }) {
                 </figcaption>
               </figure>
             )}
+            </div>
           </section>
           {isLMS && (
-            <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
-              <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
+            <section className="reveal cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+              <div className="cp-sec-head" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
                 <span style={{ fontSize: "13px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>08 · Usability Testing</span>
-                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.2vw, 44px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
+                <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.02em" }}>
                   Usability testing{" "}
                   <span style={{ color: p.hl, fontSize: "1.12em" }}>reports</span>
                 </h2>
               </div>
+              <div className="cp-sec-body">
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: "16px" }}>
                 {LMS_TESTING.stats.map((st) => (
                   <div key={st.v} className="reveal-pop lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "28px", display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -633,75 +648,84 @@ function CaseStudyView({ cur }: { cur: string }) {
                   ))}
                 </ul>
               </div>
+              </div>
             </section>
           )}
         </>
       )}
       {p.hasGallery && (
         <>
-          <section className="cs-media" style={{ maxWidth: "1280px", margin: "0 auto", padding: "64px 32px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "24px" }}>
-            <h2 className="reveal" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", letterSpacing: "-0.02em" }}>
-              Photos &{" "}
-              <span style={{ color: p.hl, fontSize: "1.12em" }}>videos</span>
-            </h2>
-            <div className="cs-gallery">
-              {isDZap && (
-                <>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/media/dzap-landing-walkthrough.mp4" poster="/media/dzap-landing-walkthrough.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap landing page walkthrough: the developer landing page from the hero through the Pathfinder engine section" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#0B0C0E" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>DZap Landing Page Walkthrough · video</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/media/dzap-feature-launch-astralis.mp4" poster="/media/dzap-feature-launch-astralis.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap feature launch animation: Astralis chain added to the Select Chain menu" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Feature launch animation · video</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <video src="/media/dzap-campaign-solana-earn.mp4" poster="/media/dzap-campaign-solana-earn.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap campaign motion graphic: A new standard for earning on Solana" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Campaign motion graphic · video</figcaption>
-                  </figure>
-                  <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
-                    <div className="lift" style={{ position: "relative" }}>
-                      <img src="/media/dzap-product-showcase.webp" alt="DZap Trade screen: swap card with Pay and Receive token pickers, a Private Swap toggle and a Connect button" loading="lazy" decoding="async" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
-                    </div>
-                    <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Product showcase</figcaption>
-                  </figure>
-                </>
-              )}
+          <section className="cs-media cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+            <div className="cp-sec-head">
+              <h2 className="reveal" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.08", letterSpacing: "-0.02em" }}>
+                Photos &{" "}
+                <span style={{ color: p.hl, fontSize: "1.12em" }}>videos</span>
+              </h2>
+            </div>
+            <div className="cp-sec-body">
+              <div className="cs-gallery">
+                {isDZap && (
+                  <>
+                    <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div className="lift" style={{ position: "relative" }}>
+                        <video src="/media/dzap-landing-walkthrough.mp4" poster="/media/dzap-landing-walkthrough.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap landing page walkthrough: the developer landing page from the hero through the Pathfinder engine section" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#0B0C0E" }} />
+                      </div>
+                      <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>DZap Landing Page Walkthrough · video</figcaption>
+                    </figure>
+                    <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div className="lift" style={{ position: "relative" }}>
+                        <video src="/media/dzap-feature-launch-astralis.mp4" poster="/media/dzap-feature-launch-astralis.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap feature launch animation: Astralis chain added to the Select Chain menu" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
+                      </div>
+                      <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Feature launch animation · video</figcaption>
+                    </figure>
+                    <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div className="lift" style={{ position: "relative" }}>
+                        <video src="/media/dzap-campaign-solana-earn.mp4" poster="/media/dzap-campaign-solana-earn.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap campaign motion graphic: A new standard for earning on Solana" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
+                      </div>
+                      <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Campaign motion graphic · video</figcaption>
+                    </figure>
+                    <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div className="lift" style={{ position: "relative" }}>
+                        <img src="/media/dzap-product-showcase.webp" alt="DZap Trade screen: swap card with Pay and Receive token pickers, a Private Swap toggle and a Connect button" loading="lazy" decoding="async" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
+                      </div>
+                      <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Product showcase</figcaption>
+                    </figure>
+                  </>
+                )}
+              </div>
             </div>
           </section>
         </>
       )}
       {(REVIEWS[raw.id.toLowerCase()] ?? []).length > 0 && (
-        <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "64px 32px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "24px" }}>
-          <h2 className="reveal" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", letterSpacing: "-0.02em" }}>
-            Comments and{" "}
-            <span style={{ color: p.hl, fontSize: "1.12em" }}>reviews</span>
-          </h2>
-            <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "16px" }}>
-              {REVIEWS[raw.id.toLowerCase()].map((rv, i) => (
-                <li key={i} className="reveal-pop lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "20px" }}>
-                  <blockquote style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#15161C" }}>“{rv.quote}”</blockquote>
-                  <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-                    {rv.photo
-                      ? <img src={rv.photo} alt="" width="44" height="44" style={{ width: "44px", height: "44px", borderRadius: "50%", objectFit: "cover", flexShrink: "0" }} />
-                      : <span aria-hidden="true" style={{ width: "44px", height: "44px", borderRadius: "50%", flexShrink: "0", background: p.soft, color: p.ink, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "700" }}>{initials(rv.name)}</span>}
-                    <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
-                      <span style={{ fontSize: "15px", fontWeight: "700" }}>{rv.name}</span>
-                      <span style={{ fontSize: "13px", color: "#4A4C5C" }}>
-                        {rv.role}
-                        {rv.handle && <>{" · "}{rv.handle === 'handle' ? '@handle' : <a href={`https://x.com/${rv.handle}`} target="_blank" rel="noreferrer" style={{ color: p.ink, fontWeight: "600", textDecoration: "none" }}>@{rv.handle}</a>}</>}
-                      </span>
+        <section className="cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
+          <div className="cp-sec-head">
+            <h2 className="reveal" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.08", letterSpacing: "-0.02em" }}>
+              Comments and{" "}
+              <span style={{ color: p.hl, fontSize: "1.12em" }}>reviews</span>
+            </h2>
+          </div>
+          <div className="cp-sec-body">
+              <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "16px" }}>
+                {REVIEWS[raw.id.toLowerCase()].map((rv, i) => (
+                  <li key={i} className="reveal-pop lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "20px" }}>
+                    <blockquote style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#15161C" }}>“{rv.quote}”</blockquote>
+                    <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                      {rv.photo
+                        ? <img src={rv.photo} alt="" width="44" height="44" style={{ width: "44px", height: "44px", borderRadius: "50%", objectFit: "cover", flexShrink: "0" }} />
+                        : <span aria-hidden="true" style={{ width: "44px", height: "44px", borderRadius: "50%", flexShrink: "0", background: p.soft, color: p.ink, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "700" }}>{initials(rv.name)}</span>}
+                      <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
+                        <span style={{ fontSize: "15px", fontWeight: "700" }}>{rv.name}</span>
+                        <span style={{ fontSize: "13px", color: "#4A4C5C" }}>
+                          {rv.role}
+                          {rv.handle && <>{" · "}{rv.handle === 'handle' ? '@handle' : <a href={`https://x.com/${rv.handle}`} target="_blank" rel="noreferrer" style={{ color: p.ink, fontWeight: "600", textDecoration: "none" }}>@{rv.handle}</a>}</>}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                  </li>
+                ))}
+              </ul>
+          </div>
         </section>
       )}
       <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "72px 32px", boxSizing: "border-box" }}>
