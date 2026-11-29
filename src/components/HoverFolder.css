@@ -1,0 +1,15 @@
+/*
+ * Folder hover: the two sheets inside slide up out of the folder and fan apart,
+ * and the front flap dips forward a little to let them out. Driven by the parent button's hover/focus.
+ */
+.hf{overflow:visible}
+.hf-paper,.hf-front{transform-box:fill-box;transition:transform 380ms cubic-bezier(.34,1.56,.64,1)}
+.hf-paper-back{transform-origin:50% 100%;transition-delay:40ms}
+.hf-paper-front{transform-origin:50% 100%}
+.hf-front{transform-origin:50% 100%;transition-duration:260ms;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+
+:is(button,a):is(:hover,:focus-visible) .hf-paper-back{transform:translate(4px,-11px) rotate(9deg)}
+:is(button,a):is(:hover,:focus-visible) .hf-paper-front{transform:translate(-3px,-8px) rotate(-7deg)}
+:is(button,a):is(:hover,:focus-visible) .hf-front{transform:skewX(-6deg) scaleY(.9)}
+
+@media (prefers-reduced-motion: reduce){.hf-paper,.hf-front{transition:none}}

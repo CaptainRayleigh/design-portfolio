@@ -13,6 +13,7 @@ import { useTabIndicator } from '../lib/useTabIndicator';
 import IgViewer from '../components/IgViewer';
 import SeasonFx from '../components/SeasonFx';
 import SeasonIcon from '../components/SeasonIcon';
+import HoverFolder from '../components/HoverFolder';
 import { currentSeason, LOOKS, loadSeasonChoice, resolveSeason, saveSeasonChoice } from '../lib/season';
 import type { Season, SeasonChoice } from '../lib/season';
 import './Desktop.css';
@@ -269,11 +270,7 @@ export default function Desktop() {
               <button type="button" className="a-pop wiggle" onClick={item.open} aria-label={`Open ${item.label}`} style={{ "--d": item.delay, width: "100px", minHeight: "104px", padding: "10px 6px 8px", borderRadius: "10px", border: `1px solid ${item.ring}`, background: item.bg, color: iconText, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
                 {item.isFolder && (
                   <>
-                    <svg width="52" height="44" viewBox="0 0 52 44" aria-hidden="true">
-                      <path d="M2 7a5 5 0 0 1 5-5h13l5 5h20a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={item.color2} />
-                      <path d="M2 15a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={item.color} />
-                      <path d="M10 34h14" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="2.5" strokeLinecap="round" />
-                    </svg>
+                    <HoverFolder color={item.color} color2={item.color2} />
                   </>
                 )}
                 {item.isFile && (
@@ -654,11 +651,7 @@ export default function Desktop() {
                     <Fragment key={i}>
                       <button type="button" className="a-up wiggle" onClick={s.openBar} style={{ "--d": s.delay, minHeight: "84px", padding: "10px 6px", border: "0", borderRadius: "8px", background: "transparent", color: "#15161C", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "8px" }}>
                         {s.isFolder ? (
-                          <svg width="40" height="34" viewBox="0 0 52 44" aria-hidden="true">
-                            <path d="M2 7a5 5 0 0 1 5-5h13l5 5h20a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={s.color2} />
-                            <path d="M2 15a3 3 0 0 1 3-3h42a3 3 0 0 1 3 3v22a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill={s.color} />
-                            <path d="M10 34h14" stroke="#FFFFFF" strokeOpacity="0.7" strokeWidth="2.5" strokeLinecap="round" />
-                          </svg>
+                          <HoverFolder color={s.color} color2={s.color2} width={40} />
                         ) : (
                           <svg width="32" height="35" viewBox="0 0 44 48" aria-hidden="true">
                             <path d="M6 2h22l12 12v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF" stroke="#C9CBD9" strokeWidth="1.5" />
