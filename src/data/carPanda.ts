@@ -21,7 +21,8 @@ export type CPBlock =
   | { type: 'stats'; title: string; items: { v: string; l: string }[] }
   | { type: 'journey'; label: string; stages: [string, string][] }
   | { type: 'persona'; name: string; role: string; goals: string; pains: string }
-  | { type: 'links'; items: { label: string; href: string }[] };
+  | { type: 'links'; items: { label: string; href: string }[] }
+  | { type: 'image'; src: string; alt: string; w: number; h: number; caption?: string };
 
 export type CPSection = {
   /** Heading; the last word (or `hl`) is set in the project's italic highlight. */
@@ -99,9 +100,9 @@ export const CAR_PANDA: CPSection[] = [
     hl: 'persona',
     blocks: [
       { type: 'text', text: 'This is the journey that my ideal user had to go through to buy a second-hand car.' },
+      { type: 'image', src: '/media/carpanda-journey-map.webp', w: 2000, h: 1126, caption: 'User journey map: buying a second-hand car on an online app or website', alt: 'User journey map of buying a second-hand car on an online app or website, across the homepage, listing page, product page and booking page, with actions, touchpoints, thoughts, feelings, pain points and opportunities' },
       { type: 'journey', label: 'From the homepage to booking a test drive', stages: [['Homepage', 'Creating a profile is time-consuming. Opportunity: make the Choose Location tab bigger.'], ['Listing page', 'Filters are repetitive. Opportunity: limit them to the search bar.'], ['Product page', 'Seller details are unclear. Opportunity: show clearer information about the seller.'], ['Booking page', 'Too much information is needed to book a test drive, and there’s no EMI option on financing. Opportunity: make booking a test drive easier.']] },
       { type: 'persona', name: 'Ranjan Bhardwaj', role: 'UX Designer · 21 · Mumbai · B.Tech', goals: 'Single and financially stable, Ranjan wants to buy a car. He researched cars on Google, compared models and spent a whole month visiting cars before buying one. Today he commutes 40–50 km to work by public transport.', pains: 'Lots of uncategorized information online, trusting a salesperson, and the cognitive load of scattered information.' },
-      { type: 'links', items: [{ label: 'User journey map in Figma', href: 'https://www.figma.com/file/8ILp9FUGjAjuaX5Nq2RZvw/User-Journey-Map-for-Second-Hand-Car-Buying-%26-Selling-App?node-id=0%3A1' }, { label: 'User persona in Figma', href: 'https://www.figma.com/file/tn1AjRbA0SWsQnG663bjAJ/User-Persona-project?node-id=0%3A1' }] },
     ],
   },
   {

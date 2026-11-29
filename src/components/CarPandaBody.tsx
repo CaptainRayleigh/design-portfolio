@@ -169,6 +169,16 @@ function Block({ b, c }: { b: CPBlock; c: Colors }) {
           </div>
         </div>
       );
+    case 'image':
+      return (
+        <figure className="reveal-pop" style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          {/* Opens full size in a new tab, since detailed boards are hard to read at column width. */}
+          <a href={b.src} target="_blank" rel="noreferrer" className="lift" style={{ display: 'block', borderRadius: '16px', overflow: 'hidden', border: '1px solid #E3E4EE', background: '#FFFFFF' }}>
+            <img src={b.src} alt={b.alt} width={b.w} height={b.h} loading="lazy" decoding="async" style={{ display: 'block', width: '100%', height: 'auto' }} />
+          </a>
+          {b.caption && <figcaption style={{ fontSize: '14px', color: '#4A4C5C' }}>{b.caption} · <a href={b.src} target="_blank" rel="noreferrer" style={{ color: c.ink, fontWeight: 600 }}>Open full size</a></figcaption>}
+        </figure>
+      );
     case 'links':
       return (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
