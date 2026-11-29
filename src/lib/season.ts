@@ -2,8 +2,8 @@
  * Seasonal wallpapers for the desktop and the phone home screen, picked from the month in India (IST).
  *
  *   Winter  Dec–Jan    snow
- *   Spring  Feb–Mar    (calm, no particles)
- *   Summer  Apr–May    (calm, no particles)
+ *   Spring  Feb–Mar    blossom petals
+ *   Summer  Apr–May    fireflies
  *   Rain    Jun–Sep    rain
  *   Autumn  Oct–Nov    falling leaves
  *
@@ -12,7 +12,7 @@
  */
 
 export type Season = 'winter' | 'spring' | 'summer' | 'rain' | 'autumn';
-export type SeasonFx = 'snow' | 'rain' | 'leaves' | null;
+export type SeasonFx = 'snow' | 'rain' | 'leaves' | 'petals' | 'fireflies' | null;
 
 export const SEASONS: Season[] = ['winter', 'spring', 'summer', 'rain', 'autumn'];
 
@@ -69,7 +69,7 @@ export const LOOKS: Record<Season, Look> = {
   },
   spring: {
     label: 'Spring',
-    fx: null,
+    fx: 'petals',
     wall: [
       ridges('#17291F', '#1D3326', HILLS_BACK, HILLS_FRONT),
       'radial-gradient(45% 42% at 82% 16%, rgba(217,127,163,0.5) 0%, rgba(217,127,163,0) 70%)',
@@ -80,7 +80,7 @@ export const LOOKS: Record<Season, Look> = {
   },
   summer: {
     label: 'Summer',
-    fx: null,
+    fx: 'fireflies',
     wall: [
       ridges('#2A140E', '#341910', DUNES_BACK, DUNES_FRONT),
       'radial-gradient(circle 84px at 66% 80%, rgba(255,214,140,0.9) 0%, rgba(255,214,140,0) 72%)',
