@@ -8,6 +8,7 @@ import IgViewer from '../components/IgViewer';
 import { FEATURED, FILTERS, folderTiles, inFilter } from '../data/whatElse';
 import { COVERS } from '../data/covers';
 import { LMS_TESTING } from '../data/lmsTesting';
+import { REVIEWS, initials } from '../data/reviews';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import SeasonFx from '../components/SeasonFx';
 import { LOOKS, loadSeasonChoice, resolveSeason } from '../lib/season';
@@ -385,6 +386,30 @@ export default function Mobile() {
                           </figure>
                         ))}
                       </div>
+                    </div>
+                    )}
+                    {(REVIEWS[raw.id] ?? []).length > 0 && (
+                    <div className="m-reveal" style={{ display: "flex", flexDirection: "column", gap: "12px", paddingTop: "18px", borderTop: "1px solid #E3E4EE" }}>
+                      <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.02em" }}>Comments and reviews</h2>
+                      <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
+                        {REVIEWS[raw.id].map((rv, i) => (
+                          <li key={i} style={{ padding: "16px", borderRadius: "12px", background: "#FFFFFF", border: "1px solid #E3E4EE", display: "flex", flexDirection: "column", gap: "14px" }}>
+                            <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#15161C" }}>“{rv.quote}”</span>
+                            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                              {rv.photo
+                                ? <img src={rv.photo} alt="" width="36" height="36" style={{ width: "36px", height: "36px", borderRadius: "50%", objectFit: "cover", flexShrink: "0" }} />
+                                : <span aria-hidden="true" style={{ width: "36px", height: "36px", borderRadius: "50%", flexShrink: "0", background: proj.soft, color: proj.ink, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "12px", fontWeight: "700" }}>{initials(rv.name)}</span>}
+                              <div style={{ display: "flex", flexDirection: "column", gap: "1px", minWidth: "0" }}>
+                                <span style={{ fontSize: "14px", fontWeight: "700" }}>{rv.name}</span>
+                                <span style={{ fontSize: "12px", color: "#4A4C5C" }}>
+                                  {rv.role}
+                                  {rv.handle && <>{" · "}{rv.handle === 'handle' ? '@handle' : <a href={`https://x.com/${rv.handle}`} target="_blank" rel="noreferrer" style={{ color: proj.ink, fontWeight: "600", textDecoration: "none" }}>@{rv.handle}</a>}</>}
+                                </span>
+                              </div>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
                     </div>
                     )}
                     {proj.system && (

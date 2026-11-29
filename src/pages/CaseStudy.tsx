@@ -5,6 +5,7 @@ import { scrollTabIntoView } from '../lib/scrollTabIntoView';
 import { useTabIndicator } from '../lib/useTabIndicator';
 import FolderIcon from '../components/FolderIcon';
 import { LMS_TESTING } from '../data/lmsTesting';
+import { REVIEWS, initials } from '../data/reviews';
 import './CaseStudy.css';
 
 type Pair = [string, string];
@@ -672,6 +673,33 @@ function CaseStudyView({ cur }: { cur: string }) {
             </div>
           </section>
         </>
+      )}
+      {(REVIEWS[raw.id.toLowerCase()] ?? []).length > 0 && (
+        <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "64px 32px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "24px" }}>
+          <h2 className="reveal" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", letterSpacing: "-0.02em" }}>
+            Comments and{" "}
+            <span style={{ color: p.hl, fontSize: "1.12em" }}>reviews</span>
+          </h2>
+            <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "16px" }}>
+              {REVIEWS[raw.id.toLowerCase()].map((rv, i) => (
+                <li key={i} className="reveal-pop lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "20px" }}>
+                  <blockquote style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#15161C" }}>“{rv.quote}”</blockquote>
+                  <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                    {rv.photo
+                      ? <img src={rv.photo} alt="" width="44" height="44" style={{ width: "44px", height: "44px", borderRadius: "50%", objectFit: "cover", flexShrink: "0" }} />
+                      : <span aria-hidden="true" style={{ width: "44px", height: "44px", borderRadius: "50%", flexShrink: "0", background: p.soft, color: p.ink, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "14px", fontWeight: "700" }}>{initials(rv.name)}</span>}
+                    <div style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0" }}>
+                      <span style={{ fontSize: "15px", fontWeight: "700" }}>{rv.name}</span>
+                      <span style={{ fontSize: "13px", color: "#4A4C5C" }}>
+                        {rv.role}
+                        {rv.handle && <>{" · "}{rv.handle === 'handle' ? '@handle' : <a href={`https://x.com/${rv.handle}`} target="_blank" rel="noreferrer" style={{ color: p.ink, fontWeight: "600", textDecoration: "none" }}>@{rv.handle}</a>}</>}
+                      </span>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
+        </section>
       )}
       <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "72px 32px", boxSizing: "border-box" }}>
         <div className="reveal" style={{ borderRadius: "24px", background: "#15161C", color: "#FFFFFF", padding: "clamp(32px, 5vw, 64px)", display: "flex", flexDirection: "column", gap: "18px" }}>
