@@ -12,7 +12,9 @@ import { scrollTabIntoView } from '../lib/scrollTabIntoView';
 import { useTabIndicator } from '../lib/useTabIndicator';
 import IgViewer from '../components/IgViewer';
 import SeasonFx from '../components/SeasonFx';
-import { currentSeason, LOOKS } from '../lib/season';
+import SeasonIcon from '../components/SeasonIcon';
+import { currentSeason, LOOKS, loadSeasonChoice, resolveSeason, saveSeasonChoice } from '../lib/season';
+import type { Season, SeasonChoice } from '../lib/season';
 import './Desktop.css';
 
 /** data-props defaults: accent = #0059FF, wallpaper = Mono */
@@ -168,7 +170,11 @@ export default function Desktop() {
   const experience = EXPERIENCE.map((e, i) => ({ ...e, delay: (490 + i * 63) + 'ms', dot: i === 0 ? accent : '#9A9CB0', halo: i === 0 ? 'rgba(0,89,255,0.2)' : 'transparent' }));
 
   // Seasonal wallpaper (lib/season.ts) picked from the month in India; the old presets stay as fallbacks.
-  const [season] = useState(currentSeason);
+  // Auto follows the month; picking one in Start → Season pins it (remembered in this browser).
+  const [seasonChoice, setSeasonChoice] = useState<SeasonChoice>(loadSeasonChoice);
+  const season = resolveSeason(seasonChoice);
+  const autoSeason = currentSeason();
+  const pickSeason = (c: SeasonChoice) => { setSeasonChoice(c); saveSeasonChoice(c); };
   const look = LOOKS[season];
   const wall = look?.wall || (WALLS as Record<string, string>)[wp] || WALLS.Dusk;
   const iconText = light ? '#15161C' : '#FFFFFF';
@@ -664,6 +670,23 @@ export default function Desktop() {
                       </button>
                     </Fragment>
                   ))}
+                </div>
+                <div role="group" aria-labelledby="season-label" style={{ display: "flex", flexDirection: "column", gap: "10px", paddingTop: "4px" }}>
+                  <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "12px" }}>
+                    <span id="season-label" style={{ fontSize: "14px", fontWeight: "700" }}>Season</span>
+                    <span style={{ fontSize: "12px", color: "#4A4C5C" }}>{seasonChoice === 'auto' ? `Auto · ${LOOKS[autoSeason].label} right now` : `${LOOKS[season].label} · picked by you`}</span>
+                  </div>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                    <button type="button" className="press" aria-pressed={seasonChoice === 'auto'} onClick={() => pickSeason('auto')} title="Follow the month" style={{ height: "44px", padding: "0 16px", borderRadius: "12px", border: "0", cursor: "pointer", fontSize: "13px", fontWeight: "600", color: seasonChoice === 'auto' ? "#FFFFFF" : "#15161C", background: seasonChoice === 'auto' ? "#15161C" : "rgba(255,255,255,0.6)", boxShadow: seasonChoice === 'auto' ? "none" : "inset 0 0 0 1px rgba(21,22,28,0.1)" }}>Auto</button>
+                    {(['autumn', 'summer', 'spring', 'rain', 'winter'] as Season[]).map((sn) => {
+                      const on = seasonChoice === sn;
+                      return (
+                        <button key={sn} type="button" className="press" aria-pressed={on} aria-label={LOOKS[sn].label} title={LOOKS[sn].label} onClick={() => pickSeason(sn)} style={{ width: "44px", height: "44px", borderRadius: "12px", border: "0", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", background: on ? "#FFFFFF" : "rgba(255,255,255,0.6)", boxShadow: on ? "0 0 0 2px #15161C, 0 4px 12px rgba(21,22,28,0.12)" : "inset 0 0 0 1px rgba(21,22,28,0.1)" }}>
+                          <SeasonIcon season={sn} />
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
               {/* Social links live here when the taskbar is too narrow to show them (see Desktop.css). */}

@@ -10,7 +10,7 @@ import { COVERS } from '../data/covers';
 import { LMS_TESTING } from '../data/lmsTesting';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import SeasonFx from '../components/SeasonFx';
-import { currentSeason, LOOKS } from '../lib/season';
+import { LOOKS, loadSeasonChoice, resolveSeason } from '../lib/season';
 import './Mobile.css';
 
 /** data-props default: accent = #0059FF */
@@ -97,7 +97,8 @@ type State = { open: string | null; closing: boolean; anim: number; swap: number
 /** Port of the Mobile.dc.html Component: the phone home screen with full-screen app sheets. */
 export default function Mobile() {
   // Seasonal wallpaper and falling snow/rain/leaves, picked from the month in India (lib/season.ts).
-  const [season] = useState(currentSeason);
+  // Follows a season picked on the desktop's Start menu in this browser, otherwise the month.
+  const [season] = useState(() => resolveSeason(loadSeasonChoice()));
   // Case studies are a separate chunk; fetch it in the background so "Read the full case study" opens instantly.
   useEffect(() => { prefetchWhenIdle(loadCaseStudy); }, []);
   useTitle('Aditya Aurodipta — Mobile portfolio');

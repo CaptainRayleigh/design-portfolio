@@ -112,3 +112,31 @@ export const LOOKS: Record<Season, Look> = {
     ].join(', '),
   },
 };
+
+/* ---- Manual choice (Start menu → Season) ---- */
+
+/** 'auto' follows the month; a season name pins that look. */
+export type SeasonChoice = 'auto' | Season;
+
+const CHOICE_KEY = 'portfolio-season';
+
+/** The visitor's saved choice in this browser; 'auto' when none, or when storage is unavailable. */
+export function loadSeasonChoice(): SeasonChoice {
+  try {
+    const v = window.localStorage.getItem(CHOICE_KEY);
+    if (v && (v === 'auto' || (SEASONS as string[]).includes(v))) return v as SeasonChoice;
+  } catch { /* private mode / blocked storage */ }
+  return 'auto';
+}
+
+export function saveSeasonChoice(choice: SeasonChoice) {
+  try {
+    if (choice === 'auto') window.localStorage.removeItem(CHOICE_KEY);
+    else window.localStorage.setItem(CHOICE_KEY, choice);
+  } catch { /* ignore */ }
+}
+
+/** The season to show for a choice. Auto uses the month (or ?season= when previewing). */
+export function resolveSeason(choice: SeasonChoice): Season {
+  return choice === 'auto' ? currentSeason() : choice;
+}
