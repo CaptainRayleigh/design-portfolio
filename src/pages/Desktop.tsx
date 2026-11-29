@@ -11,6 +11,8 @@ import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import { scrollTabIntoView } from '../lib/scrollTabIntoView';
 import { useTabIndicator } from '../lib/useTabIndicator';
 import IgViewer from '../components/IgViewer';
+import SeasonFx from '../components/SeasonFx';
+import { currentSeason, LOOKS } from '../lib/season';
 import './Desktop.css';
 
 /** data-props defaults: accent = #0059FF, wallpaper = Mono */
@@ -165,7 +167,10 @@ export default function Desktop() {
   const { time, date, shortDate } = formatIST(now);
   const experience = EXPERIENCE.map((e, i) => ({ ...e, delay: (490 + i * 63) + 'ms', dot: i === 0 ? accent : '#9A9CB0', halo: i === 0 ? 'rgba(0,89,255,0.2)' : 'transparent' }));
 
-  const wall = (WALLS as Record<string, string>)[wp] || WALLS.Dusk;
+  // Seasonal wallpaper (lib/season.ts) picked from the month in India; the old presets stay as fallbacks.
+  const [season] = useState(currentSeason);
+  const look = LOOKS[season];
+  const wall = look?.wall || (WALLS as Record<string, string>)[wp] || WALLS.Dusk;
   const iconText = light ? '#15161C' : '#FFFFFF';
   const iconShadow = light ? 'none' : '0 1px 2px rgba(40,6,16,0.6), 0 2px 14px rgba(40,6,16,0.45)';
   const isAbout = openId === 'about';
@@ -249,7 +254,8 @@ export default function Desktop() {
   };
 
   return (
-    <div className="page-desktop grain desk-screen" style={{ position: "relative", display: "flex", flexDirection: "column", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", color: "#15161C", background: wall, overflow: "hidden" }}>
+    <div className="page-desktop grain desk-screen" data-season={season} style={{ position: "relative", display: "flex", flexDirection: "column", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", color: "#15161C", background: wall, overflow: "hidden" }}>
+      <SeasonFx fx={look?.fx ?? null} />
       <div className="desk-area" style={{ flex: "1 1 auto", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "28px", padding: "28px 28px 32px", boxSizing: "border-box" }}>
         <nav aria-label="Desktop" className="desk-icons" style={{ flex: "0 0 216px", maxWidth: "100%", display: "flex", flexWrap: "wrap", alignContent: "flex-start", gap: "8px" }}>
           {icons.map((item, i) => (

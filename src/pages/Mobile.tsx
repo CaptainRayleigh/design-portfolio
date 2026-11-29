@@ -9,6 +9,8 @@ import { FEATURED, FILTERS, folderTiles, inFilter } from '../data/whatElse';
 import { COVERS } from '../data/covers';
 import { LMS_TESTING } from '../data/lmsTesting';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
+import SeasonFx from '../components/SeasonFx';
+import { currentSeason, LOOKS } from '../lib/season';
 import './Mobile.css';
 
 /** data-props default: accent = #0059FF */
@@ -94,6 +96,8 @@ type State = { open: string | null; closing: boolean; anim: number; swap: number
 
 /** Port of the Mobile.dc.html Component: the phone home screen with full-screen app sheets. */
 export default function Mobile() {
+  // Seasonal wallpaper and falling snow/rain/leaves, picked from the month in India (lib/season.ts).
+  const [season] = useState(currentSeason);
   // Case studies are a separate chunk; fetch it in the background so "Read the full case study" opens instantly.
   useEffect(() => { prefetchWhenIdle(loadCaseStudy); }, []);
   useTitle('Aditya Aurodipta — Mobile portfolio');
@@ -190,7 +194,8 @@ export default function Mobile() {
   const viewerOpen = isExtra && viewing !== null && !!extras[viewing];
 
   return (
-    <div ref={setRoot} className="page-mobile grain" style={{ position: "relative", width: "100%", height: "100dvh", overflow: "hidden", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", color: "#15161C", background: "radial-gradient(560px 480px at 30% 14%, #34363F 0%, rgba(52,54,63,0) 62%), #17181D" }}>
+    <div ref={setRoot} className="page-mobile grain" data-season={season} style={{ position: "relative", width: "100%", height: "100dvh", overflow: "hidden", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", color: "#15161C", background: LOOKS[season].wall }}>
+      <SeasonFx fx={LOOKS[season].fx} />
       <main className="m-noscroll" style={{ position: "absolute", inset: "0", overflowY: "auto", padding: "52px 20px 140px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "22px" }}>
         <div className="m-up" style={{ display: "flex", flexDirection: "column", gap: "2px", color: "#FFFFFF", textShadow: "0 2px 10px rgba(0,0,0,0.25)" }}>
           <span style={{ fontSize: "15px", fontWeight: "500" }}>{date}</span>
