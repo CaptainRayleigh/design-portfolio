@@ -74,9 +74,10 @@ intro: 'A UX/UI case study for Car Panda, a mobile app for buying and selling se
 meta: [{ k: 'Type', v: 'UI/UX case study' }, { k: 'Platform', v: 'Mobile app' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: 'November 2022' }],
 tags: ['Mobile app', 'Research', 'Wireframing', 'UI'],
 sections: [
-{ title: 'The problem', body: 'Buying or selling a second-hand car means juggling apps, websites and dealerships, and it’s hard to know whether a seller or buyer is genuine.', cards: ['Too much info to book a test drive', 'Confusing interfaces', 'No way to tell who’s genuine'] },
-{ title: 'Process', body: 'Competitor analysis, 1:1 interviews and surveys, then a persona, journey map and task flows, before sketches and high-fidelity screens.', cards: ['Discover', 'Define', 'Ideate', 'Design'] },
-{ title: 'The solution', body: 'Verified buyer and seller profiles, car details organised into clear sections, and an in-app EMI calculator.', cards: ['Verified profiles', 'Categorized information', 'EMI calculator'] }
+{ title: 'Design brief', body: 'There are so many ways to buy and sell a second-hand car, and deciding which one is right is a lot of work. Car Panda offers a user-centric app that makes it easy for buyers and sellers alike.', cards: [] },
+{ title: 'Challenge', body: 'Our goal is simple: reduce frustration by making it easier for everyone involved in the second-hand car buying process.', cards: ['Documentation and history report before buying', 'High-quality 360° images', 'Secure payments and EMI options'] },
+{ title: 'Research', body: 'Competitor analysis of CarDekho and Cars24, 1:1 user interviews and surveys. No current app has solved buying and selling from a verified, trusted source.', cards: ['40% want an EMI calculator', '35% want an aesthetic app', '53% use Cars24 for its friendly interface'] },
+{ title: 'My aim while creating the solution', body: 'Based on the pain points and competitor research, the major problems to focus on:', cards: ['Categorizing information', 'Trusted salesperson', 'Filtered queries'] }
 ],
 gallery: [],
 takeaway: 'Clear listings and a trustworthy flow make it much easier to navigate the second-hand car market with confidence.',

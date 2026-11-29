@@ -6,6 +6,7 @@ import { useTabIndicator } from '../lib/useTabIndicator';
 import FolderIcon from '../components/FolderIcon';
 import { LMS_TESTING } from '../data/lmsTesting';
 import { REVIEWS, initials } from '../data/reviews';
+import CarPandaBody from '../components/CarPandaBody';
 import './CaseStudy.css';
 
 type Pair = [string, string];
@@ -321,7 +322,9 @@ function CaseStudyView({ cur }: { cur: string }) {
           </section>
         </>
       )}
-      {p.isUX && (
+      {/* Car Panda follows its own Notion-based structure (data/carPanda.ts) instead of the shared UX template. */}
+      {isCarPanda && <CarPandaBody c={{ ink: p.ink, hl: p.hl, soft: p.soft, color: p.color }} />}
+      {p.isUX && !isCarPanda && (
         <>
           <section className="reveal" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "12px", maxWidth: "760px" }}>
