@@ -249,8 +249,8 @@ function CaseStudyView({ cur }: { cur: string }) {
         <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "980px" }}>
           <span className="a-up" style={{ "--d": "182ms", fontSize: "14px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>{p.kind}</span>
           <h1 className="a-up" style={{ "--d": "259ms", margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "600", fontSize: "clamp(44px, 6vw, 88px)", lineHeight: "0.98", letterSpacing: "-0.04em" }}>{p.title}</h1>
-          <p className="a-up" style={{ "--d": "336ms", margin: "0", fontSize: "21px", lineHeight: "1.55", color: "#34364A", maxWidth: "760px" }}>{p.intro}</p>
-          {p.note && <p className="a-up" style={{ "--d": "378ms", margin: "0", fontSize: "14px", lineHeight: "1.5", color: "#4A4C5C", maxWidth: "760px" }}>{p.note}</p>}
+          <p className="a-up" style={{ "--d": "336ms", margin: "0", fontSize: "21px", lineHeight: "1.55", color: "#34364A", maxWidth: "940px" }}>{p.intro}</p>
+          {p.note && <p className="a-up" style={{ "--d": "378ms", margin: "0", fontSize: "14px", lineHeight: "1.5", color: "#4A4C5C", maxWidth: "940px" }}>{p.note}</p>}
         </div>
         <dl className="a-up" style={{ "--d": "413ms", margin: "8px 0 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1px", background: "#DCDDE8", border: "1px solid #DCDDE8", borderRadius: "14px", overflow: "hidden" }}>
           {p.meta.map((m, i) => (

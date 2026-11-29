@@ -6,11 +6,11 @@ import type { CPBlock, CPSection } from '../data/carPanda';
 type Colors = { ink: string; hl: string; soft: string; color: string };
 
 /* Shared looks, matching the UX case-study sections in pages/CaseStudy.tsx. */
-const SECTION: CSSProperties = { maxWidth: '1280px', margin: '0 auto', padding: '88px 32px 0', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '28px' };
+const SECTION: CSSProperties = { maxWidth: '1280px', margin: '0 auto', padding: '88px 32px 0', boxSizing: 'border-box' };
 const CARD: CSSProperties = { background: '#FFFFFF', border: '1px solid #E3E4EE', borderRadius: '16px', padding: '24px' };
-const H2: CSSProperties = { margin: '0', fontFamily: "'Space Grotesk', sans-serif", fontSize: 'clamp(30px, 3.2vw, 44px)', fontWeight: 600, lineHeight: 1.05, letterSpacing: '-0.02em' };
+const H2: CSSProperties = { margin: '0', fontFamily: "'Space Grotesk', sans-serif", fontSize: 'clamp(28px, 2.6vw, 38px)', fontWeight: 600, lineHeight: 1.08, letterSpacing: '-0.02em' };
 const SUB: CSSProperties = { margin: '0', fontSize: '13px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#4A4C5C' };
-const BODY: CSSProperties = { margin: '0', fontSize: '18px', lineHeight: 1.65, color: '#2A2C3C', maxWidth: '860px' };
+const BODY: CSSProperties = { margin: '0', fontSize: '18px', lineHeight: 1.65, color: '#2A2C3C' };
 
 /** "End users & assumptions" with hl "assumptions" → ["End users & ", "assumptions"] */
 function splitTitle(s: CPSection): [string, string] {
@@ -24,7 +24,7 @@ function Block({ b, c }: { b: CPBlock; c: Colors }) {
     case 'text':
       return <p style={BODY}>{b.text}</p>;
     case 'lead':
-      return <p style={{ margin: '0', fontFamily: "'Space Grotesk', sans-serif", fontSize: 'clamp(22px, 2.2vw, 30px)', fontWeight: 600, lineHeight: 1.3, letterSpacing: '-0.015em', color: '#15161C', maxWidth: '900px' }}>{b.text}</p>;
+      return <p style={{ margin: '0', fontFamily: "'Space Grotesk', sans-serif", fontSize: 'clamp(22px, 2.2vw, 30px)', fontWeight: 600, lineHeight: 1.3, letterSpacing: '-0.015em', color: '#15161C' }}>{b.text}</p>;
     case 'list':
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -190,14 +190,15 @@ export default function CarPandaBody({ c }: { c: Colors }) {
       {carPandaVisible().map((s, i) => {
         const [lead, word] = splitTitle(s);
         return (
-          <section key={s.title} className="reveal" style={SECTION}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', maxWidth: '900px' }}>
+          <section key={s.title} className="reveal cp-sec" style={SECTION}>
+            <div className="cp-sec-head" style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.ink }}>{String(i + 1).padStart(2, '0')} · {s.title}</span>
               <h2 style={H2}>
                 {lead}
                 <span style={{ color: c.hl, fontSize: '1.12em' }}>{word}</span>
               </h2>
             </div>
+            <div className="cp-sec-body">
             {s.blocks.map((b, k) => <Fragment key={k}><Block b={b} c={c} /></Fragment>)}
             {!!s.images?.length && (
               <div className="cs-gallery">
@@ -209,6 +210,7 @@ export default function CarPandaBody({ c }: { c: Colors }) {
                 ))}
               </div>
             )}
+            </div>
           </section>
         );
       })}

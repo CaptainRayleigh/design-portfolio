@@ -59,3 +59,10 @@
 /* Heading drawn on a board whose image has none, sized and placed like the titles baked into the other boards. */
 .cs-ds-board{position:relative;container-type:inline-size}
 .cs-ds-board-title{position:absolute;left:2.9cqw;top:5.5cqw;font-family:'Inter',Helvetica,Arial,sans-serif;font-weight:700;font-size:1.6cqw;letter-spacing:-0.01em;color:#3B3B40;pointer-events:none}
+
+/* Car Panda sections (components/CarPandaBody.tsx): title column on the left, content filling the right,
+   like the DZap/BuildBear sections. The title stays in view while its section scrolls. One column on small screens. */
+.cp-sec{display:grid;grid-template-columns:minmax(200px,280px) minmax(0,1fr);gap:20px 64px;align-items:start}
+.cp-sec-head{position:sticky;top:96px}
+.cp-sec-body{display:flex;flex-direction:column;gap:28px;min-width:0}
+@media (max-width: 900px){.cp-sec{grid-template-columns:minmax(0,1fr)}.cp-sec-head{position:static}}
