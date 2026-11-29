@@ -1,0 +1,19 @@
+/*
+ * .txt icon hover: the folded corner peels back, then the three text lines are typed out
+ * one after another and a caret blinks at the end. Driven by the parent button's hover/focus.
+ */
+.txtico{overflow:visible}
+.txtico-corner{transform-box:fill-box;transform-origin:100% 0;transition:transform 300ms cubic-bezier(.34,1.56,.64,1)}
+.txtico-line{stroke-dasharray:1 1;stroke-dashoffset:0}
+.txtico-caret{opacity:0}
+
+@keyframes txticoType{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes txticoCaret{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+:is(button,a):is(:hover,:focus-visible) .txtico-corner{transform:scale(1.28)}
+:is(button,a):is(:hover,:focus-visible) .txtico-line{animation:txticoType 300ms cubic-bezier(.5,0,.5,1) both}
+:is(button,a):is(:hover,:focus-visible) .txtico-line-2{animation-delay:240ms}
+:is(button,a):is(:hover,:focus-visible) .txtico-line-3{animation-delay:480ms}
+:is(button,a):is(:hover,:focus-visible) .txtico-caret{animation:txticoCaret 900ms steps(1) 780ms infinite}
+
+@media (prefers-reduced-motion: reduce){.txtico-corner{transition:none}:is(button,a) .txtico-line,:is(button,a) .txtico-caret{animation:none !important}}

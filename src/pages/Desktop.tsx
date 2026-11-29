@@ -14,6 +14,7 @@ import IgViewer from '../components/IgViewer';
 import SeasonFx from '../components/SeasonFx';
 import SeasonIcon from '../components/SeasonIcon';
 import HoverFolder from '../components/HoverFolder';
+import HoverDoc from '../components/HoverDoc';
 import { currentSeason, LOOKS, loadSeasonChoice, resolveSeason, saveSeasonChoice } from '../lib/season';
 import type { Season, SeasonChoice } from '../lib/season';
 import './Desktop.css';
@@ -275,11 +276,7 @@ export default function Desktop() {
                 )}
                 {item.isFile && (
                   <>
-                    <svg width="44" height="48" viewBox="0 0 44 48" aria-hidden="true">
-                      <path d="M6 2h22l12 12v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF" />
-                      <path d="M28 2v12h12" fill="#D9DCEA" />
-                      <path d="M10 22h20M10 28h24M10 34h16" stroke={item.color} strokeWidth="2.5" strokeLinecap="round" />
-                    </svg>
+                    <HoverDoc color={item.color} />
                   </>
                 )}
                 <span style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.25", textAlign: "center", padding: "3px 9px", borderRadius: "999px", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)", textShadow: iconShadow }}>{item.label}</span>
@@ -653,11 +650,7 @@ export default function Desktop() {
                         {s.isFolder ? (
                           <HoverFolder color={s.color} color2={s.color2} width={40} />
                         ) : (
-                          <svg width="32" height="35" viewBox="0 0 44 48" aria-hidden="true">
-                            <path d="M6 2h22l12 12v28a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" fill="#FFFFFF" stroke="#C9CBD9" strokeWidth="1.5" />
-                            <path d="M28 2v12h12" fill="#D9DCEA" />
-                            <path d="M10 22h20M10 28h24M10 34h16" stroke={s.color} strokeWidth="2.5" strokeLinecap="round" />
-                          </svg>
+                          <HoverDoc color={s.color} width={32} outlined />
                         )}
                         <span style={{ fontSize: "13px", fontWeight: "500", textAlign: "center" }}>{s.label}</span>
                       </button>
