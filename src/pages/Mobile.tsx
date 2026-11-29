@@ -20,6 +20,8 @@ const ACCENT = '#0059FF';
 type Section = { title: string; body: string; cards: string[] };
 type Project = {
   id: string; name: string; full: string; kind: string; color: string; color2: string; ink: string; soft: string;
+  /** The company has shut down. */
+  closed?: boolean;
   intro: string; meta: { k: string; v: string }[]; tags: string[]; sections: Section[];
   gallery: { label: string; src: string; poster?: string; alt: string }[]; takeaway: string; href: string;
   /** Design system boards, shown uncropped in their own block (LMS). */
@@ -39,13 +41,13 @@ sections: [
 gallery: [{ label: 'DZap Landing Page Walkthrough', src: '/media/dzap-landing-walkthrough.mp4', poster: '/media/dzap-landing-walkthrough.jpg', alt: 'DZap landing page walkthrough: the developer landing page from the hero through the Pathfinder engine section' }, { label: 'Feature launch animation', src: '/media/dzap-feature-launch-astralis.mp4', poster: '/media/dzap-feature-launch-astralis.jpg', alt: 'DZap feature launch animation: Astralis chain added to the Select Chain menu' }, { label: 'Campaign motion graphic', src: '/media/dzap-campaign-solana-earn.mp4', poster: '/media/dzap-campaign-solana-earn.jpg', alt: 'DZap campaign motion graphic: A new standard for earning on Solana' }, { label: 'Product showcase', src: '/media/dzap-product-showcase.webp', alt: 'DZap Trade screen: swap card with Pay and Receive token pickers' }],
 takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.',
 href: 'https://adityaaurodipta.framer.website/projects/dzap' },
-{ id: 'buildbear', name: 'BuildBear', full: 'BuildBear', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4',
+{ id: 'buildbear', closed: true, name: 'BuildBear', full: 'BuildBear', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4',
 intro: 'BuildBear Labs was building “the GitHub of Web3”: production-grade testing environments where dApp teams could fork mainnet, test against real chain state and ship through CI/CD. As its product and marketing designer, I turned that deeply technical tooling into interfaces and stories developers could pick up quickly.',
 meta: [{ k: 'Industry', v: 'Web3 developer tools' }, { k: 'Client', v: 'BuildBear Labs, Singapore' }, { k: 'Role', v: 'UI/UX & Marketing' }, { k: 'Timeline', v: 'Mar 2023 – Aug 2024' }],
 tags: ['Web3 SaaS', 'Developer tools', 'Design system', 'Landing pages'],
 sections: [
 { title: 'The product', body: 'Web3 teams were stuck with fragmented tools, unreliable public testnets and slow pipelines. BuildBear gave them persistent EVM sandboxes: fork mainnet or a testnet at an exact block, impersonate any account (contracts and whales included), and run tests in an isolated, customisable environment wired into CI/CD. Security researchers used the same sandboxes to replay known exploits and bug-bounty reports. At its peak it was trusted by teams like Consensys, Chainlink and Gelato, with 200k+ active sandboxes.', cards: ['Mainnet forking at any block', 'Account impersonation', 'Isolated EVM sandboxes', 'CI/CD for Web3'] },
-{ title: 'Product design', body: 'BuildBear serves developers working with technical Web3 tooling. I focused on simplifying those technical concepts and improving user journeys, so the product felt approachable without losing depth. I also planned and implemented the design system that kept it consistent.', cards: ['Simplified technical concepts', 'Clearer user journeys', 'Design system'] },
+{ title: 'Product design', body: 'BuildBear served developers working with technical Web3 tooling. I focused on simplifying those technical concepts and improving user journeys, so the product felt approachable without losing depth. I also planned and implemented the design system that kept it consistent.', cards: ['Simplified technical concepts', 'Clearer user journeys', 'Design system'] },
 { title: 'Marketing design', body: 'Beyond the product, I designed marketing creatives, campaign visuals, landing pages and product announcements for social and promotional campaigns. 2023–24 brought a steady run of moments to design for: the Builder’s Mile-High Symposium “Solidity Meets AI” at ETHDenver, partner integrations like SolidityScan, Ethereum upgrade explainers such as Dencun, and customer stories from developers and auditors.', cards: ['ETHDenver symposium campaign', 'Partner and integration launches', 'Ecosystem explainers', 'Customer stories'] }
 ],
 gallery: [],
@@ -323,9 +325,13 @@ export default function Mobile() {
                       <img src={COVERS[raw.id]} alt={proj.full + ' cover'} width="1920" height="1440" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "16px", background: "#E6E7F0" }} />
                     ) : null}
                     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                      <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase", color: proj.ink }}>{proj.kind}</span>
+                      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px" }}>
+                        <span style={{ fontSize: "12px", fontWeight: "700", letterSpacing: "0.08em", textTransform: "uppercase", color: proj.ink }}>{proj.kind}</span>
+                        {proj.closed && <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: "700", letterSpacing: "0.04em", textTransform: "uppercase", color: "#4A4C5C", background: "#FFFFFF", border: "1px solid #DCDDE8", borderRadius: "999px", padding: "3px 9px" }}><span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#9A9CB0" }} />No longer operating</span>}
+                      </div>
                       <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.02", letterSpacing: "-0.03em" }}>{proj.full}</h1>
                       <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#34364A" }}>{proj.intro}</p>
+                      {proj.closed && <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "#4A4C5C" }}>BuildBear Labs shut down in 2026. This case study is based on my work there and the company’s public posts.</p>}
                     </div>
                     <dl style={{ margin: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "1px", background: "#DCDDE8", border: "1px solid #DCDDE8", borderRadius: "12px", overflow: "hidden" }}>
                       {proj.meta.map((m, i) => (

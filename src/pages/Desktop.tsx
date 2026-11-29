@@ -33,11 +33,13 @@ const WALLS = {
 type Project = {
   id: string; name: string; fullName?: string; color: string; color2: string; kind: string; ink: string;
   role: string; date: string; year: string; desc: string; tags: string[]; href: string; page: string;
+  /** The company has shut down. */
+  closed?: boolean;
 };
 
 const PROJECTS: Project[] = [
   { id: 'dzap', name: 'DZap', color: '#82C70C', color2: '#6BA30A', kind: 'DeFi platform', ink: '#4E7807', role: 'Product Design Lead', date: 'Jan 2025 – Jun 2026', year: '2026', desc: 'Simplifying complex DeFi workflows — batch swaps, cross-chain bridging, Earn and AI agents — and building one consistent brand across product, marketing and motion.', tags: ['DeFi', 'Product design', 'Design system', 'Brand & motion'], href: 'https://adityaaurodipta.framer.website/projects/dzap', page: '/work/dzap' },
-  { id: 'buildbear', name: 'BuildBear', color: '#54A9B3', color2: '#428D95', kind: 'Web3 developer SaaS', ink: '#37757C', role: 'Product Designer', date: 'Mar 2023 – Aug 2024', year: '2024', desc: 'Testing infrastructure for Web3 developers, “the GitHub of Web3”. I made its sandboxes and CI/CD tooling clearer and more approachable through product UI and a design system built from scratch, plus landing pages, launches and campaign visuals.', tags: ['Web3 SaaS', 'Developer tools', 'Design system', 'Landing pages'], href: 'https://adityaaurodipta.framer.website/projects/buildbear', page: '/work/buildbear' },
+  { id: 'buildbear', closed: true, name: 'BuildBear', color: '#54A9B3', color2: '#428D95', kind: 'Web3 developer SaaS', ink: '#37757C', role: 'Product Designer', date: 'Mar 2023 – Aug 2024', year: '2024', desc: 'Testing infrastructure for Web3 developers, “the GitHub of Web3”. I made its sandboxes and CI/CD tooling clearer and more approachable through product UI and a design system built from scratch, plus landing pages, launches and campaign visuals.', tags: ['Web3 SaaS', 'Developer tools', 'Design system', 'Landing pages'], href: 'https://adityaaurodipta.framer.website/projects/buildbear', page: '/work/buildbear' },
   { id: 'lms', name: 'LMS', fullName: 'Learning Management System', color: '#F17848', color2: '#ED5114', kind: 'SaaS case study', ink: '#BF410F', role: 'UX/UI Designer', date: 'Dec 2022', year: '2022', desc: 'A SaaS case study rethinking course management, content discovery and student engagement on online learning platforms.', tags: ['SaaS', 'Research', 'Information architecture', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-1', page: '/work/lms' },
   { id: 'carpanda', name: 'Car Panda', color: '#534CC5', color2: '#3D37A9', kind: 'Mobile app case study', ink: '#534CC5', role: 'UX/UI Designer', date: 'Nov 2022', year: '2022', desc: 'A second-hand car buy & sell app focused on easier search, clearer listings and trust between buyers and sellers.', tags: ['Mobile app', 'Research', 'Wireframing', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-2', page: '/work/carpanda' },
 ];
@@ -427,9 +429,13 @@ export default function Desktop() {
                           <img className="a-up" src={COVERS[openId as string]} alt={proj.name + ' cover'} width="1920" height="1440" style={{ "--d": "175ms", display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "12px", background: "#E9EAF2" }} />
                         ) : null}
                         <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-                          <span style={{ fontSize: "13px", fontWeight: "600", color: proj.ink, letterSpacing: "0.04em", textTransform: "uppercase" }}>{proj.kind}</span>
+                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "6px 10px" }}>
+                            <span style={{ fontSize: "13px", fontWeight: "600", color: proj.ink, letterSpacing: "0.04em", textTransform: "uppercase" }}>{proj.kind}</span>
+                            {"closed" in proj && proj.closed && <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: "700", letterSpacing: "0.04em", textTransform: "uppercase", color: "#4A4C5C", background: "#FFFFFF", border: "1px solid #DCDDE8", borderRadius: "999px", padding: "3px 9px" }}><span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#9A9CB0" }} />No longer operating</span>}
+                          </div>
                           <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.025em" }}>{proj.name}</h2>
                           <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "640px" }}>{proj.desc}</p>
+                          {"closed" in proj && proj.closed && <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "#4A4C5C" }}>BuildBear Labs shut down in 2026. This case study is based on my work there and the company’s public posts.</p>}
                         </div>
                         <div className="a-up" style={{ "--d": "315ms", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "1px", background: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.6)", borderRadius: "14px", overflow: "hidden" }}>
                           <div style={{ background: "rgba(255,255,255,0.42)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px" }}>

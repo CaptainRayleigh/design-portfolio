@@ -22,7 +22,9 @@ type ProjectRaw = {
   id: string; name: string; year: string; kind: string; color: string; color2: string; ink: string; soft: string; onDark: string;
   /** Highlighted word in section titles: the project colour, deepened just enough to read as large text (3:1+). */
   hl: string;
-  title: string; intro: string; note?: string; meta: { k: string; v: string }[]; cover: string;
+  title: string; intro: string; note?: string;
+  /** The company has shut down: shows a “No longer operating” tag by the title. */
+  closed?: boolean; meta: { k: string; v: string }[]; cover: string;
   sections: { title: string; body: string; cards?: string[]; media?: string; ratio?: string }[];
   gallery: { label: string; ratio: string; video: boolean }[];
   takeaway: string; ux?: UXRaw;
@@ -62,12 +64,13 @@ takeaway: 'Product thinking, visual design and motion came together into one coh
 id: 'BuildBear', name: 'BuildBear', year: '2023–24', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4', onDark: '#69B3BC', hl: '#438E96',
 title: 'BuildBear',
 intro: 'BuildBear Labs was building “the GitHub of Web3”: production-grade testing environments where dApp teams could fork mainnet, test against real chain state and ship through CI/CD. As its product and marketing designer, I turned that deeply technical tooling into interfaces and stories developers could pick up quickly.',
-note: 'BuildBear has since shut down. Product details here come from its public posts and my own work.',
+closed: true,
+note: 'BuildBear Labs shut down in 2026. This case study is based on my work there and the company’s public posts.',
 meta: [{ k: 'Industry', v: 'Web3 developer tools' }, { k: 'Client', v: 'BuildBear Labs, Singapore' }, { k: 'Role', v: 'UI/UX & Marketing' }, { k: 'Timeline', v: 'Mar 2023 – Aug 2024' }],
 cover: 'BuildBear product image',
 sections: [
 { title: 'The product', body: 'Web3 teams were stuck with fragmented tools, unreliable public testnets and slow pipelines. BuildBear gave them persistent EVM sandboxes: fork mainnet or a testnet at an exact block, impersonate any account (contracts and whales included), and run tests in an isolated, customisable environment wired into CI/CD. Security researchers used the same sandboxes to replay known exploits and bug-bounty reports. At its peak it was trusted by teams like Consensys, Chainlink and Gelato, with 200k+ active sandboxes.', cards: ['Mainnet forking at any block', 'Account impersonation', 'Isolated EVM sandboxes', 'CI/CD for Web3'] },
-{ title: 'Product design', body: 'BuildBear serves developers working with technical Web3 tooling. I focused on simplifying those technical concepts and improving user journeys, so the product felt approachable without losing depth. I also planned and implemented the design system that kept it consistent.', cards: ['Simplified technical concepts', 'Clearer user journeys', 'Design system'] },
+{ title: 'Product design', body: 'BuildBear served developers working with technical Web3 tooling. I focused on simplifying those technical concepts and improving user journeys, so the product felt approachable without losing depth. I also planned and implemented the design system that kept it consistent.', cards: ['Simplified technical concepts', 'Clearer user journeys', 'Design system'] },
 { title: 'Marketing design', body: 'Beyond the product, I designed marketing creatives, campaign visuals, landing pages and product announcements for social and promotional campaigns. 2023–24 brought a steady run of moments to design for: the Builder’s Mile-High Symposium “Solidity Meets AI” at ETHDenver, partner integrations like SolidityScan, Ethereum upgrade explainers such as Dencun, and customer stories from developers and auditors.', cards: ['ETHDenver symposium campaign', 'Partner and integration launches', 'Ecosystem explainers', 'Customer stories'] }
 ],
 gallery: [{ label: 'Product interface', ratio: '3376 / 2108', video: false }, { label: 'Brand shape study', ratio: '6 / 5', video: false }],
@@ -247,10 +250,18 @@ function CaseStudyView({ cur }: { cur: string }) {
           <span style={{ fontWeight: "600", color: "#15161C" }}>{p.name}</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: "18px", maxWidth: "980px" }}>
-          <span className="a-up" style={{ "--d": "182ms", fontSize: "14px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>{p.kind}</span>
+          <div className="a-up" style={{ "--d": "182ms", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px 12px" }}>
+            <span style={{ fontSize: "14px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.ink }}>{p.kind}</span>
+            {raw.closed && <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", fontWeight: "700", letterSpacing: "0.04em", textTransform: "uppercase", color: "#4A4C5C", background: "#FFFFFF", border: "1px solid #DCDDE8", borderRadius: "999px", padding: "4px 10px" }}><span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#9A9CB0" }} />No longer operating</span>}
+          </div>
           <h1 className="a-up" style={{ "--d": "259ms", margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "600", fontSize: "clamp(44px, 6vw, 88px)", lineHeight: "0.98", letterSpacing: "-0.04em" }}>{p.title}</h1>
           <p className="a-up" style={{ "--d": "336ms", margin: "0", fontSize: "21px", lineHeight: "1.55", color: "#34364A", maxWidth: "940px" }}>{p.intro}</p>
-          {p.note && <p className="a-up" style={{ "--d": "378ms", margin: "0", fontSize: "14px", lineHeight: "1.5", color: "#4A4C5C", maxWidth: "940px" }}>{p.note}</p>}
+          {p.note && (
+            <p className="a-up" style={{ "--d": "378ms", margin: "0", display: "flex", gap: "10px", alignItems: "flex-start", padding: "14px 16px", borderRadius: "12px", background: "#FFFFFF", border: "1px solid #E3E4EE", fontSize: "15px", lineHeight: "1.5", color: "#34364A", maxWidth: "940px", boxSizing: "border-box" }}>
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={p.ink} strokeWidth="2" strokeLinecap="round" style={{ flexShrink: 0, marginTop: "2px" }}><circle cx="12" cy="12" r="9.5" /><path d="M12 11v6M12 7.5v.01" /></svg>
+              <span>{p.note}</span>
+            </p>
+          )}
         </div>
         <dl className="a-up" style={{ "--d": "413ms", margin: "8px 0 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1px", background: "#DCDDE8", border: "1px solid #DCDDE8", borderRadius: "14px", overflow: "hidden" }}>
           {p.meta.map((m, i) => (
