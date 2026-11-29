@@ -22,7 +22,7 @@ export type CPBlock =
   | { type: 'journey'; label: string; stages: [string, string][] }
   | { type: 'persona'; name: string; role: string; goals: string; pains: string }
   | { type: 'links'; items: { label: string; href: string }[] }
-  | { type: 'image'; src: string; alt: string; w: number; h: number; caption?: string };
+  | { type: 'image'; src: string; alt: string; w: number; h: number; caption?: string; /** cap the shown width (tall boards) */ maxW?: number };
 
 export type CPSection = {
   /** Heading; the last word (or `hl`) is set in the project's italic highlight. */
@@ -132,7 +132,10 @@ export const CAR_PANDA: CPSection[] = [
   {
     title: 'Moodboard & design system',
     hl: 'system',
-    blocks: [{ type: 'links', items: [{ label: 'Car Panda UI in Figma', href: 'https://www.figma.com/file/3Lgzd8n74gdm4OlbyxVhf3/Car-Panda-UI?node-id=6%3A85' }] }],
+    blocks: [
+      { type: 'image', src: '/media/carpanda-moodboard-design-system.webp', w: 771, h: 2000, maxW: 560, caption: 'Typography, the Blue Genie colour palette, inspiration and illustrations', alt: 'Moodboard and design system: Poppins typography; the Blue Genie palette of 10 purple-blue shades from #F4F3FF to #302C72 with contrast ratings; six inspiration shots of car and property apps; and five flat illustrations in purple' },
+      { type: 'links', items: [{ label: 'Car Panda UI in Figma', href: 'https://www.figma.com/file/3Lgzd8n74gdm4OlbyxVhf3/Car-Panda-UI?node-id=6%3A85' }] },
+    ],
   },
   { title: 'Visual design', blocks: [], images: [] },
 ];
