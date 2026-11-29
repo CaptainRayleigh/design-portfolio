@@ -115,7 +115,10 @@ export const CAR_PANDA: CPSection[] = [
   },
   {
     title: 'User flows',
-    blocks: [{ type: 'text', text: 'The user flow for finding the perfect second-hand car.' }],
+    blocks: [
+      { type: 'text', text: 'The user flow for buying a second-hand car: from the homepage to booking a test drive or a visit.' },
+      { type: 'image', src: '/media/carpanda-buyer-flow.png', w: 1545, h: 1487, caption: 'Buyer flow: searching, filtering and choosing a car, then booking a test drive', alt: 'User flow for buying a second-hand car: from the homepage the buyer either searches directly by make and model, or makes a quick search or explores categories; if unsatisfied they use filters; they select a car, look at the car’s and owner’s details, and if it is the exact model they want they add it to the wishlist or book a test drive, sign up, then call or book a visit' },
+    ],
   },
   {
     title: 'Information architecture',
