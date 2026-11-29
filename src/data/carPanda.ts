@@ -122,7 +122,10 @@ export const CAR_PANDA: CPSection[] = [
   },
   {
     title: 'Information architecture',
-    blocks: [{ type: 'text', text: 'I have tried to arrange all the information that users could interact with or need to use in the app, hierarchically.' }],
+    blocks: [
+      { type: 'text', text: 'I have tried to arrange all the information that users could interact with or need to use in the app, hierarchically.' },
+      { type: 'image', src: '/media/carpanda-information-architecture.png', w: 2000, h: 658, caption: 'Information architecture: buying and selling a second-hand car', alt: 'Information architecture of the app: the home page branches into Buy a car (sort by, view all cars by brand, model year, fuel type, body type and transmission, location, pricing, financing and colour) and Sell a car (view all cars, location and pricing)' },
+    ],
   },
   { title: 'Lo-fi paper sketching', hl: 'sketching', blocks: [], images: [] },
   { title: 'Wireframes', blocks: [], images: [] },
