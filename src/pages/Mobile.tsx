@@ -454,12 +454,13 @@ export default function Mobile() {
                       </div>
                     </div>
                     <h1 className="m-up" style={{ "--d": "196ms", margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.02", letterSpacing: "-0.03em" }}>
-                      I make complex products feel{" "}
-                      <span style={{ color: accent }}>simple</span>
-                      .
+                      I untangle{" "}
+                      <span style={{ color: accent }}>complex</span>
+                      {" "}products.
                     </h1>
-                    <p className="m-up" style={{ "--d": "252ms", margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#34364A" }}>Product designer with 3+ years across complex product experiences, AI workflows and scalable design systems. I work where UX strategy, interaction design and visual craft meet, most recently leading product design at DZap.</p>
-                    <p className="m-up" style={{ "--d": "308ms", margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#34364A" }}>I studied Biotechnology (B.Tech, GIET University), and that analytical, systematic way of thinking still shapes how I break problems down.</p>
+                    <p className="m-up" style={{ "--d": "252ms", margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#34364A" }}>I’m a product designer with 3+ years in DeFi, Web3 developer tools and SaaS. Most recently, I led product design at DZap, turning multi-step, cross-chain transactions into flows anyone can follow.</p>
+                    <p className="m-up" style={{ "--d": "280ms", margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#34364A" }}>I work across UX strategy, interaction design and visual craft, and I build design systems that scale.</p>
+                    <p className="m-up" style={{ "--d": "308ms", margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#34364A" }}>I studied Biotechnology (B.Tech, GIET University). That systematic way of thinking still shapes how I break problems down.</p>
                     <div className="m-up" style={{ "--d": "364ms", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "10px" }}>
                       <button type="button" className="m-press" onClick={openDzap} style={{ minHeight: "50px", borderRadius: "12px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>See my work</button>
                       <a href="https://calendly.com/workwith-adiiityaa/30min" className="m-press" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "50px", borderRadius: "12px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>

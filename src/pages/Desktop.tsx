@@ -391,14 +391,15 @@ export default function Desktop() {
                         </div>
                       </div>
                       <h1 className="a-up" style={{ "--d": "273ms", margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontWeight: "600", fontSize: "clamp(36px, 4.6vw, 60px)", lineHeight: "1", letterSpacing: "-0.035em" }}>
-                        I make complex products feel{" "}
-                        <span style={{ color: accent }}>simple</span>
-                        .
+                        I untangle{" "}
+                        <span style={{ color: accent }}>complex</span>
+                        {" "}products.
                       </h1>
-                      <p className="a-up" style={{ "--d": "336ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "620px" }}>Product designer with 3+ years across complex product experiences, AI workflows and scalable design systems. I work where UX strategy, interaction design and visual craft meet, most recently leading product design at DZap.</p>
-                      <p className="a-up" style={{ "--d": "399ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "620px" }}>I studied Biotechnology (B.Tech, GIET University), and that analytical, systematic way of thinking still shapes how I break problems down.</p>
+                      <p className="a-up" style={{ "--d": "336ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "620px" }}>I’m a product designer with 3+ years in DeFi, Web3 developer tools and SaaS. Most recently, I led product design at DZap, turning multi-step, cross-chain transactions into flows anyone can follow.</p>
+                      <p className="a-up" style={{ "--d": "367ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "620px" }}>I work across UX strategy, interaction design and visual craft, and I build design systems that scale.</p>
+                      <p className="a-up" style={{ "--d": "399ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "620px" }}>I studied Biotechnology (B.Tech, GIET University). That systematic way of thinking still shapes how I break problems down.</p>
                       <div className="a-up" style={{ "--d": "462ms", display: "flex", flexWrap: "wrap", gap: "10px", paddingTop: "4px" }}>
-                        <button type="button" className="press" onClick={openRoot} style={{ minHeight: "46px", padding: "0 22px", borderRadius: "8px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>Open projects</button>
+                        <button type="button" className="press" onClick={openRoot} style={{ minHeight: "46px", padding: "0 22px", borderRadius: "8px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>See my work</button>
                         <a href="https://calendly.com/workwith-adiiityaa/30min" style={{ display: "inline-flex", alignItems: "center", minHeight: "46px", padding: "0 22px", boxSizing: "border-box", borderRadius: "8px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
                       </div>
                     </div>
