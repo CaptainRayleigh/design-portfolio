@@ -8,7 +8,7 @@ import IgViewer from '../components/IgViewer';
 import { FEATURED, FILTERS, folderTiles, inFilter } from '../data/whatElse';
 import { COVERS } from '../data/covers';
 import { LMS_TESTING } from '../data/lmsTesting';
-import { REVIEWS, initials } from '../data/reviews';
+import { reviewsFor, initials } from '../data/reviews';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import SeasonFx from '../components/SeasonFx';
 import { LOOKS, loadSeasonChoice, resolveSeason } from '../lib/season';
@@ -395,11 +395,11 @@ export default function Mobile() {
                       </div>
                     </div>
                     )}
-                    {(REVIEWS[raw.id] ?? []).length > 0 && (
+                    {reviewsFor(raw.id).length > 0 && (
                     <div className="m-reveal" style={{ display: "flex", flexDirection: "column", gap: "12px", paddingTop: "18px", borderTop: "1px solid #E3E4EE" }}>
                       <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.02em" }}>Comments and reviews</h2>
                       <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
-                        {REVIEWS[raw.id].map((rv, i) => (
+                        {reviewsFor(raw.id).map((rv, i) => (
                           <li key={i} style={{ padding: "16px", borderRadius: "12px", background: "#FFFFFF", border: "1px solid #E3E4EE", display: "flex", flexDirection: "column", gap: "14px" }}>
                             <span style={{ fontSize: "15px", lineHeight: "1.55", color: "#15161C" }}>“{rv.quote}”</span>
                             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>

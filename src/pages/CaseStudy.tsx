@@ -5,7 +5,7 @@ import { scrollTabIntoView } from '../lib/scrollTabIntoView';
 import { useTabIndicator } from '../lib/useTabIndicator';
 import FolderIcon from '../components/FolderIcon';
 import { LMS_TESTING } from '../data/lmsTesting';
-import { REVIEWS, initials } from '../data/reviews';
+import { reviewsFor, initials } from '../data/reviews';
 import CarPandaBody from '../components/CarPandaBody';
 import './CaseStudy.css';
 
@@ -708,7 +708,7 @@ function CaseStudyView({ cur }: { cur: string }) {
           </section>
         </>
       )}
-      {(REVIEWS[raw.id.toLowerCase()] ?? []).length > 0 && (
+      {reviewsFor(raw.id).length > 0 && (
         <section className="cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>
           <div className="cp-sec-head">
             <h2 className="reveal" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(28px, 2.6vw, 38px)", fontWeight: "600", lineHeight: "1.08", letterSpacing: "-0.02em" }}>
@@ -718,7 +718,7 @@ function CaseStudyView({ cur }: { cur: string }) {
           </div>
           <div className="cp-sec-body">
               <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: "16px" }}>
-                {REVIEWS[raw.id.toLowerCase()].map((rv, i) => (
+                {reviewsFor(raw.id).map((rv, i) => (
                   <li key={i} className="reveal-pop lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "20px" }}>
                     <blockquote style={{ margin: "0", fontSize: "17px", lineHeight: "1.6", color: "#15161C" }}>“{rv.quote}”</blockquote>
                     <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>

@@ -25,5 +25,14 @@ export const REVIEWS: Record<string, Review[]> = {
   ],
 };
 
+/**
+ * Projects whose reviews are kept here but not shown on the site yet (no real reviews so far).
+ * Remove an id from this list to show its Comments and reviews section again.
+ */
+export const HIDDEN_REVIEWS: string[] = ['dzap', 'buildbear'];
+
+/** The reviews to show for a project (empty when it has none or they're hidden). */
+export const reviewsFor = (id: string): Review[] => (HIDDEN_REVIEWS.includes(id.toLowerCase()) ? [] : REVIEWS[id.toLowerCase()] ?? []);
+
 /** "Reviewer Name" → "RN" */
 export const initials = (name: string) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join('');
