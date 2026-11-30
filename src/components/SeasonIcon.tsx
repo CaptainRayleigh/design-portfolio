@@ -2,52 +2,49 @@ import type { Season } from '../lib/season';
 import './SeasonIcon.css';
 
 /**
- * Small icon for each season's effect: autumn leaf, firefly, blossom petal, raindrop, snowflake.
- * Each one animates in its own way when its button (.season-btn) is hovered or focused; see SeasonIcon.css.
+ * Icons for the Start menu Season picker: autumn leaf, firefly, blossom, raindrop, snowflake
+ * (Aditya's SVGs). Each animates in its own way when its button (.season-btn) is hovered or
+ * focused; see SeasonIcon.css. The firefly is split into wings, body and head so the wings can flap,
+ * and drawn in a deeper gold than the original pale yellow so it reads on the light buttons.
  */
 export default function SeasonIcon({ season, size = 22 }: { season: Season; size?: number }) {
-  const common = { width: size, height: size, viewBox: '0 0 24 24', 'aria-hidden': true, className: 'season-icon si-' + season } as const;
+  const common = { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', 'aria-hidden': true, className: 'season-icon si-' + season } as const;
+  const fireflyStroke = { strokeWidth: 1.5, strokeMiterlimit: 2, strokeLinecap: 'square' } as const;
   switch (season) {
     case 'autumn':
       return (
         <svg {...common}>
-          <path d="M12 2.5c3.6 2.4 6.6 6.3 6.6 10.2a6.6 6.6 0 0 1-13.2 0c0-3.9 3-7.8 6.6-10.2z" fill="#D9682A" />
-          <path d="M12 6v15.5M12 11l-3-2.2M12 11l3-2.2M12 15l-3.6-2.4M12 15l3.6-2.4" stroke="#8E3B1E" strokeWidth="1.3" strokeLinecap="round" fill="none" />
+          <path d="M6 19C5.73481 18.9999 5.48049 18.8946 5.293 18.707C4.369 17.783 3.649 16.662 3.288 15.4C3.06 14.6 3 13.826 3 13C3 10.256 3.854 7.704 5.97 5.869C8.658 3.542 12.57 3.001 16 3H20C20.2652 3 20.5196 3.10536 20.7071 3.29289C20.8946 3.48043 21 3.73478 21 4V6L20.998 6.057C20.795 9.591 19.936 13.385 17.352 15.973C15.106 18.219 12.103 18.999 9 19H6Z" fill="#D9682A" />
+          <path d="M5.106 17.5531C6.606 14.5521 8.266 11.1911 11.684 10.0511C11.9324 9.97904 12.1991 10.006 12.4281 10.1263C12.6572 10.2465 12.8307 10.4508 12.9124 10.6962C12.9942 10.9417 12.9777 11.2092 12.8665 11.4428C12.7553 11.6763 12.558 11.8578 12.316 11.9491C11.027 12.3791 10.041 13.2791 9.238 14.3501C8.79079 14.961 8.38488 15.6011 8.023 16.2661C7.626 16.9821 7.26 17.7151 6.894 18.4471C6.64596 18.9448 6.43603 19.4606 6.266 19.9901C6.146 20.3661 6.046 20.7501 5.99 21.1411C5.95157 21.4027 5.81106 21.6385 5.59921 21.7968C5.38736 21.9551 5.12143 22.023 4.85961 21.9858C4.59779 21.9485 4.36141 21.809 4.20218 21.5978C4.04295 21.3867 3.97385 21.121 4.01 20.8591C4.171 19.7331 4.6 18.5651 5.106 17.5531Z" fill="#8E3B1E" />
         </svg>
       );
     case 'summer':
       return (
         <svg {...common}>
-          <circle className="si-halo" cx="12" cy="13" r="7.5" fill="#FFD36E" opacity="0.28" />
-          <circle className="si-halo si-halo-2" cx="12" cy="13" r="4.6" fill="#FFC64A" opacity="0.55" />
-          <circle cx="12" cy="13" r="2.4" fill="#FFF1B8" />
-          <path d="M9.6 7.2c-1.1-1.3-2.9-1.6-4.2-.7M14.4 7.2c1.1-1.3 2.9-1.6 4.2-.7" stroke="#7A5A1E" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+          <path className="si-wing si-wing-l" d="M10.25 9.00012C7.5 7.00012 4.75 6.75012 2.75 8.50012C3.75 11.2501 6.75 12.0001 10.25 9.00012Z" stroke="#D9A21E" {...fireflyStroke} />
+          <path className="si-wing si-wing-r" d="M13.75 9.00012C16.5 7.00012 19.25 6.75012 21.25 8.50012C20.25 11.2501 17.25 12.0001 13.75 9.00012Z" stroke="#D9A21E" {...fireflyStroke} />
+          <path d="M6.75 17.2501L4.75 18.5001M17.25 17.2501L19.25 18.5001" stroke="#D9A21E" {...fireflyStroke} />
+          <path className="si-body" d="M12 11.5001C13.75 11.5001 15 13.5001 15 16.0001C15 18.5001 13.75 20.5001 12 20.5001C10.25 20.5001 9 18.5001 9 16.0001C9 13.5001 10.25 11.5001 12 11.5001Z" stroke="#D9A21E" {...fireflyStroke} />
+          <path d="M14 4.75C14 5.85457 13.1046 6.75 12 6.75C10.8954 6.75 10 5.85457 10 4.75C10 3.64543 10.8954 2.75 12 2.75C13.1046 2.75 14 3.64543 14 4.75Z" stroke="#E8B23A" {...fireflyStroke} />
         </svg>
       );
     case 'spring':
       return (
         <svg {...common}>
-          <path d="M12 21c-4.8-2.6-6.4-7.5-5-11.6.8-2.4 2.6-4.3 3.9-5.4l1.1 1.6 1.1-1.6c1.3 1.1 3.1 3 3.9 5.4 1.4 4.1-.2 9-5 11.6z" fill="#F2A7C1" />
-          <ellipse cx="12" cy="16" rx="1.8" ry="2.6" fill="#D9668F" opacity="0.45" />
+          <path d="M16.7601 5.45C16.1101 3.43 14.2101 2 12.0101 2C9.81005 2 7.91005 3.43 7.26005 5.45C5.13005 5.45 3.18005 6.82 2.51005 8.91C1.83005 11.01 2.61005 13.25 4.33005 14.5C3.67005 16.52 4.36005 18.79 6.14005 20.09C7.02005 20.73 8.06005 21.04 9.08005 21.04C10.1001 21.04 11.1501 20.72 12.0201 20.1C12.8774 20.7139 13.9055 21.044 14.9601 21.044C16.0146 21.044 17.0427 20.7139 17.9001 20.1C18.7531 19.4785 19.3877 18.603 19.7128 17.5989C20.0379 16.5948 20.037 15.5135 19.71 14.51C20.5638 13.8895 21.1995 13.0148 21.5261 12.0111C21.8527 11.0074 21.8535 9.92615 21.5284 8.92198C21.2033 7.91781 20.569 7.04219 19.7161 6.42037C18.8632 5.79855 17.8355 5.4624 16.7801 5.46L16.7601 5.45ZM16.0001 12.02C16.0001 13.0738 15.5821 14.0846 14.8379 14.8308C14.0936 15.5769 13.0839 15.9974 12.0301 16C9.76005 15.98 8.02005 14.24 8.00005 12.03C8.02005 9.76 9.76005 8.02 11.9701 8C14.2401 8.02 15.9801 9.76 16.0001 11.97V12.02Z" fill="#E78AAB" />
         </svg>
       );
     case 'rain':
       return (
         <svg {...common}>
-          <g className="si-drop">
-            <path d="M12 2.8c2.9 4 5.8 7.5 5.8 11.1a5.8 5.8 0 0 1-11.6 0c0-3.6 2.9-7.1 5.8-11.1z" fill="#5B9BD5" />
-            <path d="M9.4 14.6a2.8 2.8 0 0 0 2.4 2.7" stroke="#DCEBFA" strokeWidth="1.4" strokeLinecap="round" fill="none" />
-          </g>
-          <ellipse className="si-ripple" cx="12" cy="21.6" rx="4" ry="1" fill="none" stroke="#5B9BD5" strokeWidth="1" />
+          <path className="si-drop" d="M12.5 2.13005C12.3498 2.04217 12.179 1.99585 12.005 1.99585C11.831 1.99585 11.6602 2.04217 11.51 2.13005C11.2 2.30005 4.01001 6.50005 4.01001 14.0001C4.01001 18.4101 7.60001 22.0001 12.01 22.0001C16.42 22.0001 20.01 18.4101 20.01 14.0001C20.01 6.51005 12.81 2.31005 12.51 2.13005H12.5Z" fill="#5B9BD5" />
+          <ellipse className="si-ripple" cx="12" cy="23" rx="5" ry="1" stroke="#5B9BD5" strokeWidth="1" />
         </svg>
       );
     case 'winter':
       return (
         <svg {...common}>
-          <g stroke="#6F9BD8" strokeWidth="1.6" strokeLinecap="round" fill="none">
-            <path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9" />
-            <path d="M9.6 4.6 12 6.8l2.4-2.2M9.6 19.4 12 17.2l2.4 2.2M4.6 10.4l3.1.9-.7 3.2M19.4 13.6l-3.1-.9.7-3.2M5.3 14.9l3.1-1 .7 3.1M18.7 9.1l-3.1 1-.7-3.1" />
-          </g>
+          <path d="M11 4.91397L8.29297 2.20697L9.70697 0.792969L12 3.08597L14.293 0.792969L15.707 2.20697L13 4.91397V8.08597L13.75 8.83597L16 6.58597V3.99997H18V5.99997H20V7.99997H17.414L15.164 10.25L15.914 11H18.586L21.293 8.29297L22.707 9.70697L20.414 12L22.707 14.293L21.293 15.707L18.586 13H15.914L15.164 13.75L17.414 16H20V18H18V20H16V17.414L13.75 15.164L13 15.914V19.086L15.707 21.793L14.293 23.207L12 20.914L9.70697 23.207L8.29297 21.793L11 19.086V15.914L10.25 15.164L7.99997 17.414V20H5.99997V18H3.99997V16H6.58597L8.83597 13.75L8.08597 13H4.91397L2.20697 15.707L0.792969 14.293L3.08597 12L0.792969 9.70697L2.20697 8.29297L4.91397 11H8.08597L8.83597 10.25L6.58597 7.99997H3.99997V5.99997H5.99997V3.99997H7.99997V6.58597L10.25 8.83597L11 8.08597V4.91397ZM12 14.086L9.91397 12L12 9.91397L14.086 12L12 14.086Z" fillRule="evenodd" clipRule="evenodd" fill="#8FBFFA" />
         </svg>
       );
   }
