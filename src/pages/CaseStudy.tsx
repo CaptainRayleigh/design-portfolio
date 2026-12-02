@@ -1,8 +1,11 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { animate, motion } from 'motion/react';
+import { SPRING, prefersReducedMotion } from '../lib/motion';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useTitle } from '../lib/ist';
 import { scrollTabIntoView } from '../lib/scrollTabIntoView';
 import { useTabIndicator } from '../lib/useTabIndicator';
+import { balancedColumns } from '../lib/balancedGrid';
 import FolderIcon from '../components/FolderIcon';
 import { LMS_TESTING } from '../data/lmsTesting';
 import { reviewsFor, initials } from '../data/reviews';
@@ -133,6 +136,12 @@ const prepUX = (u: UXRaw) => {
 const EMPTY_UX: ReturnType<typeof prepUX> = { problem: '', goals: [], process: [], quali: { title: '', methods: [], who: '', quote: '', quoteBy: '', points: [] }, quant: { title: '', methods: [], who: '', context: '', stats: [] }, hasPoints: false, hasQuote: false, hasContext: false, journeyLabel: '', featuresTitle: '', features: [], aims: [], hasFeatures: false, researchSub: '', insights: [], persona: { name: '', role: '', goals: '', pains: '' }, journey: [], design: [] };
 
 /** Port of the CaseStudy.dc.html Component. The `project` prop / picked state is the /work/:slug route. */
+/** Takeaway words: each one rises out of a blur, 39ms after the one before. */
+const TAKE_WORD = {
+  out: { opacity: 0, y: 18, filter: 'blur(8px)', transition: { duration: 0.2 } },
+  in: (i: number) => ({ opacity: 1, y: 0, filter: 'blur(0px)', transition: { ...SPRING.soft, delay: i * 0.039 } }),
+};
+
 export default function CaseStudy() {
   const { slug = '' } = useParams();
   if (!SLUGS[slug]) return <Navigate to="/work/dzap" replace />;
@@ -173,6 +182,16 @@ function CaseStudyView({ cur }: { cur: string }) {
   // renderVals()
   let idx = 0;
   P.forEach((x, i) => { if (x.id === cur) idx = i; });
+
+  // Everything below the header rises in when the page opens and on each project switch. A layout effect, so the
+  // new project never paints in place first.
+  const bodyEl = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    const el = bodyEl.current;
+    if (!el || prefersReducedMotion()) return;
+    const a = animate(el, { opacity: [0, 1], y: [10, 0] }, SPRING.swap);
+    return () => a.stop();
+  }, [idx]);
   const pick = (id: string) => () => {
     navigate('/work/' + slugOf(id));
     try { document.getElementById('cs-top')?.scrollIntoView({ behavior: 'smooth' }); } catch { /* noop */ }
@@ -205,7 +224,7 @@ function CaseStudyView({ cur }: { cur: string }) {
   const isLMS = raw.id === 'LMS';
   const isCarPanda = raw.id === 'Car Panda';
   const setTake = (el: HTMLParagraphElement | null) => { takeEl.current = el; };
-  const takeWords = raw.takeaway.split(' ').map((w, i) => ({ w, d: (seen ? i * 39 : 0) + 'ms', op: seen ? '1' : '0', y: seen ? '0 0' : '0 18px', blur: seen ? 'blur(0)' : 'blur(8px)' }));
+  const takeWords = raw.takeaway.split(' ');
   const tabs = P.map((x) => { const a = x.id === raw.id; return { label: x.name, color: x.color, color2: x.color2, pick: pick(x.id), active: a, bg: a ? '#FFFFFF' : 'transparent', fg: a ? '#15161C' : '#FFFFFF' }; });
   const others = P.filter((x) => x.id !== raw.id).map((x) => ({ name: x.title, kind: x.kind, year: x.year, color: x.color, color2: x.color2, ink: x.ink, pick: pick(x.id) }));
 
@@ -234,11 +253,10 @@ function CaseStudyView({ cur }: { cur: string }) {
               </Fragment>
             ))}
           </div>
-          <a href="https://calendly.com/workwith-adiiityaa/30min" style={{ display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "0 16px", borderRadius: "8px", background: "#FFFFFF", color: "#15161C", fontSize: "13px", fontWeight: "600", textDecoration: "none" }} className="press cs-talk">Let’s talk</a>
+          <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "0 16px", borderRadius: "8px", background: "#FFFFFF", color: "#15161C", fontSize: "13px", fontWeight: "600", textDecoration: "none" }} className="press cs-talk">Let’s talk</a>
         </div>
       </header>
-      {/* Everything below the header fades/rises in on each project switch (CaseStudy.css). */}
-      <div className={'cs-body cs-in-' + idx}>
+      <div ref={bodyEl} className="cs-body">
       <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "72px 32px 40px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "28px" }}>
         <div className="a-up" style={{ "--d": "105ms", display: "flex", alignItems: "center", gap: "12px", fontSize: "14px", color: "#4A4C5C" }}>
           <svg aria-hidden="true" width="28" height="24" viewBox="0 0 48 42">
@@ -263,7 +281,7 @@ function CaseStudyView({ cur }: { cur: string }) {
             </p>
           )}
         </div>
-        <dl className="a-up" style={{ "--d": "413ms", margin: "8px 0 0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "1px", background: "#DCDDE8", border: "1px solid #DCDDE8", borderRadius: "14px", overflow: "hidden" }}>
+        <dl className="a-up" style={{ "--d": "413ms", margin: "8px 0 0", display: "grid", gridTemplateColumns: balancedColumns(p.meta.length, 160, 1), gap: "1px", background: "#DCDDE8", border: "1px solid #DCDDE8", borderRadius: "14px", overflow: "hidden" }}>
           {p.meta.map((m, i) => (
             <Fragment key={i}>
               <div className="a-pop" style={{ "--d": m.delay, background: "#FFFFFF", padding: "18px 20px", display: "flex", flexDirection: "column", gap: "6px" }}>
@@ -314,7 +332,7 @@ function CaseStudyView({ cur }: { cur: string }) {
                     <p style={{ margin: "0", fontSize: "19px", lineHeight: "1.7", color: "#2A2C3C" }}>{s.body}</p>
                     {s.hasCards && (
                       <>
-                        <div style={{ display: "grid", gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${s.cards.length === 4 ? 360 : 230}px), 1fr))`, gap: "12px" }}>
+                        <div style={{ display: "grid", gridTemplateColumns: balancedColumns(s.cards.length, s.cards.length === 4 ? 360 : 230, 12), gap: "12px" }}>
                           {s.cards.map((c, i) => (
                             <Fragment key={i}>
                               <div className="reveal-pop lift" style={{ padding: "18px", borderRadius: "12px", background: "#FFFFFF", border: "1px solid #E3E4EE", display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -376,7 +394,7 @@ function CaseStudyView({ cur }: { cur: string }) {
               </h2>
             </div>
             <div className="cp-sec-body">
-            <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px" }}>
+            <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: balancedColumns(p.ux.process.length, 180, 12), gap: "12px" }}>
               {p.ux.process.map((st, i) => (
                 <Fragment key={i}>
                   <li className="reveal-pop lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "20px", display: "flex", flexDirection: "column", gap: "10px", position: "relative" }}>
@@ -452,7 +470,7 @@ function CaseStudyView({ cur }: { cur: string }) {
                     <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.55", color: "#34364A" }}>{p.ux.quant.context}</p>
                   </>
                 )}
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "10px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: balancedColumns(p.ux.quant.stats.length, 150, 10), gap: "10px" }}>
                   {p.ux.quant.stats.map((sx, i) => (
                     <Fragment key={i}>
                       <div style={{ padding: "16px", borderRadius: "12px", background: "#F4F4F8", display: "flex", flexDirection: "column", gap: "6px" }}>
@@ -516,7 +534,7 @@ function CaseStudyView({ cur }: { cur: string }) {
               </div>
               <div style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "24px", display: "flex", flexDirection: "column", gap: "14px", flex: "999 1 560px", minWidth: "0" }}>
                 <span style={{ fontSize: "13px", fontWeight: "700", color: "#4A4C5C" }}>{p.ux.journeyLabel}</span>
-                <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "10px" }}>
+                <ol style={{ margin: "0", padding: "0", listStyle: "none", display: "grid", gridTemplateColumns: balancedColumns(p.ux.journey.length, 140, 10), gap: "10px" }}>
                   {p.ux.journey.map((j, i) => (
                     <Fragment key={i}>
                       <li style={{ display: "flex", flexDirection: "column", gap: "8px", padding: "14px", borderRadius: "12px", background: "#F4F4F8" }}>
@@ -572,7 +590,7 @@ function CaseStudyView({ cur }: { cur: string }) {
                 <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "stretch" }}>
                   <div style={{ flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
                     <span style={{ fontSize: "13px", fontWeight: "700", color: "#4A4C5C" }}>{p.ux.featuresTitle}</span>
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "12px" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: balancedColumns(p.ux.features.length, 180, 12), gap: "12px" }}>
                       {p.ux.features.map((ft, i) => (
                         <Fragment key={i}>
                           <div className="reveal-pop lift" style={{ background: "#FFFFFF", border: "1px solid #E3E4EE", borderRadius: "16px", padding: "20px", display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -742,11 +760,10 @@ function CaseStudyView({ cur }: { cur: string }) {
       <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "72px 32px", boxSizing: "border-box" }}>
         <div className="reveal" style={{ borderRadius: "24px", background: "#15161C", color: "#FFFFFF", padding: "clamp(32px, 5vw, 64px)", display: "flex", flexDirection: "column", gap: "18px" }}>
           <span style={{ fontSize: "14px", fontWeight: "700", letterSpacing: "0.1em", textTransform: "uppercase", color: p.onDark }}>Takeaway</span>
-          <p ref={setTake} aria-label={p.takeaway} style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(26px, 3vw, 40px)", fontWeight: "500", lineHeight: "1.2", letterSpacing: "-0.02em", maxWidth: "960px" }}>
+          <p ref={setTake} aria-label={p.takeaway} data-no-reveal style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(26px, 3vw, 40px)", fontWeight: "500", lineHeight: "1.2", letterSpacing: "-0.02em", maxWidth: "960px" }}>
+            {/* Word by word as the takeaway scrolls into view; it un-reveals when it leaves, so it plays again. */}
             {takeWords.map((w, i) => (
-              <Fragment key={i}>
-                <span aria-hidden="true" className="tw" style={{ transitionDelay: w.d, opacity: w.op, translate: w.y, filter: w.blur }}>{w.w}</span>
-              </Fragment>
+              <motion.span key={i} aria-hidden="true" className="tw" variants={TAKE_WORD} custom={i} initial="out" animate={seen ? 'in' : 'out'}>{w}</motion.span>
             ))}
           </p>
         </div>
@@ -756,7 +773,7 @@ function CaseStudyView({ cur }: { cur: string }) {
           <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "28px", fontWeight: "600", letterSpacing: "-0.02em" }}>More projects</h2>
           <Link to="/desktop" style={{ fontSize: "15px", fontWeight: "600" }}>Back to desktop</Link>
         </div>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: "16px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: balancedColumns(others.length, 240, 16), gap: "16px" }}>
           {others.map((o, i) => (
             <Fragment key={i}>
               <button type="button" className="reveal-pop lift wiggle" onClick={o.pick} style={{ padding: "20px", borderRadius: "16px", border: "1px solid #DCDDE8", background: "#FFFFFF", color: "#15161C", textAlign: "left", cursor: "pointer", display: "flex", flexDirection: "column", gap: "14px" }}>
@@ -786,10 +803,10 @@ function CaseStudyView({ cur }: { cur: string }) {
             <a href="mailto:workwith.adiiityaa@gmail.com" style={{ fontSize: "16px", fontWeight: "500" }}>workwith.adiiityaa@gmail.com</a>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-            <a href="https://calendly.com/workwith-adiiityaa/30min" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "8px", background: "#15161C", color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }} className="press">Book a 30-min call</a>
-            <a href="https://www.linkedin.com/in/adityaaurodipta" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid #DCDDE8", color: "#15161C", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>LinkedIn</a>
-            <a href="https://x.com/onchainadi" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid #DCDDE8", color: "#15161C", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>X</a>
-            <a href="https://www.instagram.com/theidlewireframer/" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid #DCDDE8", color: "#15161C", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>Instagram</a>
+            <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "8px", background: "#15161C", color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }} className="press">Book a 30-min call</a>
+            <a href="https://www.linkedin.com/in/adityaaurodipta" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid #DCDDE8", color: "#15161C", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>LinkedIn</a>
+            <a href="https://x.com/onchainadi" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid #DCDDE8", color: "#15161C", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>X</a>
+            <a href="https://www.instagram.com/theidlewireframer/" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid #DCDDE8", color: "#15161C", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>Instagram</a>
           </div>
         </div>
       </footer>

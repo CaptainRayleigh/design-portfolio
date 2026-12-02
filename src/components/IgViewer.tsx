@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { motion } from 'motion/react';
+import { SPRING } from '../lib/motion';
 import type { KeyboardEvent } from 'react';
 import type { IgKind } from '../lib/instagram';
 import { useCarousel } from './useCarousel';
@@ -70,7 +72,7 @@ export default function IgViewer({ posts, index, onIndex, onClose }: Props) {
       </div>
 
       {/* Keyed by post so the swap animation replays and carousel/video state resets. */}
-      <div key={post.key} className="ig-viewer-body swapA">
+      <motion.div key={post.key} className="ig-viewer-body" initial={{ opacity: 0, x: 18, filter: 'blur(4px)' }} animate={{ opacity: 1, x: 0, filter: 'blur(0px)' }} transition={SPRING.swap}>
         <div className={'ig-viewer-media ph' + (post.kind === 'Reel' ? (post.aspect ? ' is-wide' : ' is-reel') : '')} style={post.aspect ? { aspectRatio: post.aspect, '--r': ratioOf(post.aspect) } : undefined}>
           {post.kind === 'Carousel' && post.slides?.length ? (
             <ViewerCarousel slides={post.slides} alt={post.alt} label={post.label} />
@@ -85,7 +87,7 @@ export default function IgViewer({ posts, index, onIndex, onClose }: Props) {
           {date && <time dateTime={post.timestamp} className="ig-viewer-date">{date}</time>}
           <p className="ig-viewer-caption">{text}</p>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 }

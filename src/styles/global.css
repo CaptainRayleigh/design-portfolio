@@ -21,30 +21,16 @@ body:has(.page-case){background:#F4F4F8}
 button{font:inherit}
 .grain{isolation:isolate}.grain::before{content:'';position:absolute;inset:0;background:url(/assets/grain.png) repeat;background-size:256px 256px;opacity:.6;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
 
-/* ---- Text wipe (all helmets; scroll-linked rise from Main + CaseStudy) ---- */
-@keyframes txWipe{from{clip-path:inset(-20% -4% 100% -4%);filter:blur(6px)}to{clip-path:inset(-20% -4% -20% -4%);filter:blur(0)}}
-@keyframes txRise{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
-h1,h2,h3,p,dt,dd,figcaption,blockquote,li{animation:txWipe 630ms cubic-bezier(.22,1,.36,1) 56ms both}
-@supports (animation-timeline: view()){h1,h2,h3,p,dt,dd,figcaption,blockquote,li{animation:txWipe 630ms cubic-bezier(.22,1,.36,1) 56ms both,txRise linear both;animation-timeline:auto,view();animation-range:normal,entry 0% cover 22%}}
+/* ---- Entrances and scroll reveals ----
+ * Run by motion (lib/motionDriver.ts): page/window entrances (.a-up, .a-pop, .a-left, .a-right, .a-bar, .a-drop,
+ * .a-grow), scroll reveals (.reveal, .reveal-pop, .zoom), running text rising into view, and the case study's
+ * reading-progress bar (.progress). The classes stay in the markup as the driver's hooks; they carry no CSS animation.
+ */
 
 /* ---- Motion kit shared by Main + CaseStudy ---- */
-@keyframes aUp{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
-@keyframes aPop{from{opacity:0;translate:0 16px;scale:.94}to{opacity:1;translate:0 0;scale:1}}
-@keyframes aLeft{from{opacity:0;translate:-32px 0}to{opacity:1;translate:0 0}}
-@keyframes aRight{from{opacity:0;translate:40px 0}to{opacity:1;translate:0 0}}
-@keyframes aBar{from{opacity:0;transform:translateY(100%)}to{opacity:1;transform:none}}
-@keyframes aDrop{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 @keyframes aWall{0%{background-position:0% 0%}50%{background-position:100% 60%}100%{background-position:0% 0%}}
 @keyframes aFloat{0%,100%{translate:0 0}50%{translate:0 -6px}}
-@keyframes aGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes aShine{from{background-position:-200% 0}to{background-position:200% 0}}
-.a-up{animation:aUp 630ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
-.a-pop{animation:aPop 490ms cubic-bezier(.34,1.56,.64,1) both;animation-delay:var(--d,0ms)}
-.a-left{animation:aLeft 560ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
-.a-right{animation:aRight 630ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
-.a-bar{animation:aBar 560ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
-.a-drop{animation:aDrop 490ms cubic-bezier(.22,1,.36,1) both}
-.a-grow{transform-origin:left;animation:aGrow 980ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,420ms)}
 .lift{transition:transform 315ms cubic-bezier(.34,1.56,.64,1),box-shadow 245ms ease,background-color 140ms ease}
 .lift:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(10,12,40,.16)}
 .lift:active{transform:translateY(-1px) scale(.98)}
@@ -55,13 +41,6 @@ h1,h2,h3,p,dt,dd,figcaption,blockquote,li{animation:txWipe 630ms cubic-bezier(.2
 .wiggle:hover svg,.wiggle:hover>span:first-child{transform:translateY(-5px) rotate(-4deg) scale(1.08)}
 .wiggle:active svg{transform:scale(.92)}
 .float{animation:aFloat 5s ease-in-out infinite}
-@supports (animation-timeline: view()){
-.reveal{animation:aUp linear both;animation-timeline:view();animation-range:entry 5% cover 28%}
-.reveal-pop{animation:aPop linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
-.zoom{animation:csZoom linear both;animation-timeline:view();animation-range:entry 0% cover 60%}
-.progress{animation:aGrow linear both;animation-timeline:scroll(root)}
-}
-@keyframes csZoom{from{scale:.9;opacity:.6}to{scale:1;opacity:1}}
 @media (prefers-reduced-motion: reduce){:where(.page-desktop, .page-case),:where(.page-desktop, .page-case) *,:where(.page-desktop, .page-case) *::before,:where(.page-desktop, .page-case) *::after{animation:none !important;transition:none !important}}
 
 /* ---- Phone home screen (pages/Mobile.tsx) ---- */

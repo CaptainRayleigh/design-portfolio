@@ -1,5 +1,8 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AnimatePresence, animate, motion } from 'motion/react';
+import type { Variants } from 'motion/react';
+import { EXIT, SPRING, parseOrigin, prefersReducedMotion } from '../lib/motion';
+import type { KeyboardEvent, MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { formatIST, useNow, useTitle } from '../lib/ist';
 import { POST_LIMIT, useInstagramFeed } from '../lib/instagram';
@@ -10,7 +13,10 @@ import { COVERS } from '../data/covers';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import { scrollTabIntoView } from '../lib/scrollTabIntoView';
 import { useTabIndicator } from '../lib/useTabIndicator';
+import { balancedColumns } from '../lib/balancedGrid';
 import IgViewer from '../components/IgViewer';
+import Morph from '../components/Morph';
+import ClockTime from '../components/ClockTime';
 import SeasonFx from '../components/SeasonFx';
 import SeasonIcon from '../components/SeasonIcon';
 import HoverFolder from '../components/HoverFolder';
@@ -40,7 +46,7 @@ type Project = {
 const PROJECTS: Project[] = [
   { id: 'dzap', name: 'DZap', color: '#82C70C', color2: '#6BA30A', kind: 'DeFi platform', ink: '#4E7807', role: 'Product Design Lead', date: 'Jan 2025 – Jun 2026', year: '2026', desc: 'Simplifying complex DeFi workflows — batch swaps, cross-chain bridging, Earn and AI agents — and building one consistent brand across product, marketing and motion.', tags: ['DeFi', 'Product design', 'Design system', 'Brand & motion'], href: 'https://adityaaurodipta.framer.website/projects/dzap', page: '/work/dzap' },
   { id: 'buildbear', closed: true, name: 'BuildBear', color: '#54A9B3', color2: '#428D95', kind: 'Web3 developer SaaS', ink: '#37757C', role: 'Product Designer', date: 'Mar 2023 – Aug 2024', year: '2024', desc: 'Testing infrastructure for Web3 developers, “the GitHub of Web3”. I made its sandboxes and CI/CD tooling clearer and more approachable through product UI and a design system built from scratch, plus landing pages, launches and campaign visuals.', tags: ['Web3 SaaS', 'Developer tools', 'Design system', 'Landing pages'], href: 'https://adityaaurodipta.framer.website/projects/buildbear', page: '/work/buildbear' },
-  { id: 'lms', name: 'LMS', fullName: 'Learning Management System', color: '#F17848', color2: '#ED5114', kind: 'SaaS case study', ink: '#BF410F', role: 'UX/UI Designer', date: 'Dec 2022', year: '2022', desc: 'A SaaS case study rethinking course management, content discovery and student engagement on online learning platforms.', tags: ['SaaS', 'Research', 'Information architecture', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-1', page: '/work/lms' },
+  { id: 'lms', name: 'LMS', fullName: 'Learning Management System', color: '#F17848', color2: '#ED5114', kind: 'SaaS case study', ink: '#BF410F', role: 'UX/UI Designer', date: 'Dec 2022', year: '2022', desc: 'A UX case study for MyCaptain’s learning platform: bringing courses, projects, chats and live sessions into one web app, so mentees stop switching between tools to get work done.', tags: ['SaaS', 'Research', 'Information architecture', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-1', page: '/work/lms' },
   { id: 'carpanda', name: 'Car Panda', color: '#534CC5', color2: '#3D37A9', kind: 'Mobile app case study', ink: '#534CC5', role: 'UX/UI Designer', date: 'Nov 2022', year: '2022', desc: 'A second-hand car buy & sell app focused on easier search, clearer listings and trust between buyers and sellers.', tags: ['Mobile app', 'Research', 'Wireframing', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-2', page: '/work/carpanda' },
 ];
 
@@ -69,8 +75,65 @@ const TOOLS = [{ name: 'Figma', pct: '98%' }, { name: 'Maze', pct: '90%' }, { na
 
 type State = {
   openId: string | null; startOpen: boolean; back: string[]; fwd: string[]; filter: string;
-  anim: number; swap: number; origin: string; closing: boolean;
+  /** `anim` changes whenever a different window opens (its key); `swap` whenever the shown content changes. */
+  anim: number; swap: number; origin: string; exitOrigin: string;
+  /** Minimised: the window stays open (keeps its scroll and state) but shrinks into its taskbar icon. */
+  minimized: boolean;
+  /** Maximised: the window covers the whole desktop above the taskbar. */
+  maximized: boolean;
+  /** Where the window flies to when minimised (offset from its centre to its taskbar icon's centre)… */
+  minTo: { x: number; y: number };
+  /** …and the box it keeps while hidden, so the desktop greeting can take its place. */
+  minBox: { top: number; left: number; width: number; height: number } | null;
 };
+
+/** Maximise (one square) / restore (two overlapping squares) glyph. */
+function MaxIcon({ restore }: { restore: boolean }) {
+  return (
+    <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
+      {restore ? (
+        <>
+          <rect x="1.5" y="3.5" width="7" height="7" rx="1.2" fill="none" stroke="currentColor" strokeWidth="1.3" />
+          <path d="M3.8 3.3V2.7A1.2 1.2 0 0 1 5 1.5h4.3a1.2 1.2 0 0 1 1.2 1.2V7a1.2 1.2 0 0 1-1.2 1.2h-.6" fill="none" stroke="currentColor" strokeWidth="1.3" />
+        </>
+      ) : (
+        <rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
+      )}
+    </svg>
+  );
+}
+
+/** Per-window values the variants need: the close origin and the offset to the taskbar icon. */
+type WinCustom = { originX: number; originY: number; toX: number; toY: number };
+/**
+ * Windows grow out of the icon that opened them and shrink away toward the edge they were closed from.
+ * Minimising flies the window into its taskbar icon; restoring flies it back out along the same path.
+ */
+const WIN: Variants = {
+  hidden: { opacity: 0, scale: 0.7, y: 36, filter: 'blur(10px)' },
+  shown: { opacity: 1, scale: 1, x: 0, y: 0, filter: 'blur(0px)', transition: { ...SPRING.window, opacity: { duration: 0.2 }, filter: { duration: 0.25 } } },
+  minimized: (c: WinCustom) => ({
+    opacity: 0, scale: 0.08, x: c.toX, y: c.toY, filter: 'blur(4px)', originX: 0.5, originY: 0.5,
+    transition: { duration: 0.32, ease: [0.4, 0, 0.2, 1], opacity: { duration: 0.24, delay: 0.08 }, originX: { duration: 0 }, originY: { duration: 0 } },
+  }),
+  gone: (c: WinCustom) => ({
+    opacity: 0, scale: 0.82, y: 28, filter: 'blur(6px)', originX: c.originX, originY: c.originY,
+    transition: { ...EXIT, originX: { duration: 0 }, originY: { duration: 0 } },
+  }),
+};
+/**
+ * Start menu and search results: rise from the taskbar, sink back into it.
+ * These go on the frosted panel itself, never on a wrapper around it: while any ancestor of a `backdrop-filter`
+ * element is below full opacity, the browser has nothing behind it to blur, so the panel turns see-through.
+ * The fade is a short tween (a spring's long tail would hold it just under 1 for a while); position and scale spring.
+ */
+const POPUP: Variants = {
+  hidden: { opacity: 0, y: 16, scale: 0.94 },
+  shown: { opacity: 1, y: 0, scale: 1, transition: { ...SPRING.pop, opacity: { duration: 0.16, ease: 'easeOut' } } },
+  gone: { opacity: 0, y: 12, scale: 0.96, transition: EXIT },
+};
+/** The popups' positioning wrapper only passes the variant names down (and waits for the panel's exit). */
+const POPUP_WRAP: Variants = { hidden: {}, shown: {}, gone: {} };
 
 const isProj = (id: string | null) => ['dzap', 'buildbear', 'lms', 'carpanda'].indexOf(id as string) >= 0;
 
@@ -81,32 +144,57 @@ export default function Desktop() {
   useTitle('Aditya Aurodipta — Desktop portfolio');
   useEffect(() => { window.scrollTo(0, 0); }, []);
   const [now] = useNow();
-  const [state, setStateRaw] = useState<State>({ openId: 'about', startOpen: false, back: [], fwd: [], filter: 'All', anim: 0, swap: 0, origin: '50% 30%', closing: false });
+  const [state, setStateRaw] = useState<State>({ openId: 'about', startOpen: false, back: [], fwd: [], filter: 'All', anim: 0, swap: 0, origin: '50% 30%', exitOrigin: '50% 40%', minimized: false, maximized: false, minTo: { x: 0, y: 0 }, minBox: null });
   // `st.current` mirrors this.state so handlers and timers read the latest values, as in the class.
   const st = useRef(state);
   const setState = (patch: Partial<State>) => { st.current = { ...st.current, ...patch }; setStateRaw(st.current); };
-  const closeT = useRef<number | undefined>(undefined);
-  useEffect(() => () => clearTimeout(closeT.current), []);
 
   const nav = (id: string, origin?: string) => {
     const s = st.current;
     const cur = s.openId;
-    if (cur === id && !s.closing) { setState({ startOpen: false }); return; }
-    clearTimeout(closeT.current);
+    // Reopening the window that's already open brings it back if it was minimised.
+    if (cur === id) { setState({ startOpen: false, minimized: false }); return; }
     const back = (cur && cur !== id) ? s.back.concat([cur]) : s.back;
-    const swap = isProj(cur) && isProj(id) && !s.closing;
-    setState({ openId: id, back, fwd: [], startOpen: false, closing: false, anim: swap ? s.anim : s.anim + 1, swap: s.swap + 1, origin: swap ? s.origin : (origin || '50% 30%') });
+    const swap = isProj(cur) && isProj(id);
+    // Switching projects keeps the window (and its size); opening something else starts a fresh one.
+    setState({ openId: id, back, fwd: [], startOpen: false, minimized: false, maximized: swap ? s.maximized : false, anim: swap ? s.anim : s.anim + 1, swap: s.swap + 1, origin: swap ? s.origin : (origin || '50% 30%') });
   };
 
+  // The window animates out on its own (AnimatePresence in the render), so closing is immediate.
   const close = (origin?: string) => {
-    if (!st.current.openId || st.current.closing) return;
-    setState({ closing: true, origin: origin || '50% 40%' });
-    clearTimeout(closeT.current);
-    closeT.current = window.setTimeout(() => {
-      const o = st.current.openId;
-      setState({ openId: null, closing: false, back: o ? st.current.back.concat([o]) : st.current.back, fwd: [] });
-    }, 182); // matches the window close animation (Desktop.css)
+    const o = st.current.openId;
+    if (!o) return;
+    setState({ openId: null, exitOrigin: origin || '50% 40%', back: st.current.back.concat([o]), fwd: [], minimized: false, maximized: false });
   };
+
+  // Minimise: the window shrinks into its taskbar icon (or the bottom of the screen when the taskbar hides its
+  // app icons) and stays open underneath. Restoring plays the same path back out.
+  const minimize = () => {
+    const s = st.current;
+    const win = winNode();
+    if (!s.openId || s.minimized || !win) return;
+    const r = win.getBoundingClientRect();
+    const icon = document.querySelector<HTMLElement>(`.tb-app[data-win="${s.openId}"]`);
+    const ir = icon && icon.offsetWidth ? icon.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight, width: 0, height: 0 };
+    setState({
+      minimized: true,
+      startOpen: false,
+      minTo: { x: ir.left + ir.width / 2 - (r.left + r.width / 2), y: ir.top + ir.height / 2 - (r.top + r.height / 2) },
+      minBox: { top: win.offsetTop, left: win.offsetLeft, width: win.offsetWidth, height: win.offsetHeight },
+    });
+  };
+  const toggleMaximize = () => {
+    const area = deskArea.current;
+    // A maximised window covers the visible desktop, so line the (narrow-screen) scrolling desktop up first.
+    if (!st.current.maximized && area) area.scrollTop = 0;
+    setState({ maximized: !st.current.maximized });
+  };
+  /** Taskbar app icons behave like the real thing: the window in front minimises, anything else opens or restores. */
+  const fromTaskbar = (id: string, openIt: () => void) => () => {
+    const s = st.current;
+    if (s.openId === id && !s.minimized) minimize(); else openIt();
+  };
+
 
   // renderVals()
   const accent = ACCENT;
@@ -131,9 +219,10 @@ export default function Desktop() {
       openBar: open(it.id, '50% 100%'),
       bg: sel ? (light ? 'rgba(255,255,255,0.55)' : 'rgba(255,255,255,0.18)') : 'transparent',
       ring: sel ? (light ? 'rgba(21,22,28,0.18)' : 'rgba(255,255,255,0.35)') : 'transparent',
-      tbBg: sel ? 'rgba(255,255,255,0.16)' : 'transparent',
+      tbBg: sel && !state.minimized ? 'rgba(255,255,255,0.16)' : 'transparent',
       delay: (56 + i * 49) + 'ms',
-      barW: sel ? '18px' : '0px',
+      // Taskbar indicator: a long bar for the window in front, a short one while it's minimised.
+      barW: sel ? (state.minimized ? '6px' : '18px') : '0px',
     };
   });
 
@@ -191,9 +280,18 @@ export default function Desktop() {
   const winMax = (isExplorer || openId === 'extra') ? '100%' : '780px';
   const isExtra = openId === 'extra';
   const closeWin = () => close('50% 100%');
-  const winAnim = state.closing ? 'winClose' : (state.anim % 2 ? 'winOpenB' : 'winOpenA');
-  const swapAnim = state.swap % 2 ? 'swapB' : 'swapA';
   const winOrigin = state.origin;
+  const { minimized, maximized } = state;
+  const winCustom: WinCustom = { ...parseOrigin(state.exitOrigin), toX: state.minTo.x, toY: state.minTo.y };
+  /** Window placement: maximised fills the desktop area; minimised keeps its box out of the layout. */
+  const winPlace = maximized
+    ? { position: 'absolute' as const, inset: '12px', width: 'auto', maxWidth: 'none', zIndex: 4 }
+    : minimized && state.minBox
+      ? { position: 'absolute' as const, top: state.minBox.top + 'px', left: state.minBox.left + 'px', width: state.minBox.width + 'px', height: state.minBox.height + 'px', zIndex: 4 }
+      : {};
+  const maxLabel = maximized ? 'Restore window' : 'Maximise window';
+  /** Double-clicking a title bar's empty space maximises or restores, as on a real desktop. */
+  const onTitleDouble = (e: MouseEvent<HTMLElement>) => { if (!(e.target as HTMLElement).closest('button')) toggleMaximize(); };
   const openRoot = open('dzap');
   const proj = found || { name: '', role: '', date: '', kind: '', ink: '#34364A', tags: [] as string[], href: '#', page: '/work/dzap', desc: '' };
   const nextName = next.fullName || next.name;
@@ -207,12 +305,12 @@ export default function Desktop() {
   const goBack = () => {
     const s = st.current; const b = s.back; if (!b.length) return;
     const p = b[b.length - 1];
-    setState({ openId: p, back: b.slice(0, -1), fwd: [s.openId as string].concat(s.fwd), closing: false, anim: (isProj(p) && isProj(s.openId)) ? s.anim : s.anim + 1, swap: s.swap + 1 });
+    setState({ openId: p, back: b.slice(0, -1), fwd: [s.openId as string].concat(s.fwd), minimized: false, anim: (isProj(p) && isProj(s.openId)) ? s.anim : s.anim + 1, swap: s.swap + 1 });
   };
   const goFwd = () => {
     const s = st.current; const f = s.fwd; if (!f.length) return;
     const nx = f[0];
-    setState({ openId: nx, fwd: f.slice(1), back: s.back.concat([s.openId as string]), closing: false, anim: (isProj(nx) && isProj(s.openId)) ? s.anim : s.anim + 1, swap: s.swap + 1 });
+    setState({ openId: nx, fwd: f.slice(1), back: s.back.concat([s.openId as string]), minimized: false, anim: (isProj(nx) && isProj(s.openId)) ? s.anim : s.anim + 1, swap: s.swap + 1 });
   };
   const startOpen = state.startOpen;
   const startBg = startOpen ? 'rgba(255,255,255,0.16)' : 'transparent';
@@ -224,10 +322,64 @@ export default function Desktop() {
   const folderTabs = useRef<HTMLDivElement | null>(null);
   const prevOpen = useRef<string | null>(null);
   const folderInd = useTabIndicator(folderTabs, openId);
+  const deskArea = useRef<HTMLDivElement | null>(null);
+  // The open window's element. While one window animates out and the next comes in, both are on the page, and the
+  // outgoing one unmounts last: a plain ref would be reset to null then, even though the new window is open. So
+  // the ref only clears when the element it holds has actually left the page.
+  const winEl = useRef<HTMLElement | null>(null);
+  const setWinEl = (el: HTMLElement | null) => {
+    if (el) winEl.current = el;
+    else if (winEl.current && !winEl.current.isConnected) winEl.current = null;
+  };
+  const winNode = () => winEl.current;
+  const folderBody = useRef<HTMLDivElement | null>(null);
   useEffect(() => {
-    scrollTabIntoView(folderTabs.current, isProj(prevOpen.current));
+    const from = prevOpen.current;
+    scrollTabIntoView(folderTabs.current, isProj(from));
+    // Switching projects inside the folder (tabs, side list, Previous/Next, Back/Forward) shows the new
+    // project from its top: on wide screens the folder body scrolls itself; on narrow ones the desktop does.
+    if (isProj(from) && isProj(openId) && from !== openId) {
+      const body = folderBody.current;
+      if (body && body.scrollHeight > body.clientHeight) body.scrollTop = 0;
+      const area = deskArea.current, win = winNode();
+      if (area && win) {
+        const offset = win.getBoundingClientRect().top - area.getBoundingClientRect().top;
+        if (offset < 0) area.scrollTop += offset - 16;
+      }
+    }
     prevOpen.current = openId;
   }, [openId]);
+
+  // Switching what a window shows (e.g. project to project) slides the new content in. A layout effect, so the
+  // content never paints in place first.
+  const swapEl = useRef<HTMLElement | null>(null);
+  useLayoutEffect(() => {
+    const el = swapEl.current;
+    if (!el || prefersReducedMotion()) return;
+    const a = animate(el, { opacity: [0, 1], x: [18, 0], filter: ['blur(4px)', 'blur(0px)'] }, SPRING.swap);
+    return () => a.stop();
+  }, [state.swap]);
+
+  // The Start menu closes on Escape or a click/tap anywhere outside it, like the real thing.
+  const startBtn = useRef<HTMLButtonElement | null>(null);
+  const startPanel = useRef<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!state.startOpen) return;
+    const closeStart = () => { st.current = { ...st.current, startOpen: false }; setStateRaw(st.current); };
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      closeStart();
+      startBtn.current?.focus();
+    };
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (startPanel.current?.contains(t) || startBtn.current?.contains(t)) return;
+      closeStart();
+    };
+    document.addEventListener('keydown', onKey);
+    document.addEventListener('pointerdown', onDown);
+    return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onDown); };
+  }, [state.startOpen]);
 
   // ---- Taskbar search ----
   const [query, setQuery] = useState('');
@@ -266,8 +418,8 @@ export default function Desktop() {
   return (
     <div className="page-desktop grain desk-screen" data-season={season} style={{ position: "relative", display: "flex", flexDirection: "column", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", color: "#15161C", background: wall, overflow: "hidden" }}>
       <SeasonFx fx={look?.fx ?? null} />
-      <div className="desk-area" style={{ flex: "1 1 auto", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "28px", padding: "28px 28px 32px", boxSizing: "border-box" }}>
-        <nav aria-label="Desktop" className="desk-icons" style={{ flex: "0 0 216px", maxWidth: "100%", display: "flex", flexWrap: "wrap", alignContent: "flex-start", gap: "8px" }}>
+      <div ref={deskArea} className={"desk-area" + (maximized && !minimized ? " desk-max" : "")} style={{ position: "relative", flex: "1 1 auto", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "28px", padding: "28px 28px 32px", boxSizing: "border-box" }}>
+        <nav aria-label="Desktop" className="desk-icons" inert={maximized && !minimized} style={{ flex: "0 0 216px", maxWidth: "100%", display: "flex", flexWrap: "wrap", alignContent: "flex-start", gap: "8px" }}>
           {icons.map((item, i) => (
             <Fragment key={i}>
               <button type="button" className="a-pop wiggle" onClick={item.open} aria-label={`Open ${item.label}`} style={{ "--d": item.delay, width: "100px", minHeight: "104px", padding: "10px 6px 8px", borderRadius: "10px", border: `1px solid ${item.ring}`, background: item.bg, color: iconText, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
@@ -286,35 +438,31 @@ export default function Desktop() {
             </Fragment>
           ))}
         </nav>
-        <main className="desk-main" style={{ flex: "999 1 560px", minWidth: "0", display: "flex", justifyContent: "center" }}>
-          {noWindow && (
-            <>
-              <div className="a-up float desk-hello" style={{ marginTop: "120px", textAlign: "center", color: iconText, display: "flex", flexDirection: "column", gap: "10px", alignItems: "center" }}>
+        <main className="desk-main" style={{ flex: "999 1 560px", minWidth: "0", display: "flex", flexDirection: "column", alignItems: "center", gap: "16px", justifyContent: "center" }}>
+          <AnimatePresence mode="popLayout" custom={winCustom}>
+          {(noWindow || minimized) && (
+              <motion.div key="hello" initial={{ opacity: 0, y: 28 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -12, transition: EXIT }} transition={SPRING.soft} className="float desk-hello" style={{ marginTop: "120px", textAlign: "center", color: iconText, display: "flex", flexDirection: "column", gap: "10px", alignItems: "center" }}>
                 <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "40px", fontWeight: "600", letterSpacing: "-0.02em", textShadow: iconShadow }}>Aditya Aurodipta</span>
                 <span style={{ fontFamily: "'Instrument Serif', Georgia, serif", fontStyle: "italic", fontWeight: "400", fontSize: "28px", lineHeight: "1.2", letterSpacing: "-0.01em", textShadow: iconShadow }}>A little desktop. A lot of design</span>
-              </div>
-            </>
+              </motion.div>
           )}
           {showWindow && (
-            <>
-              <section aria-label={winTitle} className={`glass win ${winAnim}`} style={{ transformOrigin: winOrigin, width: "100%", maxWidth: winMax, borderRadius: "20px", overflow: "hidden", background: "linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))" }}>
+              <motion.section key={'win-' + state.anim} ref={setWinEl} aria-label={winTitle} className={"glass win" + (maximized ? " is-max" : "")} inert={minimized} aria-hidden={minimized || undefined} custom={winCustom} variants={WIN} initial="hidden" animate={minimized ? 'minimized' : 'shown'} exit="gone" layout layoutDependency={maximized} transition={{ layout: SPRING.window }} style={{ transformOrigin: winOrigin, width: "100%", maxWidth: winMax, ...winPlace, borderRadius: "20px", overflow: "hidden", background: "linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))" }}>
                 {notExplorer && (
                   <>
-                    <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "0 0 0 16px", height: "44px", background: "rgba(255,255,255,0.2)", borderBottom: "1px solid rgba(255,255,255,0.4)" }}>
+                    <div onDoubleClick={onTitleDouble} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "0 0 0 16px", height: "44px", background: "rgba(255,255,255,0.2)", borderBottom: "1px solid rgba(255,255,255,0.4)" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: "0" }}>
                         <span aria-hidden="true" style={{ width: "14px", height: "12px", borderRadius: "3px", background: winColor }} />
                         <span style={{ fontSize: "13px", fontWeight: "600", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{winTitle}</span>
                       </div>
                       <div style={{ display: "flex", height: "100%" }}>
-                        <button type="button" aria-label="Minimise window" onClick={closeWin} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <button type="button" aria-label="Minimise window" onClick={minimize} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
                           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
                             <path d="M1 6h10" stroke="currentColor" strokeWidth="1.3" />
                           </svg>
                         </button>
-                        <button type="button" aria-label="Maximise window" style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "default", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
-                            <rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-                          </svg>
+                        <button type="button" aria-label={maxLabel} title={maxLabel} onClick={toggleMaximize} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <MaxIcon restore={maximized} />
                         </button>
                         <button type="button" aria-label="Close window" onClick={closeWin} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
                           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
@@ -327,7 +475,7 @@ export default function Desktop() {
                 )}
                 {isExplorer && (
                   <>
-                    <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "8px", height: "44px", paddingLeft: "8px", background: "rgba(255,255,255,0.14)" }}>
+                    <div onDoubleClick={onTitleDouble} style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "8px", height: "44px", paddingLeft: "8px", background: "rgba(255,255,255,0.14)" }}>
                       <div ref={folderTabs} role="tablist" aria-label="Open folders" className="ex-tabs tab-row" style={{ display: "flex", alignItems: "flex-end", gap: "2px", minWidth: "0", height: "100%", overflow: "hidden" }}>
                         <span aria-hidden="true" className="tab-ind" style={{ ...folderInd, borderRadius: "8px 8px 0 0", background: "rgba(255,255,255,0.55)" }} />
                         {tabs.map((tab, i) => (
@@ -340,15 +488,13 @@ export default function Desktop() {
                         ))}
                       </div>
                       <div style={{ display: "flex", height: "100%" }}>
-                        <button type="button" aria-label="Minimise window" onClick={closeWin} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                        <button type="button" aria-label="Minimise window" onClick={minimize} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
                           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
                             <path d="M1 6h10" stroke="currentColor" strokeWidth="1.3" />
                           </svg>
                         </button>
-                        <button type="button" aria-label="Maximise window" style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "default", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                          <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
-                            <rect x="1.5" y="1.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" strokeWidth="1.3" />
-                          </svg>
+                        <button type="button" aria-label={maxLabel} title={maxLabel} onClick={toggleMaximize} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <MaxIcon restore={maximized} />
                         </button>
                         <button type="button" aria-label="Close window" onClick={closeWin} style={{ width: "46px", height: "44px", border: "0", background: "transparent", cursor: "pointer", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center" }}>
                           <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
@@ -377,7 +523,7 @@ export default function Desktop() {
                         <span aria-hidden="true" style={{ color: "#8A8DA3" }}>›</span>
                         <span style={{ padding: "0 6px" }}>Projects</span>
                         <span aria-hidden="true" style={{ color: "#8A8DA3" }}>›</span>
-                        <span style={{ padding: "0 6px", fontWeight: "600", color: "#15161C" }}>{proj.name}</span>
+                        <Morph style={{ padding: "0 6px", fontWeight: "600", color: "#15161C" }}>{proj.name}</Morph>
                       </div>
                     </div>
                   </>
@@ -402,15 +548,17 @@ export default function Desktop() {
                       <p className="a-up" style={{ "--d": "399ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A" }}>I studied Biotechnology (B.Tech, GIET University). That systematic way of thinking still shapes how I break problems down.</p>
                       <div className="a-up" style={{ "--d": "462ms", display: "flex", flexWrap: "wrap", gap: "10px", paddingTop: "4px" }}>
                         <button type="button" className="press" onClick={openRoot} style={{ minHeight: "46px", padding: "0 22px", borderRadius: "8px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>See my work</button>
-                        <a href="https://calendly.com/workwith-adiiityaa/30min" style={{ display: "inline-flex", alignItems: "center", minHeight: "46px", padding: "0 22px", boxSizing: "border-box", borderRadius: "8px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
+                        <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "46px", padding: "0 22px", boxSizing: "border-box", borderRadius: "8px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
                       </div>
                     </div>
                   </>
                 )}
                 {isExplorer && (
                   <>
-                    <div className="win-body" style={{ display: "flex", flexWrap: "wrap", background: "transparent" }}>
-                      <nav aria-label="Projects" className="ex-nav" style={{ flex: "0 1 200px", maxWidth: "100%", padding: "14px 10px", boxSizing: "border-box", borderRight: "1px solid rgba(255,255,255,0.4)", background: "rgba(255,255,255,0.16)", display: "flex", flexDirection: "column", gap: "2px" }}>
+                    <div ref={folderBody} className="win-body" style={{ display: "flex", flexWrap: "wrap", background: "transparent" }}>
+                      <nav aria-label="Projects" className="ex-nav" style={{ flex: "0 1 200px", maxWidth: "100%", padding: "14px 10px", boxSizing: "border-box", borderRight: "1px solid rgba(255,255,255,0.4)", background: "rgba(255,255,255,0.16)" }}>
+                        {/* Stays in view while a long project scrolls in the folder body. */}
+                        <div style={{ position: "sticky", top: "14px", display: "flex", flexDirection: "column", gap: "2px" }}>
                         <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.06em", color: "#4A4C5C", padding: "4px 10px 8px" }}>PROJECTS</span>
                         {navTree.map((n, i) => (
                           <Fragment key={i}>
@@ -423,8 +571,9 @@ export default function Desktop() {
                             </button>
                           </Fragment>
                         ))}
+                        </div>
                       </nav>
-                      <article className={swapAnim} style={{ flex: "999 1 380px", minWidth: "0", padding: "clamp(20px, 3vw, 32px)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "22px" }}>
+                      <article ref={swapEl} style={{ flex: "999 1 380px", minWidth: "0", padding: "clamp(20px, 3vw, 32px)", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "22px" }}>
                         {COVERS[openId as string] ? (
                           <img className="a-up" src={COVERS[openId as string]} alt={proj.name + ' cover'} width="1920" height="1440" style={{ "--d": "175ms", display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "12px", background: "#E9EAF2" }} />
                         ) : null}
@@ -433,11 +582,11 @@ export default function Desktop() {
                             <span style={{ fontSize: "13px", fontWeight: "600", color: proj.ink, letterSpacing: "0.04em", textTransform: "uppercase" }}>{proj.kind}</span>
                             {"closed" in proj && proj.closed && <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "11px", fontWeight: "700", letterSpacing: "0.04em", textTransform: "uppercase", color: "#4A4C5C", background: "#FFFFFF", border: "1px solid #DCDDE8", borderRadius: "999px", padding: "3px 9px" }}><span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#9A9CB0" }} />No longer operating</span>}
                           </div>
-                          <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.025em" }}>{proj.name}</h2>
+                          <Morph as="h2" style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.025em" }}>{proj.name}</Morph>
                           <p style={{ margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A", maxWidth: "640px" }}>{proj.desc}</p>
                           {"closed" in proj && proj.closed && <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "#4A4C5C" }}>BuildBear Labs shut down in 2026. This case study is based on my work there and the company’s public posts.</p>}
                         </div>
-                        <div className="a-up" style={{ "--d": "315ms", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(160px, 1fr))", gap: "1px", background: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.6)", borderRadius: "14px", overflow: "hidden" }}>
+                        <div className="a-up" style={{ "--d": "315ms", display: "grid", gridTemplateColumns: balancedColumns(3, 160, 1), gap: "1px", background: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.6)", borderRadius: "14px", overflow: "hidden" }}>
                           <div style={{ background: "rgba(255,255,255,0.42)", padding: "14px 16px", display: "flex", flexDirection: "column", gap: "4px" }}>
                             <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Role</span>
                             <span style={{ fontSize: "15px", fontWeight: "600" }}>{proj.role}</span>
@@ -494,7 +643,7 @@ export default function Desktop() {
                           <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(30px, 3.4vw, 42px)", fontWeight: "600", lineHeight: "1.05", letterSpacing: "-0.025em" }}>What else I do</h2>
                           <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#34364A" }}>Motion pieces, visuals and creative experiments I share on Instagram.</p>
                         </div>
-                        <a href="https://www.instagram.com/theidlewireframer/" className="press" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 18px", boxSizing: "border-box", borderRadius: "8px", background: "#15161C", color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
+                        <a href="https://www.instagram.com/theidlewireframer/" target="_blank" rel="noopener noreferrer" className="press" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 18px", boxSizing: "border-box", borderRadius: "8px", background: "#15161C", color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
                           <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <rect x="3" y="3" width="18" height="18" rx="5" />
                             <circle cx="12" cy="12" r="4" />
@@ -546,23 +695,23 @@ export default function Desktop() {
                           <span style={{ fontWeight: "600" }}>Email</span>
                           <span style={{ color: "#34364A" }}>workwith.adiiityaa@gmail.com</span>
                         </a>
-                        <a href="https://calendly.com/workwith-adiiityaa/30min" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
+                        <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
                           <span style={{ fontWeight: "600" }}>Calendly</span>
                           <span style={{ color: "#34364A" }}>30-min intro call ↗</span>
                         </a>
-                        <a href="https://www.linkedin.com/in/adityaaurodipta" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
+                        <a href="https://www.linkedin.com/in/adityaaurodipta" target="_blank" rel="noopener noreferrer" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
                           <span style={{ fontWeight: "600" }}>LinkedIn</span>
                           <span style={{ color: "#34364A" }}>/in/adityaaurodipta ↗</span>
                         </a>
-                        <a href="https://x.com/onchainadi" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
+                        <a href="https://x.com/onchainadi" target="_blank" rel="noopener noreferrer" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }} className="cr">
                           <span style={{ fontWeight: "600" }}>X</span>
                           <span style={{ color: "#34364A" }}>@onchainadi ↗</span>
                         </a>
-                        <a href="https://www.instagram.com/theidlewireframer/" className="cr" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }}>
+                        <a href="https://www.instagram.com/theidlewireframer/" target="_blank" rel="noopener noreferrer" className="cr" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderBottom: "1px solid #E3E4EE", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }}>
                           <span style={{ fontWeight: "600" }}>Instagram</span>
                           <span style={{ color: "#34364A" }}>@theidlewireframer ↗</span>
                         </a>
-                        <a href="https://www.behance.net/adityaaurodipta" className="cr" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }}>
+                        <a href="https://www.behance.net/adityaaurodipta" target="_blank" rel="noopener noreferrer" className="cr" style={{ display: "flex", justifyContent: "space-between", gap: "12px", padding: "16px 18px", minHeight: "52px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", flexWrap: "wrap", transition: "background-color 140ms ease, padding 245ms cubic-bezier(.34,1.56,.64,1)" }}>
                           <span style={{ fontWeight: "600" }}>Behance</span>
                           <span style={{ color: "#34364A" }}>/adityaaurodipta ↗</span>
                         </a>
@@ -570,14 +719,19 @@ export default function Desktop() {
                     </div>
                   </>
                 )}
-              </section>
-            </>
+              </motion.section>
           )}
+              {showWindow && !minimized && !maximized && (isAbout || isContact) && (
+                <motion.div key={'hint-' + state.anim} className="desk-hint" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0, transition: { ...SPRING.soft, delay: 0.42 } }} exit={{ opacity: 0, transition: EXIT }} style={{ width: "100%", maxWidth: winMax, margin: "0", padding: "0 6px", boxSizing: "border-box", fontSize: "15px", fontWeight: "500", color: iconText, textShadow: iconShadow }}>
+                  Pick a folder, explore my work!
+                </motion.div>
+              )}
+          </AnimatePresence>
         </main>
-        <aside aria-label="Widgets" className="desk-widgets" style={{ flex: "1 1 300px", maxWidth: "340px", display: "flex", flexDirection: "column", gap: "14px" }}>
+        <aside aria-label="Widgets" className="desk-widgets" inert={maximized && !minimized} style={{ flex: "1 1 300px", maxWidth: "340px", display: "flex", flexDirection: "column", gap: "14px" }}>
           <div className="a-right lift glass" style={{ "--d": "259ms", padding: "20px 22px", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))", display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "12px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-              <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "44px", fontWeight: "600", letterSpacing: "-0.03em", lineHeight: "1" }}>{time}</span>
+              <ClockTime style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "44px", fontWeight: "600", letterSpacing: "-0.03em", lineHeight: "1" }} />
               <span style={{ fontSize: "14px", color: "#34364A" }}>{date}</span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "2px", textAlign: "right" }}>
@@ -644,10 +798,10 @@ export default function Desktop() {
           </div>
         </aside>
       </div>
+      <AnimatePresence>
       {startOpen && (
-        <>
-          <div role="dialog" aria-label="Start menu" style={{ position: "absolute", left: "0", right: "0", bottom: "68px", display: "flex", justifyContent: "center", pointerEvents: "none", zIndex: "5" }}>
-            <div className="a-pop glass" style={{ pointerEvents: "auto", width: "min(600px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden", zIndex: "5" }}>
+          <motion.div key="start" role="dialog" aria-label="Start menu" data-no-reveal variants={POPUP_WRAP} initial="hidden" animate="shown" exit="gone" style={{ position: "absolute", left: "0", right: "0", bottom: "68px", display: "flex", justifyContent: "center", pointerEvents: "none", zIndex: "5" }}>
+            <motion.div ref={startPanel} className="glass" variants={POPUP} style={{ transformOrigin: "50% 100%", pointerEvents: "auto", width: "min(600px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden", zIndex: "5" }}>
               <div style={{ padding: "24px 28px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ fontSize: "14px", fontWeight: "700" }}>Pinned</span>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: "6px" }}>
@@ -685,7 +839,7 @@ export default function Desktop() {
               {/* Social links live here when the taskbar is too narrow to show them (see Desktop.css). */}
               <div className="start-socials" aria-label="Social links" role="group">
                 {SOCIALS.map((x) => (
-                  <a key={x.label} href={x.href} className="press" aria-label={x.label} title={x.label}>
+                  <a key={x.label} href={x.href} target="_blank" rel="noopener noreferrer" className="press" aria-label={x.label} title={x.label}>
                     <img src={x.icon} alt="" width="28" height="28" />
                   </a>
                 ))}
@@ -698,15 +852,16 @@ export default function Desktop() {
                     <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Product Designer</span>
                   </div>
                 </div>
-                <a href="https://calendly.com/workwith-adiiityaa/30min" className="press" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", boxSizing: "border-box", borderRadius: "8px", background: accent, color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>Book a call</a>
+                <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="press" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", boxSizing: "border-box", borderRadius: "8px", background: accent, color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>Book a call</a>
               </div>
-            </div>
-          </div>
-        </>
+            </motion.div>
+          </motion.div>
       )}
+      </AnimatePresence>
+      <AnimatePresence>
       {showResults && (
-        <div style={{ position: "absolute", left: "0", right: "0", bottom: "68px", display: "flex", justifyContent: "center", pointerEvents: "none", zIndex: "5" }}>
-          <div className="a-pop glass" style={{ pointerEvents: "auto", width: "min(480px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden" }}>
+        <motion.div key="search" data-no-reveal variants={POPUP_WRAP} initial="hidden" animate="shown" exit="gone" style={{ position: "absolute", left: "0", right: "0", bottom: "68px", display: "flex", justifyContent: "center", pointerEvents: "none", zIndex: "5" }}>
+          <motion.div className="glass" variants={POPUP} style={{ transformOrigin: "50% 100%", pointerEvents: "auto", width: "min(480px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden" }}>
             <div style={{ padding: "18px 14px 14px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <span style={{ fontSize: "14px", fontWeight: "700", padding: "0 10px" }}>{results.length ? 'Results' : 'No results'}</span>
               {results.length > 0 ? (
@@ -748,9 +903,10 @@ export default function Desktop() {
                 <p id="taskbar-search-results" role="status" className="sr-empty">Nothing matches “{query.trim()}”. Try a project name like DZap, or a topic like design systems.</p>
               )}
             </div>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       )}
+      </AnimatePresence>
       <footer className="a-bar taskbar" style={{ "--d": "70ms", position: "relative", zIndex: "6", borderLeft: "0", borderRight: "0", borderBottom: "0", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 16px", minHeight: "60px", padding: "6px 14px", boxSizing: "border-box", background: "transparent", color: "#FFFFFF" }}>
         <div className="tb-location" style={{ flex: "1 1 160px", display: "flex", alignItems: "center", gap: "10px", fontSize: "13px" }}>
           <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -763,7 +919,7 @@ export default function Desktop() {
           </div>
         </div>
         <div className="tb-center" style={{ flex: "0 1 auto", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "4px" }}>
-          <button type="button" className="press tb-start" onClick={toggleStart} aria-label="Start" aria-expanded={startOpen} style={{ width: "44px", height: "44px", border: "0", borderRadius: "8px", background: startBg, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <button ref={startBtn} type="button" className="press tb-start" onClick={toggleStart} aria-label="Start" aria-expanded={startOpen} style={{ width: "44px", height: "44px", border: "0", borderRadius: "8px", background: startBg, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <span aria-hidden="true" style={{ width: "26px", height: "26px", borderRadius: "7px", background: "#FFFFFF", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: "700" }}>AA</span>
           </button>
           <label className="tb-search" style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", padding: "0 14px", margin: "0 4px", borderRadius: "999px", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)", fontSize: "13px", color: "rgba(255,255,255,0.7)" }}>
@@ -791,7 +947,7 @@ export default function Desktop() {
           </label>
           {icons.map((tb, i) => (
             <Fragment key={i}>
-              <button type="button" className="press tb-app" onClick={tb.openBar} aria-label={tb.label} title={tb.label} style={{ position: "relative", width: "44px", height: "44px", border: "0", borderRadius: "8px", background: tb.tbBg, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <button type="button" className="press tb-app" data-win={tb.id} onClick={fromTaskbar(tb.id, tb.openBar)} aria-label={tb.label} title={tb.label} style={{ position: "relative", width: "44px", height: "44px", border: "0", borderRadius: "8px", background: tb.tbBg, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                 {tb.isFolder && (
                   <>
                     <svg width="28" height="24" viewBox="0 0 52 44" aria-hidden="true">
@@ -816,16 +972,16 @@ export default function Desktop() {
           ))}
         </div>
         <div className="tb-right" style={{ flex: "1 1 160px", display: "flex", alignItems: "center", justifyContent: "flex-end", gap: "2px", fontSize: "12px" }}>
-          <a href="https://www.linkedin.com/in/adityaaurodipta" className="press tb-social" aria-label="LinkedIn" title="LinkedIn" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
+          <a href="https://www.linkedin.com/in/adityaaurodipta" target="_blank" rel="noopener noreferrer" className="press tb-social" aria-label="LinkedIn" title="LinkedIn" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
             <img src="/assets/linkedin.svg" alt="" width="28" height="28" style={{ display: "block", width: "28px", height: "28px", borderRadius: "7px" }} />
           </a>
-          <a href="https://www.instagram.com/theidlewireframer/" className="press tb-social" aria-label="Instagram" title="Instagram" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
+          <a href="https://www.instagram.com/theidlewireframer/" target="_blank" rel="noopener noreferrer" className="press tb-social" aria-label="Instagram" title="Instagram" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
             <img src="/assets/instagram.svg" alt="" width="28" height="28" style={{ display: "block", width: "28px", height: "28px", borderRadius: "7px" }} />
           </a>
-          <a href="https://x.com/onchainadi" className="press tb-social" aria-label="X" title="X" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
+          <a href="https://x.com/onchainadi" target="_blank" rel="noopener noreferrer" className="press tb-social" aria-label="X" title="X" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
             <img src="/assets/x.svg" alt="" width="28" height="28" style={{ display: "block", width: "28px", height: "28px", borderRadius: "7px" }} />
           </a>
-          <a href="https://www.behance.net/adityaaurodipta" className="press tb-social" aria-label="Behance" title="Behance" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
+          <a href="https://www.behance.net/adityaaurodipta" target="_blank" rel="noopener noreferrer" className="press tb-social" aria-label="Behance" title="Behance" style={{ width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "8px" }}>
             <img src="/assets/behance.svg" alt="" width="28" height="28" style={{ display: "block", width: "28px", height: "28px", borderRadius: "7px" }} />
           </a>
           <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", lineHeight: "1.25", paddingLeft: "10px", fontSize: "12px" }}>

@@ -29,10 +29,12 @@ It's a single-page app: configure your host to serve `index.html` for unknown pa
 
 ## Instagram posts ("What else I do")
 
-The folder shows your **latest 8 Instagram posts**, newest first. The browser asks `/api/instagram`
-([api/instagram.ts](api/instagram.ts)), a Vercel Function that calls the official Instagram API with your
-token, so the token never reaches visitors. Responses are cached on Vercel for an hour, and each browser
-caches them for an hour too. Until Instagram is connected, or if it fails, the placeholder tiles show.
+The folder shows the posts hosted with the site ([src/data/whatElse.ts](src/data/whatElse.ts)). A live
+Instagram feed is **off by default**: set `VITE_INSTAGRAM_FEED_URL` to turn it on, and its latest 8 posts
+show after the hosted ones. Point it at `/api/instagram` ([api/instagram.ts](api/instagram.ts), a Vercel
+Function that calls the official Instagram API with your token, so the token never reaches visitors) when
+the site runs on Vercel, or at a Behold JSON feed. Responses are cached for an hour. If the feed fails, the
+folder just shows the hosted posts.
 
 ### One-time setup
 
@@ -55,7 +57,8 @@ caches them for an hour too. Until Instagram is connected, or if it fails, the p
 6. Redeploy.
 
 **Locally:** copy `.env.example` to `.env.local`, fill in `IG_ACCESS_TOKEN` (and the Redis values if you
-like), and restart `npm run dev`; the dev server serves `/api/instagram` too.
+like), set `VITE_INSTAGRAM_FEED_URL=/api/instagram`, and restart `npm run dev`; the dev server serves
+`/api/instagram` too.
 
 **Checks:** `npm run test:api` tests the function against fake Instagram responses. To preview the
 folder with sample posts (dev only): `/desktop?igfeed=/scripts/fixtures/instagram-behold-sample.json`.

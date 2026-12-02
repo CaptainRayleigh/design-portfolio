@@ -2,6 +2,7 @@ import { Fragment } from 'react';
 import type { CSSProperties } from 'react';
 import { carPandaVisible } from '../data/carPanda';
 import type { CPBlock, CPSection } from '../data/carPanda';
+import { balancedColumns } from '../lib/balancedGrid';
 
 type Colors = { ink: string; hl: string; soft: string; color: string };
 
@@ -29,7 +30,7 @@ function Block({ b, c }: { b: CPBlock; c: Colors }) {
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           {b.title && <h3 style={SUB}>{b.title}</h3>}
-          <ol style={{ margin: '0', padding: '0', listStyle: 'none', display: 'grid', gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, ${b.items.length % 2 === 0 ? 420 : 260}px), 1fr))`, gap: '12px' }}>
+          <ol style={{ margin: '0', padding: '0', listStyle: 'none', display: 'grid', gridTemplateColumns: balancedColumns(b.items.length, b.items.length % 2 === 0 ? 420 : 260, 12), gap: '12px' }}>
             {b.items.map((t, i) => (
               <li key={i} className="reveal-pop lift" style={{ ...CARD, padding: '18px 20px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
                 <span aria-hidden="true" style={{ flexShrink: 0, width: '26px', height: '26px', borderRadius: '8px', background: c.soft, color: c.ink, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 700 }}>{b.numbered ? i + 1 : '→'}</span>
@@ -71,7 +72,7 @@ function Block({ b, c }: { b: CPBlock; c: Colors }) {
       );
     case 'channels':
       return (
-        <ul style={{ margin: '0', padding: '0', listStyle: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '12px' }}>
+        <ul style={{ margin: '0', padding: '0', listStyle: 'none', display: 'grid', gridTemplateColumns: balancedColumns(b.items.length, 200, 12), gap: '12px' }}>
           {b.items.map((ch, i) => (
             <li key={ch.name} className="reveal-pop lift" style={{ ...CARD, padding: '20px', display: 'flex', flexDirection: 'column', gap: '8px', opacity: ch.note ? 0.75 : 1 }}>
               <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '26px', fontWeight: 600, color: c.hl }}>{'0' + (i + 1)}</span>
@@ -126,7 +127,7 @@ function Block({ b, c }: { b: CPBlock; c: Colors }) {
       return (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
           <h3 style={SUB}>{b.title}</h3>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 220px), 1fr))', gap: '12px' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: balancedColumns(b.items.length, 220, 12), gap: '12px' }}>
             {b.items.map((st) => (
               <div key={st.v} className="reveal-pop lift" style={{ ...CARD, display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: '40px', fontWeight: 600, lineHeight: 1, color: c.hl }}>{st.v}</span>
@@ -140,7 +141,7 @@ function Block({ b, c }: { b: CPBlock; c: Colors }) {
       return (
         <div style={{ ...CARD, display: 'flex', flexDirection: 'column', gap: '14px' }}>
           <span style={{ fontSize: '13px', fontWeight: 700, color: '#4A4C5C' }}>{b.label}</span>
-          <ol style={{ margin: '0', padding: '0', listStyle: 'none', display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '10px' }}>
+          <ol style={{ margin: '0', padding: '0', listStyle: 'none', display: 'grid', gridTemplateColumns: balancedColumns(b.stages.length, 200, 10), gap: '10px' }}>
             {b.stages.map(([stage, note], i) => (
               <li key={stage} style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '16px', borderRadius: '12px', background: '#F4F4F8' }}>
                 <span style={{ fontSize: '12px', fontWeight: 700, color: c.ink }}>{'0' + (i + 1)}</span>
@@ -153,7 +154,7 @@ function Block({ b, c }: { b: CPBlock; c: Colors }) {
       );
     case 'persona':
       return (
-        <div className="lift" style={{ ...CARD, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))', gap: '20px 28px' }}>
+        <div className="lift" style={{ ...CARD, display: 'grid', gridTemplateColumns: balancedColumns(3, 220, 28), gap: '20px 28px' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <span style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: c.ink }}>User persona</span>
             <span style={{ fontSize: '22px', fontWeight: 700 }}>{b.name}</span>

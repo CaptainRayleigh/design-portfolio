@@ -1,15 +1,21 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { AnimatePresence, animate, motion } from 'motion/react';
+import type { Variants } from 'motion/react';
+import { EXIT, SPRING, prefersReducedMotion } from '../lib/motion';
 import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { formatIST, useNow, useTitle } from '../lib/ist';
 import { useInstagramFeed, POST_LIMIT } from '../lib/instagram';
 import IgTile from '../components/IgTile';
 import IgViewer from '../components/IgViewer';
+import Morph from '../components/Morph';
 import { FEATURED, FILTERS, folderTiles, inFilter } from '../data/whatElse';
 import { COVERS } from '../data/covers';
 import { LMS_TESTING } from '../data/lmsTesting';
 import { reviewsFor, initials } from '../data/reviews';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
+import { scrollTabIntoView } from '../lib/scrollTabIntoView';
+import { balancedColumns } from '../lib/balancedGrid';
 import SeasonFx from '../components/SeasonFx';
 import { LOOKS, loadSeasonChoice, resolveSeason } from '../lib/season';
 import './Mobile.css';
@@ -23,7 +29,7 @@ type Project = {
   /** The company has shut down. */
   closed?: boolean;
   intro: string; meta: { k: string; v: string }[]; tags: string[]; sections: Section[];
-  gallery: { label: string; src: string; poster?: string; alt: string }[]; takeaway: string; href: string;
+  gallery: { label: string; src: string; poster?: string; alt: string }[]; takeaway: string;
   /** Design system boards, shown uncropped in their own block (LMS). */
   system?: { label: string; src: string; w: number; h: number; alt: string; boardTitle?: string }[];
 };
@@ -39,8 +45,7 @@ sections: [
 { title: 'Marketing & motion', body: 'Alongside the product, I created marketing creatives, motion graphics and animated visuals for the website, X and campaigns: landing page illustrations, product animations, partnership announcements and feature launches.', cards: [] }
 ],
 gallery: [{ label: 'DZap Landing Page Walkthrough', src: '/media/dzap-landing-walkthrough.mp4', poster: '/media/dzap-landing-walkthrough.jpg', alt: 'DZap landing page walkthrough: the developer landing page from the hero through the Pathfinder engine section' }, { label: 'Feature launch animation', src: '/media/dzap-feature-launch-astralis.mp4', poster: '/media/dzap-feature-launch-astralis.jpg', alt: 'DZap feature launch animation: Astralis chain added to the Select Chain menu' }, { label: 'Campaign motion graphic', src: '/media/dzap-campaign-solana-earn.mp4', poster: '/media/dzap-campaign-solana-earn.jpg', alt: 'DZap campaign motion graphic: A new standard for earning on Solana' }, { label: 'Product showcase', src: '/media/dzap-product-showcase.webp', alt: 'DZap Trade screen: swap card with Pay and Receive token pickers' }],
-takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.',
-href: 'https://adityaaurodipta.framer.website/projects/dzap' },
+takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.', },
 { id: 'buildbear', closed: true, name: 'BuildBear', full: 'BuildBear', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4',
 intro: 'BuildBear Labs was building “the GitHub of Web3”: production-grade testing environments where dApp teams could fork mainnet, test against real chain state and ship through CI/CD. As its product and marketing designer, I turned that deeply technical tooling into interfaces and stories developers could pick up quickly.',
 meta: [{ k: 'Industry', v: 'Web3 developer tools' }, { k: 'Client', v: 'BuildBear Labs, Singapore' }, { k: 'Role', v: 'UI/UX & Marketing' }, { k: 'Timeline', v: 'Mar 2023 – Aug 2024' }],
@@ -51,11 +56,10 @@ sections: [
 { title: 'Marketing design', body: 'Beyond the product, I designed marketing creatives, campaign visuals, landing pages and product announcements for social and promotional campaigns. 2023–24 brought a steady run of moments to design for: the Builder’s Mile-High Symposium “Solidity Meets AI” at ETHDenver, partner integrations like SolidityScan, Ethereum upgrade explainers such as Dencun, and customer stories from developers and auditors.', cards: ['ETHDenver symposium campaign', 'Partner and integration launches', 'Ecosystem explainers', 'Customer stories'] }
 ],
 gallery: [],
-takeaway: 'Good UX thinking and strong visual design together can bridge the gap between a technical product and the people who use it.',
-href: 'https://adityaaurodipta.framer.website/projects/buildbear' },
+takeaway: 'Good UX thinking and strong visual design together can bridge the gap between a technical product and the people who use it.', },
 { id: 'lms', name: 'LMS', full: 'Learning Management System', kind: 'SaaS case study', color: '#F17848', color2: '#ED5114', ink: '#BF410F', soft: '#FDECE5',
-intro: 'A UX/UI case study of a SaaS learning management system, aiming to simplify online education and improve the experience for both students and educators.',
-meta: [{ k: 'Type', v: 'UI/UX case study' }, { k: 'Platform', v: 'SaaS' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: '7 December 2022' }],
+intro: 'A UX case study for MyCaptain’s learning platform: bringing courses, projects, chats and live sessions into one web app, so mentees stop switching between tools to get work done.',
+meta: [{ k: 'Client', v: 'MyCaptain' }, { k: 'Type', v: 'UX case study · SaaS' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: '7 December 2022' }],
 tags: ['SaaS', 'Research', 'Information architecture', 'UI'],
 sections: [
 { title: 'The focus', body: 'The project centred on understanding user needs, identifying pain points in existing learning platforms, and designing intuitive solutions for three core areas.', cards: ['Course management', 'Content discovery', 'Student engagement'] },
@@ -69,8 +73,7 @@ system: [
   { label: 'Illustrations', boardTitle: 'Illustrations', src: '/media/lms-ds-illustrations.webp', w: 2000, h: 1230, alt: 'Illustrations in orange and grey' },
   { label: 'Profile pictures', src: '/media/lms-ds-avatars.webp', w: 2000, h: 787, alt: 'Profile pictures: circular avatars in six sizes' },
 ],
-takeaway: 'Thoughtful UX can make complex educational workflows more seamless, accessible and engaging for everyone involved.',
-href: 'https://adityaaurodipta.framer.website/projects/case-study-1' },
+takeaway: 'Putting courses, chats, voice channels and live sessions in one place tackles the frustration mentees raised most: switching between apps.', },
 { id: 'carpanda', name: 'Car Panda', full: 'Car Panda', kind: 'Mobile app case study', color: '#534CC5', color2: '#3D37A9', ink: '#534CC5', soft: '#E7E6F7',
 intro: 'A UX/UI case study for Car Panda, a mobile app for buying and selling second-hand cars, built around verified buyers and sellers, clearly organised car details and an easier way to book a test drive.',
 meta: [{ k: 'Type', v: 'UI/UX case study' }, { k: 'Platform', v: 'Mobile app' }, { k: 'Role', v: 'UX/UI Designer' }, { k: 'Date', v: 'November 2022' }],
@@ -82,8 +85,7 @@ sections: [
 { title: 'My aim while creating the solution', body: 'Based on the pain points and competitor research, the major problems to focus on:', cards: ['Categorizing information', 'Trusted salesperson', 'Filtered queries'] }
 ],
 gallery: [],
-takeaway: 'Clear listings and a trustworthy flow make it much easier to navigate the second-hand car market with confidence.',
-href: 'https://adityaaurodipta.framer.website/projects/case-study-2' }
+takeaway: 'Clear listings and a trustworthy flow make it much easier to navigate the second-hand car market with confidence.', }
 ];
 
 const EXPERIENCE = [
@@ -96,7 +98,15 @@ const EXPERIENCE = [
 const TITLES: Record<string, string> = { about: 'About me', contact: 'Contact', experience: 'Experience', extra: 'What else I do' };
 const isProj = (id: string | null) => ['dzap', 'buildbear', 'lms', 'carpanda'].indexOf(id as string) >= 0;
 
-type State = { open: string | null; closing: boolean; anim: number; swap: number; filter: string; origin: string };
+/** `anim` changes whenever a different app sheet opens (its key); `swap` whenever the shown content changes. */
+type State = { open: string | null; anim: number; swap: number; filter: string; origin: string };
+
+/** App sheets zoom out of the tapped icon and shrink back toward it when you go home. */
+const SHEET: Variants = {
+  hidden: { opacity: 0, scale: 0.2, borderRadius: 48 },
+  shown: { opacity: 1, scale: 1, borderRadius: 0, transition: { ...SPRING.window, opacity: { duration: 0.18 } } },
+  gone: { opacity: 0, scale: 0.2, borderRadius: 48, transition: { ...EXIT, duration: 0.2 } },
+};
 
 /** Port of the Mobile.dc.html Component: the phone home screen with full-screen app sheets. */
 export default function Mobile() {
@@ -107,28 +117,31 @@ export default function Mobile() {
   useEffect(() => { prefetchWhenIdle(loadCaseStudy); }, []);
   useTitle('Aditya Aurodipta — Mobile portfolio');
   const [now] = useNow();
-  const [state, setStateRaw] = useState<State>({ open: null, closing: false, anim: 0, swap: 0, filter: 'All', origin: '50% 50%' });
+  const [state, setStateRaw] = useState<State>({ open: null, anim: 0, swap: 0, filter: 'All', origin: '50% 50%' });
   const st = useRef(state);
   const setState = (patch: Partial<State>) => { st.current = { ...st.current, ...patch }; setStateRaw(st.current); };
   const root = useRef<HTMLDivElement | null>(null);
   const scroller = useRef<HTMLDivElement | null>(null);
-  const closeT = useRef<number | undefined>(undefined);
-  useEffect(() => () => clearTimeout(closeT.current), []);
+  // Switching projects inside the sheet slides the new one in. A layout effect, so it never paints in place first.
+  const swapEl = useRef<HTMLDivElement | null>(null);
+  useLayoutEffect(() => {
+    const el = swapEl.current;
+    if (!el || prefersReducedMotion()) return;
+    const a = animate(el, { opacity: [0, 1], x: [16, 0], filter: ['blur(4px)', 'blur(0px)'] }, SPRING.swap);
+    return () => a.stop();
+  }, [state.swap]);
 
   const goTo = (id: string, origin?: string) => {
     const s = st.current;
     const cur = s.open;
-    if (cur === id && !s.closing) return;
-    clearTimeout(closeT.current);
-    const swap = isProj(cur) && isProj(id) && !s.closing;
-    setState({ open: id, closing: false, anim: swap ? s.anim : s.anim + 1, swap: s.swap + 1, origin: swap ? s.origin : (origin || '50% 50%') });
+    if (cur === id) return;
+    const swap = isProj(cur) && isProj(id);
+    setState({ open: id, anim: swap ? s.anim : s.anim + 1, swap: s.swap + 1, origin: swap ? s.origin : (origin || '50% 50%') });
     try { if (swap && scroller.current) scroller.current.scrollTo({ top: 0, behavior: 'smooth' }); } catch { /* noop */ }
   };
   const home = () => {
-    if (!st.current.open || st.current.closing) return;
-    setState({ closing: true });
-    clearTimeout(closeT.current);
-    closeT.current = window.setTimeout(() => setState({ open: null, closing: false }), 196);
+    // The sheet animates out on its own (AnimatePresence in the render), so going home is immediate.
+    if (st.current.open) setState({ open: null });
   };
   // The sheet zooms out of the tapped icon: origin = the icon's centre as a % of the screen.
   const go = (id: string, o?: string) => (e?: MouseEvent<HTMLElement>) => {
@@ -176,8 +189,6 @@ export default function Mobile() {
   const isExtra = open === 'extra';
   const appTitle = idx >= 0 ? raw.full : (TITLES[open || ''] || '');
   const appColor = idx >= 0 ? raw.color : '#E5679B';
-  const sheetAnim = state.closing ? 'm-sheetClose' : (state.anim % 2 ? 'm-sheetOpenB' : 'm-sheetOpenA');
-  const swapAnim = state.swap % 2 ? 'm-swapB' : 'm-swapA';
   const origin = state.origin;
   const goHome = () => home();
   const openDzap = go('dzap');
@@ -198,13 +209,21 @@ export default function Mobile() {
   const openPost = (i: number) => { setViewing(i); scroller.current?.scrollTo({ top: 0 }); };
   const viewerOpen = isExtra && viewing !== null && !!extras[viewing];
 
+  // The project tabs scroll sideways: keep the open project's tab in view (jump on open, glide on switch).
+  const projTabsRow = useRef<HTMLDivElement | null>(null);
+  const prevOpen = useRef<string | null>(null);
+  useEffect(() => {
+    if (isProj(open)) scrollTabIntoView(projTabsRow.current, isProj(prevOpen.current));
+    prevOpen.current = open;
+  }, [open]);
+
   return (
     <div ref={setRoot} className="page-mobile grain" data-season={season} style={{ position: "relative", width: "100%", height: "100dvh", overflow: "hidden", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", color: "#15161C", background: LOOKS[season].wall }}>
       <SeasonFx fx={LOOKS[season].fx} />
       <main className="m-noscroll" style={{ position: "absolute", inset: "0", overflowY: "auto", padding: "52px 20px 140px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "22px" }}>
         <div className="m-up" style={{ display: "flex", flexDirection: "column", gap: "2px", color: "#FFFFFF", textShadow: "0 2px 10px rgba(0,0,0,0.25)" }}>
           <span style={{ fontSize: "15px", fontWeight: "500" }}>{date}</span>
-          <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "76px", fontWeight: "600", lineHeight: "1", letterSpacing: "-0.04em" }}>{time}</span>
+          <Morph style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "76px", fontWeight: "600", lineHeight: "1", letterSpacing: "-0.04em" }}>{time}</Morph>
           <span style={{ fontSize: "15px", fontWeight: "500", paddingTop: "6px" }}>Aditya Aurodipta · Product Designer</span>
         </div>
         <button type="button" className="m-up m-lift" onClick={openExperience} style={{ "--d": "84ms", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px", padding: "16px 18px", border: "0", borderRadius: "20px", background: "rgba(255,255,255,0.82)", backdropFilter: "blur(20px)", color: "#15161C", textAlign: "left", cursor: "pointer" }}>
@@ -266,30 +285,30 @@ export default function Mobile() {
         </div>
       </main>
       <div className="m-dock m-dockbar" style={{ "--d": "140ms", position: "absolute", left: "12px", right: "12px", bottom: "20px", display: "flex", justifyContent: "space-around", alignItems: "center", padding: "10px 8px", borderRadius: "30px", background: "rgba(255,255,255,0.22)", backdropFilter: "blur(24px)", boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.3)", zIndex: "5" }}>
-        <a href="https://www.linkedin.com/in/adityaaurodipta" className="m-wiggle" aria-label="LinkedIn" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", minWidth: "64px", padding: "4px", border: "0", background: "transparent", textDecoration: "none", cursor: "pointer" }}>
+        <a href="https://www.linkedin.com/in/adityaaurodipta" target="_blank" rel="noopener noreferrer" className="m-wiggle" aria-label="LinkedIn" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", minWidth: "64px", padding: "4px", border: "0", background: "transparent", textDecoration: "none", cursor: "pointer" }}>
           <span style={{ width: "56px", height: "56px", borderRadius: "16px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 12px rgba(8,10,40,0.25)" }}>
             <img src="/assets/linkedin.svg" alt="" width="56" height="56" style={{ display: "block", width: "56px", height: "56px", borderRadius: "16px" }} />
           </span>
         </a>
-        <a href="https://www.instagram.com/theidlewireframer/" className="m-wiggle" aria-label="Instagram" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", minWidth: "64px", padding: "4px", border: "0", background: "transparent", textDecoration: "none", cursor: "pointer" }}>
+        <a href="https://www.instagram.com/theidlewireframer/" target="_blank" rel="noopener noreferrer" className="m-wiggle" aria-label="Instagram" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", minWidth: "64px", padding: "4px", border: "0", background: "transparent", textDecoration: "none", cursor: "pointer" }}>
           <span style={{ width: "56px", height: "56px", borderRadius: "16px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 12px rgba(8,10,40,0.25)" }}>
             <img src="/assets/instagram.svg" alt="" width="56" height="56" style={{ display: "block", width: "56px", height: "56px", borderRadius: "16px" }} />
           </span>
         </a>
-        <a href="https://x.com/onchainadi" className="m-wiggle" aria-label="X" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", minWidth: "64px", padding: "4px", border: "0", background: "transparent", textDecoration: "none", cursor: "pointer" }}>
+        <a href="https://x.com/onchainadi" target="_blank" rel="noopener noreferrer" className="m-wiggle" aria-label="X" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", minWidth: "64px", padding: "4px", border: "0", background: "transparent", textDecoration: "none", cursor: "pointer" }}>
           <span style={{ width: "56px", height: "56px", borderRadius: "16px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 12px rgba(8,10,40,0.25)" }}>
             <img src="/assets/x.svg" alt="" width="56" height="56" style={{ display: "block", width: "56px", height: "56px", borderRadius: "16px" }} />
           </span>
         </a>
-        <a href="https://www.behance.net/adityaaurodipta" className="m-wiggle" aria-label="Behance" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", minWidth: "64px", padding: "4px", border: "0", background: "transparent", textDecoration: "none", cursor: "pointer" }}>
+        <a href="https://www.behance.net/adityaaurodipta" target="_blank" rel="noopener noreferrer" className="m-wiggle" aria-label="Behance" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "5px", minWidth: "64px", padding: "4px", border: "0", background: "transparent", textDecoration: "none", cursor: "pointer" }}>
           <span style={{ width: "56px", height: "56px", borderRadius: "16px", background: "#FFFFFF", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 4px 12px rgba(8,10,40,0.25)" }}>
             <img src="/assets/behance.svg" alt="" width="56" height="56" style={{ display: "block", width: "56px", height: "56px", borderRadius: "16px" }} />
           </span>
         </a>
       </div>
+      <AnimatePresence>
       {showApp && (
-        <>
-          <section aria-label={appTitle} className={sheetAnim} style={{ position: "absolute", inset: "0", zIndex: "20", background: "#F6F6FA", display: "flex", flexDirection: "column", overflow: "hidden", transformOrigin: origin }}>
+          <motion.section key={'sheet-' + state.anim} aria-label={appTitle} variants={SHEET} initial="hidden" animate="shown" exit="gone" style={{ position: "absolute", inset: "0", zIndex: "20", background: "#F6F6FA", display: "flex", flexDirection: "column", overflow: "hidden", transformOrigin: origin }}>
             <header style={{ flexShrink: "0", display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", padding: "14px 10px 6px", background: "rgba(246,246,250,0.92)", backdropFilter: "blur(16px)", borderBottom: "1px solid #E3E4EE" }}>
               <button type="button" className="m-press" onClick={goHome} style={{ display: "flex", alignItems: "center", gap: "4px", minWidth: "88px", minHeight: "44px", padding: "0 8px", border: "0", background: "transparent", color: accent, fontSize: "16px", fontWeight: "600", cursor: "pointer" }}>
                 <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
@@ -299,6 +318,7 @@ export default function Mobile() {
               </button>
               <span style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: "0", fontSize: "16px", fontWeight: "600" }}>
                 <span aria-hidden="true" style={{ width: "10px", height: "10px", flexShrink: "0", borderRadius: "3px", background: appColor }} />
+                {/* Plain text, not <Morph>: long titles need the "…" cut-off, which torph's per-letter spans can't show. */}
                 <span style={{ whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{appTitle}</span>
               </span>
               <span aria-hidden="true" style={{ minWidth: "88px" }} />
@@ -306,7 +326,7 @@ export default function Mobile() {
             <div ref={setScroller} className="m-noscroll" style={{ flex: "1 1 auto", overflowY: "auto" }}>
               {isProject && (
                 <>
-                  <div role="tablist" aria-label="Projects" className="m-noscroll" style={{ display: "flex", gap: "8px", overflowX: "auto", padding: "12px 20px 4px" }}>
+                  <div ref={projTabsRow} role="tablist" aria-label="Projects" className="m-noscroll" style={{ display: "flex", gap: "8px", overflowX: "auto", padding: "12px 20px 4px" }}>
                     {projTabs.map((pt, i) => (
                       <Fragment key={i}>
                         <button type="button" role="tab" className="m-press" aria-selected={pt.active} onClick={pt.tap} style={{ flexShrink: "0", display: "flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "0 14px 0 10px", borderRadius: "999px", border: `1px solid ${pt.border}`, background: pt.bg, color: pt.fg, fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
@@ -320,7 +340,7 @@ export default function Mobile() {
                       </Fragment>
                     ))}
                   </div>
-                  <div className={swapAnim} style={{ display: "flex", flexDirection: "column", gap: "24px", padding: "8px 20px 28px" }}>
+                  <div ref={swapEl} style={{ display: "flex", flexDirection: "column", gap: "24px", padding: "8px 20px 28px" }}>
                     {COVERS[raw.id] ? (
                       <img src={COVERS[raw.id]} alt={proj.full + ' cover'} width="1920" height="1440" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "16px", background: "#E6E7F0" }} />
                     ) : null}
@@ -333,7 +353,7 @@ export default function Mobile() {
                       <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#34364A" }}>{proj.intro}</p>
                       {proj.closed && <p style={{ margin: "0", fontSize: "14px", lineHeight: "1.5", color: "#4A4C5C" }}>BuildBear Labs shut down in 2026. This case study is based on my work there and the company’s public posts.</p>}
                     </div>
-                    <dl style={{ margin: "0", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "1px", background: "#DCDDE8", border: "1px solid #DCDDE8", borderRadius: "12px", overflow: "hidden" }}>
+                    <dl style={{ margin: "0", display: "grid", gridTemplateColumns: balancedColumns(proj.meta.length, 140, 1), gap: "1px", background: "#DCDDE8", border: "1px solid #DCDDE8", borderRadius: "12px", overflow: "hidden" }}>
                       {proj.meta.map((m, i) => (
                         <Fragment key={i}>
                           <div style={{ background: "#FFFFFF", padding: "12px 14px", display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -363,7 +383,7 @@ export default function Mobile() {
                           <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#2A2C3C" }}>{s.body}</p>
                           {s.hasCards && (
                             <>
-                              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "8px" }}>
+                              <div style={{ display: "grid", gridTemplateColumns: balancedColumns(s.cards.length, 260, 8), gap: "8px" }}>
                                 {s.cards.map((c, i) => (
                                   <Fragment key={i}>
                                     <div style={{ display: "flex", alignItems: "center", gap: "12px", padding: "12px 14px", borderRadius: "12px", background: "#FFFFFF", border: "1px solid #E3E4EE" }}>
@@ -381,7 +401,7 @@ export default function Mobile() {
                     {proj.gallery.length > 0 && (
                     <div className="m-reveal" style={{ display: "flex", flexDirection: "column", gap: "12px", paddingTop: "18px", borderTop: "1px solid #E3E4EE" }}>
                       <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.02em" }}>Gallery</h2>
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "12px" }}>
+                      <div style={{ display: "grid", gridTemplateColumns: balancedColumns(proj.gallery.length, 300, 12), gap: "12px" }}>
                         {proj.gallery.map((g) => (
                           <figure key={g.src} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
                             {g.src.endsWith('.mp4') ? (
@@ -422,7 +442,7 @@ export default function Mobile() {
                     {proj.system && (
                     <div className="m-reveal" style={{ display: "flex", flexDirection: "column", gap: "12px", paddingTop: "18px", borderTop: "1px solid #E3E4EE" }}>
                       <h2 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "22px", fontWeight: "600", letterSpacing: "-0.02em" }}>Design System</h2>
-                      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "12px" }}>
+                      <div style={{ display: "grid", gridTemplateColumns: balancedColumns(proj.system.length, 300, 12), gap: "12px" }}>
                         {proj.system.map((d) => (
                           <figure key={d.src} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
                             <div style={{ position: "relative", containerType: "inline-size" }}>
@@ -470,7 +490,6 @@ export default function Mobile() {
                         <span style={{ fontSize: "15px", fontWeight: "600" }}>{nextName}</span>
                       </button>
                     </div>
-                    <a href={proj.href} style={{ alignSelf: "center", padding: "12px", fontSize: "14px", fontWeight: "600" }}>View on my Framer site ↗</a>
                   </div>
                 </>
               )}
@@ -495,7 +514,7 @@ export default function Mobile() {
                     <p className="m-up" style={{ "--d": "308ms", margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#34364A" }}>I studied Biotechnology (B.Tech, GIET University). That systematic way of thinking still shapes how I break problems down.</p>
                     <div className="m-up" style={{ "--d": "364ms", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "10px" }}>
                       <button type="button" className="m-press" onClick={openDzap} style={{ minHeight: "50px", borderRadius: "12px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>See my work</button>
-                      <a href="https://calendly.com/workwith-adiiityaa/30min" className="m-press" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "50px", borderRadius: "12px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
+                      <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="m-press" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "50px", borderRadius: "12px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
                     </div>
                     <div className="m-reveal" style={{ padding: "16px", borderRadius: "16px", background: "#FFFFFF", border: "1px solid #E3E4EE", display: "flex", flexDirection: "column", gap: "12px" }}>
                       <span style={{ fontSize: "13px", fontWeight: "700" }}>Expertise</span>
@@ -578,29 +597,29 @@ export default function Mobile() {
                       .
                     </h1>
                     <p className="m-up" style={{ "--d": "161ms", margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#34364A" }}>Starting a project or need a design consult? Send an email or grab 30 minutes on my calendar.</p>
-                    <a href="https://calendly.com/workwith-adiiityaa/30min" className="m-up m-press" style={{ "--d": "217ms", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "52px", borderRadius: "12px", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
+                    <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="m-up m-press" style={{ "--d": "217ms", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "52px", borderRadius: "12px", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
                     <div className="m-up" style={{ "--d": "273ms", display: "flex", flexDirection: "column", border: "1px solid #DCDDE8", borderRadius: "14px", overflow: "hidden", background: "#FFFFFF" }}>
                       <a href="mailto:workwith.adiiityaa@gmail.com" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "0" }}>
                         <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Email</span>
                         <span style={{ fontSize: "15px", fontWeight: "600" }}>workwith.adiiityaa@gmail.com</span>
                       </a>
-                      <a href="https://calendly.com/workwith-adiiityaa/30min" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
+                      <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
                         <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Calendly</span>
                         <span style={{ fontSize: "15px", fontWeight: "600" }}>30-min intro call ↗</span>
                       </a>
-                      <a href="https://www.linkedin.com/in/adityaaurodipta" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
+                      <a href="https://www.linkedin.com/in/adityaaurodipta" target="_blank" rel="noopener noreferrer" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
                         <span style={{ fontSize: "12px", color: "#4A4C5C" }}>LinkedIn</span>
                         <span style={{ fontSize: "15px", fontWeight: "600" }}>/in/adityaaurodipta ↗</span>
                       </a>
-                      <a href="https://x.com/onchainadi" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
+                      <a href="https://x.com/onchainadi" target="_blank" rel="noopener noreferrer" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
                         <span style={{ fontSize: "12px", color: "#4A4C5C" }}>X</span>
                         <span style={{ fontSize: "15px", fontWeight: "600" }}>@onchainadi ↗</span>
                       </a>
-                      <a href="https://www.instagram.com/theidlewireframer/" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
+                      <a href="https://www.instagram.com/theidlewireframer/" target="_blank" rel="noopener noreferrer" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
                         <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Instagram</span>
                         <span style={{ fontSize: "15px", fontWeight: "600" }}>@theidlewireframer ↗</span>
                       </a>
-                      <a href="https://www.behance.net/adityaaurodipta" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
+                      <a href="https://www.behance.net/adityaaurodipta" target="_blank" rel="noopener noreferrer" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "1px solid #E3E4EE" }}>
                         <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Behance</span>
                         <span style={{ fontSize: "15px", fontWeight: "600" }}>/adityaaurodipta ↗</span>
                       </a>
@@ -616,7 +635,7 @@ export default function Mobile() {
                       <h1 style={{ margin: "0", fontFamily: "'Space Grotesk', sans-serif", fontSize: "32px", fontWeight: "600", lineHeight: "1.02", letterSpacing: "-0.03em" }}>What else I do</h1>
                       <p style={{ margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#34364A" }}>Motion pieces, visuals and creative experiments I share on Instagram.</p>
                     </div>
-                    <a href="https://www.instagram.com/theidlewireframer/" className="m-up m-press" style={{ "--d": "161ms", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", minHeight: "48px", borderRadius: "12px", background: "#15161C", color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
+                    <a href="https://www.instagram.com/theidlewireframer/" target="_blank" rel="noopener noreferrer" className="m-up m-press" style={{ "--d": "161ms", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", minHeight: "48px", borderRadius: "12px", background: "#15161C", color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>
                       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2" aria-hidden="true">
                         <rect x="3" y="3" width="18" height="18" rx="5" />
                         <circle cx="12" cy="12" r="4" />
@@ -652,9 +671,9 @@ export default function Mobile() {
             <button type="button" aria-label="Go to home" onClick={goHome} className="m-sheet-home" style={{ flexShrink: "0", height: "34px", border: "0", background: "#F6F6FA", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer" }}>
               <span aria-hidden="true" style={{ width: "134px", height: "5px", borderRadius: "999px", background: "#15161C" }} />
             </button>
-          </section>
-        </>
+          </motion.section>
       )}
+      </AnimatePresence>
     </div>
   );
 }

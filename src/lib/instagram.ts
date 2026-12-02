@@ -3,12 +3,15 @@ import { useEffect, useRef, useState } from 'react';
 /**
  * Latest Instagram posts for the "What else I do" folder.
  *
- * Posts come from /api/instagram (api/instagram.ts), which calls the Instagram API server-side.
- * VITE_INSTAGRAM_FEED_URL can point somewhere else instead, e.g. a Behold JSON feed.
- * If the request fails (for example, Instagram isn't connected yet), the folder shows its
- * placeholder tiles.
+ * Only used when VITE_INSTAGRAM_FEED_URL is set: /api/instagram (api/instagram.ts, which calls the
+ * Instagram API server-side) or another source such as a Behold JSON feed. If the request fails,
+ * the folder shows just the hosted posts.
  */
-export const FEED_URL: string = import.meta.env.VITE_INSTAGRAM_FEED_URL || '/api/instagram';
+// Off unless a feed is configured: the folder shows the posts hosted with the site (data/whatElse.ts).
+// The site is on Netlify, which has no /api/instagram function, so asking for it by default only cost each
+// visitor a failed request and a flash of loading tiles. Set VITE_INSTAGRAM_FEED_URL=/api/instagram (on a
+// host that runs api/instagram.ts) or to a Behold feed URL to show live posts after the hosted ones.
+export const FEED_URL: string = import.meta.env.VITE_INSTAGRAM_FEED_URL || '';
 export const POST_LIMIT = 8;
 const CACHE_MS = 60 * 60 * 1000; // one hour: each Behold request counts as a "view"
 
