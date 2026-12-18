@@ -10,6 +10,7 @@ import Boot from './pages/Boot';
 import DesktopRoute from './pages/DesktopRoute';
 import { loadCaseStudy } from './routes';
 import { startMagnetic } from './lib/magnetic';
+import { startInViewVideos } from './lib/inViewVideos';
 
 const CaseStudy = lazy(loadCaseStudy);
 
@@ -28,3 +29,5 @@ createRoot(document.getElementById('root')!).render(
 
 // Buttons lean toward a nearby mouse cursor on every page (lib/magnetic.ts).
 startMagnetic();
+// Page videos play (and download) only while on screen (lib/inViewVideos.ts).
+startInViewVideos();

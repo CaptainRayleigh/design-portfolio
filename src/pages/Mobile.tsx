@@ -169,7 +169,8 @@ function MobilePage() {
   const open = state.open;
   const apps = P.map((p) => ({ id: p.id, label: p.name, color: p.color, color2: p.color2, isFolder: true, isNote: false }))
     .concat([
-      { id: 'extra', label: 'What else I do', color: '#E5679B', color2: '#C44A7E', isFolder: true, isNote: false },
+      // Non-breaking spaces keep "What else" and "I do" together, so the icon label wraps as "What else / I do".
+      { id: 'extra', label: 'What\u00a0else I\u00a0do', color: '#E5679B', color2: '#C44A7E', isFolder: true, isNote: false },
       { id: 'about', label: 'About me', color: accent, color2: accent, isFolder: false, isNote: true },
       { id: 'experience', label: 'Experience', color: '#2BB3A3', color2: '#2BB3A3', isFolder: false, isNote: true },
       { id: 'contact', label: 'Contact', color: '#E5679B', color2: '#E5679B', isFolder: false, isNote: true },
@@ -271,7 +272,7 @@ function MobilePage() {
                     </>
                   )}
                 </span>
-                <span style={{ fontSize: "12px", fontWeight: "600", lineHeight: "1.2", textAlign: "center", padding: "2px 8px", borderRadius: "999px", background: "rgba(40,8,20,0.42)", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)", textShadow: "0 1px 2px rgba(40,6,16,0.6)" }}>{a.label}</span>
+                <span style={{ fontSize: "12px", fontWeight: "600", lineHeight: "1.2", textAlign: "center", textWrap: "balance", padding: "2px 8px", borderRadius: "999px", background: "rgba(40,8,20,0.42)", WebkitBackdropFilter: "blur(10px)", backdropFilter: "blur(10px)", textShadow: "0 1px 2px rgba(40,6,16,0.6)" }}>{a.label}</span>
               </button>
             </Fragment>
           ))}
@@ -414,7 +415,7 @@ function MobilePage() {
                         {proj.gallery.map((g) => (
                           <figure key={g.src} style={{ margin: "0", display: "flex", flexDirection: "column", gap: "6px" }}>
                             {g.src.endsWith('.mp4') ? (
-                              <video src={g.src} poster={g.poster} autoPlay muted loop playsInline preload="metadata" aria-label={g.alt} style={{ display: "block", width: "100%", aspectRatio: "16 / 10", objectFit: "cover", borderRadius: "12px", background: "#E6E7F0" }} />
+                              <video src={g.src} poster={g.poster} data-inview-play muted loop playsInline preload="none" aria-label={g.alt} style={{ display: "block", width: "100%", aspectRatio: "16 / 10", objectFit: "cover", borderRadius: "12px", background: "#E6E7F0" }} />
                             ) : (
                               <img src={g.src} alt={g.alt} loading="lazy" decoding="async" style={{ display: "block", width: "100%", aspectRatio: "16 / 10", objectFit: g.src.includes('wireframes') ? "contain" : "cover", borderRadius: "12px", background: g.src.includes('wireframes') ? "#282828" : "#E6E7F0" }} />
                             )}

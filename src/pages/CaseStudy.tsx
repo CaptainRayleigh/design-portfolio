@@ -644,7 +644,7 @@ function CaseStudyView({ cur }: { cur: string }) {
             {isLMS && (
               <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
                 <div className="lift" style={{ position: "relative" }}>
-                  <video src="/media/lms-ui-walkthrough.mp4" poster="/media/lms-ui-walkthrough.jpg" width="1540" height="1080" autoPlay muted loop playsInline preload="metadata" aria-label="LMS UI walkthrough: signing in with a mobile number and OTP, then the dashboard with the course journey and to-do list" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "1540 / 1080", objectFit: "cover", borderRadius: "16px", background: "#D9634A" }} />
+                  <video src="/media/lms-ui-walkthrough.mp4" poster="/media/lms-ui-walkthrough.jpg" width="1540" height="1080" data-inview-play muted loop playsInline preload="none" aria-label="LMS UI walkthrough: signing in with a mobile number and OTP, then the dashboard with the course journey and to-do list" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "1540 / 1080", objectFit: "cover", borderRadius: "16px", background: "#D9634A" }} />
                 </div>
                 <figcaption style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                   <span style={{ fontSize: "16px", fontWeight: "700" }}>Case Study UI walkthrough</span>
@@ -706,19 +706,19 @@ function CaseStudyView({ cur }: { cur: string }) {
                   <>
                     <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
                       <div className="lift" style={{ position: "relative" }}>
-                        <video src="/media/dzap-landing-walkthrough.mp4" poster="/media/dzap-landing-walkthrough.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap landing page walkthrough: the developer landing page from the hero through the Pathfinder engine section" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#0B0C0E" }} />
+                        <video src="/media/dzap-landing-walkthrough.mp4" poster="/media/dzap-landing-walkthrough.jpg" data-inview-play muted loop playsInline preload="none" aria-label="DZap landing page walkthrough: the developer landing page from the hero through the Pathfinder engine section" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#0B0C0E" }} />
                       </div>
                       <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>DZap Landing Page Walkthrough · video</figcaption>
                     </figure>
                     <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
                       <div className="lift" style={{ position: "relative" }}>
-                        <video src="/media/dzap-feature-launch-astralis.mp4" poster="/media/dzap-feature-launch-astralis.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap feature launch animation: Astralis chain added to the Select Chain menu" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
+                        <video src="/media/dzap-feature-launch-astralis.mp4" poster="/media/dzap-feature-launch-astralis.jpg" data-inview-play muted loop playsInline preload="none" aria-label="DZap feature launch animation: Astralis chain added to the Select Chain menu" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
                       </div>
                       <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Feature launch animation · video</figcaption>
                     </figure>
                     <figure className="reveal-pop" style={{ margin: "0", display: "flex", flexDirection: "column", gap: "10px" }}>
                       <div className="lift" style={{ position: "relative" }}>
-                        <video src="/media/dzap-campaign-solana-earn.mp4" poster="/media/dzap-campaign-solana-earn.jpg" autoPlay muted loop playsInline preload="metadata" aria-label="DZap campaign motion graphic: A new standard for earning on Solana" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
+                        <video src="/media/dzap-campaign-solana-earn.mp4" poster="/media/dzap-campaign-solana-earn.jpg" data-inview-play muted loop playsInline preload="none" aria-label="DZap campaign motion graphic: A new standard for earning on Solana" style={{ display: "block", width: "100%", objectFit: "cover", borderRadius: "16px", background: "#EEF0F6" }} />
                       </div>
                       <figcaption style={{ fontSize: "14px", color: "#4A4C5C" }}>Campaign motion graphic · video</figcaption>
                     </figure>

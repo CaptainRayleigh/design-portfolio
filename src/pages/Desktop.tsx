@@ -394,6 +394,24 @@ function DesktopPage() {
     return () => a.stop();
   }, [state.swap]);
 
+  // The widget column scrolls on short screens: fade whichever edge has more content beyond it, so it's clear there's
+  // more to see (Desktop.css .more-above / .more-below). Re-checked on scroll and whenever its size changes.
+  const widgetsEl = useRef<HTMLElement | null>(null);
+  useEffect(() => {
+    const el = widgetsEl.current;
+    if (!el) return;
+    const update = () => {
+      el.classList.toggle('more-above', el.scrollTop > 2);
+      el.classList.toggle('more-below', el.scrollTop + el.clientHeight < el.scrollHeight - 2);
+    };
+    update();
+    el.addEventListener('scroll', update, { passive: true });
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    [...el.children].forEach((c) => ro.observe(c));
+    return () => { el.removeEventListener('scroll', update); ro.disconnect(); };
+  }, []);
+
   // The Start menu closes on Escape or a click/tap anywhere outside it, like the real thing.
   const startBtn = useRef<HTMLButtonElement | null>(null);
   const startPanel = useRef<HTMLDivElement | null>(null);
@@ -570,7 +588,7 @@ function DesktopPage() {
                 )}
                 {isAbout && (
                   <>
-                    <div className="win-body" style={{ padding: "clamp(28px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: "24px" }}>
+                    <div className="win-body about-body" style={{ padding: "clamp(28px, 4vw, 48px)", display: "flex", flexDirection: "column", gap: "24px" }}>
                       <div className="a-up" style={{ "--d": "210ms", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "18px" }}>
                         <img src="/assets/avatar.jpg" alt="Aditya Aurodipta" width="84" height="84" style={{ width: "84px", height: "84px", borderRadius: "50%", flexShrink: "0", objectFit: "cover", display: "block" }} />
                         <div style={{ display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -768,7 +786,7 @@ function DesktopPage() {
               )}
           </AnimatePresence>
         </main>
-        <aside aria-label="Widgets" className="desk-widgets" inert={maximized && !minimized} style={{ flex: "1 1 300px", maxWidth: "340px", display: "flex", flexDirection: "column", gap: "14px" }}>
+        <aside ref={widgetsEl} aria-label="Widgets" className="desk-widgets" inert={maximized && !minimized} style={{ flex: "1 1 300px", maxWidth: "340px", display: "flex", flexDirection: "column", gap: "14px" }}>
           <div className="a-right lift glass" style={{ "--d": "259ms", padding: "20px 22px", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.78), rgba(255,255,255,0.6))", display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: "12px" }}>
             <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
               <ClockTime style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "44px", fontWeight: "600", letterSpacing: "-0.03em", lineHeight: "1" }} />

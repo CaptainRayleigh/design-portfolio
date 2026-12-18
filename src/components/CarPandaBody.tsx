@@ -88,7 +88,8 @@ function Block({ b, c }: { b: CPBlock; c: Colors }) {
           <h3 style={{ margin: '0', fontSize: '22px', fontWeight: 700 }}>{b.title}</h3>
           {b.intro && <p style={{ ...BODY, fontSize: '17px' }}>{b.intro}</p>}
           <div style={{ ...CARD, padding: '0', overflowX: 'auto' }}>
-            <table style={{ width: '100%', minWidth: '640px', borderCollapse: 'collapse', fontSize: '15px', lineHeight: 1.5 }}>
+            {/* On phones (CaseStudy.css) the rows stack as cards with the column name above each list, instead of a table you swipe sideways. */}
+            <table className="cp-table" style={{ width: '100%', minWidth: '640px', borderCollapse: 'collapse', fontSize: '15px', lineHeight: 1.5 }}>
               <thead>
                 <tr>
                   {b.columns.map((h) => <th key={h} scope="col" style={{ textAlign: 'left', padding: '14px 20px', fontSize: '12px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#4A4C5C', background: '#F4F4F8' }}>{h}</th>)}
@@ -100,7 +101,7 @@ function Block({ b, c }: { b: CPBlock; c: Colors }) {
                     {row.map((cell, ci) => {
                       const Tag = ci === 0 ? 'th' : 'td';
                       return (
-                        <Tag key={ci} scope={ci === 0 ? 'row' : undefined} style={{ textAlign: 'left', verticalAlign: 'top', padding: '16px 20px', fontWeight: ci === 0 ? 700 : 400, width: ci === 0 ? '18%' : undefined }}>
+                        <Tag key={ci} scope={ci === 0 ? 'row' : undefined} data-label={ci === 0 ? undefined : b.columns[ci]} style={{ textAlign: 'left', verticalAlign: 'top', padding: '16px 20px', fontWeight: ci === 0 ? 700 : 400, width: ci === 0 ? '18%' : undefined }}>
                           {ci === 0 ? cell[0] : (
                             <ul style={{ margin: '0', padding: '0', listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
                               {cell.map((t, k) => <li key={k} style={{ display: 'flex', gap: '8px' }}><span aria-hidden="true" style={{ color: ci === 1 ? '#178F5A' : '#C0392B', fontWeight: 700 }}>{ci === 1 ? '+' : '–'}</span><span>{t}</span></li>)}

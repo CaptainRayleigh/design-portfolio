@@ -58,3 +58,14 @@
 .cp-sec-head{position:sticky;top:96px}
 .cp-sec-body{display:flex;flex-direction:column;gap:28px;min-width:0}
 @media (max-width: 900px){.cp-sec{grid-template-columns:minmax(0,1fr)}.cp-sec-head{position:static}}
+
+/* Car Panda competitor table (CarPandaBody.tsx): on phones each row becomes a card (product, then Pros and Cons,
+   each labelled) instead of a 640px table that has to be swiped sideways. */
+@media (max-width: 640px){
+  .cp-table{min-width:0 !important}
+  .cp-table thead{display:none}
+  .cp-table tr,.cp-table th,.cp-table td{display:block;width:auto !important}
+  .cp-table tr>th{padding:16px 18px 4px !important;font-size:17px}
+  .cp-table tr>td{padding:8px 18px 14px !important}
+  .cp-table td::before{content:attr(data-label);display:block;margin-bottom:6px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#4A4C5C}
+}

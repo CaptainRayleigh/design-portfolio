@@ -39,10 +39,15 @@ export function useTabIndicator(row: RefObject<HTMLElement | null>, activeKey: u
     const place = (glide: boolean) => {
       const tab = rowEl.querySelector<HTMLElement>('[aria-selected="true"]');
       if (!tab) { el.style.opacity = '0'; edges.current = null; return; }
-      el.style.top = tab.offsetTop + 'px';
-      el.style.height = tab.offsetHeight + 'px';
+      // Measure with sub-pixel precision (whole-pixel offsets left the pill up to 1px off the tab), in the row's
+      // own layout pixels: dividing by the row's on-screen scale keeps it exact while a window is still zooming open.
+      const rr = rowEl.getBoundingClientRect(), tr = tab.getBoundingClientRect();
+      const k = rowEl.offsetWidth ? rr.width / rowEl.offsetWidth : 1;
+      const left = (tr.left - rr.left) / k - rowEl.clientLeft + rowEl.scrollLeft;
+      el.style.top = ((tr.top - rr.top) / k - rowEl.clientTop + rowEl.scrollTop) + 'px';
+      el.style.height = tr.height / k + 'px';
       el.style.opacity = '1';
-      const to = { l: tab.offsetLeft, r: tab.offsetLeft + tab.offsetWidth };
+      const to = { l: left, r: left + tr.width / k };
       const from = edges.current;
       stop();
       if (!glide || !from || reduce || (from.l === to.l && from.r === to.r)) {
