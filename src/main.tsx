@@ -9,6 +9,7 @@ import './styles/global.css';
 import Boot from './pages/Boot';
 import DesktopRoute from './pages/DesktopRoute';
 import { loadCaseStudy } from './routes';
+import { startMagnetic } from './lib/magnetic';
 
 const CaseStudy = lazy(loadCaseStudy);
 
@@ -24,3 +25,6 @@ createRoot(document.getElementById('root')!).render(
     </BrowserRouter>
   </StrictMode>,
 );
+
+// Buttons lean toward a nearby mouse cursor on every page (lib/magnetic.ts).
+startMagnetic();

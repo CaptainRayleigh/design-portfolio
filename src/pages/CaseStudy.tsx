@@ -262,7 +262,7 @@ function CaseStudyView({ cur }: { cur: string }) {
               </Fragment>
             ))}
           </div>
-          <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "0 16px", borderRadius: "8px", background: "#FFFFFF", color: "#15161C", fontSize: "13px", fontWeight: "600", textDecoration: "none" }} className="press cs-talk">Let’s talk</a>
+          <a data-magnetic href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "40px", padding: "0 16px", borderRadius: "8px", background: "#FFFFFF", color: "#15161C", fontSize: "13px", fontWeight: "600", textDecoration: "none" }} className="press cs-talk">Let’s talk</a>
         </div>
       </header>
       <div ref={bodyEl} className="cs-body">
@@ -812,7 +812,7 @@ function CaseStudyView({ cur }: { cur: string }) {
             <a href="mailto:workwith.adiiityaa@gmail.com" style={{ fontSize: "16px", fontWeight: "500" }}>workwith.adiiityaa@gmail.com</a>
           </div>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-            <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "8px", background: "#15161C", color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }} className="press">Book a 30-min call</a>
+            <a data-magnetic href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", borderRadius: "8px", background: "#15161C", color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }} className="press">Book a 30-min call</a>
             <a href="https://www.linkedin.com/in/adityaaurodipta" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid #DCDDE8", color: "#15161C", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>LinkedIn</a>
             <a href="https://x.com/onchainadi" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid #DCDDE8", color: "#15161C", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>X</a>
             <a href="https://www.instagram.com/theidlewireframer/" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 16px", borderRadius: "8px", border: "1px solid #DCDDE8", color: "#15161C", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>Instagram</a>

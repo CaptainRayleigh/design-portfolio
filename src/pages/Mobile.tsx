@@ -380,7 +380,7 @@ function MobilePage() {
                       ))}
                     </div>
                     {/* The full case study (with your uploaded media) lives at /work/<project>. */}
-                    <Link to={'/work/' + raw.id} className="m-press" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", minHeight: "50px", borderRadius: "12px", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>
+                    <Link data-magnetic to={'/work/' + raw.id} className="m-press" style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", minHeight: "50px", borderRadius: "12px", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>
                       Read the full case study
                       <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7M9 7h8v8" /></svg>
                     </Link>
@@ -522,8 +522,8 @@ function MobilePage() {
                     <p className="m-up" style={{ "--d": "280ms", margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#34364A" }}>I work across UX strategy, interaction design and visual craft, and I build design systems that scale.</p>
                     <p className="m-up" style={{ "--d": "308ms", margin: "0", fontSize: "16px", lineHeight: "1.65", color: "#34364A" }}>I studied Biotechnology (B.Tech, GIET University). That systematic way of thinking still shapes how I break problems down.</p>
                     <div className="m-up" style={{ "--d": "364ms", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "10px" }}>
-                      <button type="button" className="m-press" onClick={openDzap} style={{ minHeight: "50px", borderRadius: "12px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>See my work</button>
-                      <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="m-press" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "50px", borderRadius: "12px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
+                      <button data-magnetic type="button" className="m-press" onClick={openDzap} style={{ minHeight: "50px", borderRadius: "12px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>See my work</button>
+                      <a data-magnetic href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="m-press" style={{ display: "flex", alignItems: "center", justifyContent: "center", minHeight: "50px", borderRadius: "12px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
                     </div>
                     <div className="m-reveal" style={{ padding: "16px", borderRadius: "16px", background: "#FFFFFF", border: "1px solid #E3E4EE", display: "flex", flexDirection: "column", gap: "12px" }}>
                       <span style={{ fontSize: "13px", fontWeight: "700" }}>Expertise</span>
@@ -606,7 +606,7 @@ function MobilePage() {
                       .
                     </h1>
                     <p className="m-up" style={{ "--d": "161ms", margin: "0", fontSize: "16px", lineHeight: "1.6", color: "#34364A" }}>Starting a project or need a design consult? Send an email or grab 30 minutes on my calendar.</p>
-                    <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="m-up m-press" style={{ "--d": "217ms", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "52px", borderRadius: "12px", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
+                    <a data-magnetic href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="m-up m-press" style={{ "--d": "217ms", display: "flex", alignItems: "center", justifyContent: "center", minHeight: "52px", borderRadius: "12px", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
                     <div className="m-up" style={{ "--d": "273ms", display: "flex", flexDirection: "column", border: "1px solid #DCDDE8", borderRadius: "14px", overflow: "hidden", background: "#FFFFFF" }}>
                       <a href="mailto:workwith.adiiityaa@gmail.com" className="m-press" style={{ display: "flex", flexDirection: "column", gap: "2px", padding: "14px 16px", minHeight: "56px", boxSizing: "border-box", textDecoration: "none", color: "#15161C", borderTop: "0" }}>
                         <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Email</span>

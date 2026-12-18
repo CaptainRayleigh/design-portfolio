@@ -99,11 +99,23 @@
   .desk-hello{margin-top:32px !important}
 }
 
+/* ---- Taskbar search: rests as a round icon, widens into the full bar when clicked or focused (Desktop.tsx). ---- */
+.tb-search{box-sizing:border-box;width:36px;padding:0 10px;gap:0;overflow:hidden;cursor:pointer;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);
+  transition:width 460ms cubic-bezier(.22,1,.36,1),padding 460ms cubic-bezier(.22,1,.36,1),gap 460ms cubic-bezier(.22,1,.36,1),background-color 200ms ease,border-color 200ms ease}
+.tb-search:hover{background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.3)}
+.tb-search>svg{flex-shrink:0;transition:transform 300ms cubic-bezier(.34,1.56,.64,1)}
+.tb-search:not(.is-open):hover>svg{transform:scale(1.12)}
+.tb-search input{flex:1 1 auto;width:0;min-width:0;padding:0;opacity:0;transition:opacity 160ms ease}
+.tb-search input::-webkit-search-cancel-button{display:none}
+.tb-search.is-open{width:240px;padding:0 14px;gap:8px;cursor:text;background:rgba(255,255,255,0.16);border-color:rgba(255,255,255,0.35)}
+.tb-search.is-open input{opacity:1;transition:opacity 220ms ease 140ms}
+
 /* Under 680px (phones): app icons leave the taskbar (they're on the desktop); search fills the row. */
 @media (max-width: 679px){
   .tb-app{display:none !important}
-  .tb-search{flex:1 1 auto;min-width:0;margin:0 !important}
-  .tb-search input{width:100% !important;min-width:0}
+  .tb-search,.tb-search.is-open{flex:1 1 auto;width:auto;min-width:0;padding:0 14px;gap:8px;margin:0 !important}
+  .tb-search input{opacity:1}
 }
 
 /* ---- Project folder, Instagram grid and desktop icons on smaller screens ---- */

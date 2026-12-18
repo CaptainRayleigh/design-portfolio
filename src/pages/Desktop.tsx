@@ -410,6 +410,8 @@ function DesktopPage() {
     .filter((r) => r.rank >= 0)
     .sort((a, b) => a.rank - b.rank) : [];
   const showResults = searchOpen && q.length > 0;
+  /** The taskbar search rests as an icon and widens into the full bar while focused or holding a query. */
+  const searchExpanded = searchOpen || query.length > 0;
   const activeResult = results[Math.min(activeIdx, results.length - 1)];
   const openResult = (id: string) => {
     nav(id, '50% 100%');
@@ -421,7 +423,11 @@ function DesktopPage() {
     if (e.key === 'ArrowDown' && results.length) { e.preventDefault(); setActiveIdx((i) => (i + 1) % results.length); }
     else if (e.key === 'ArrowUp' && results.length) { e.preventDefault(); setActiveIdx((i) => (i - 1 + results.length) % results.length); }
     else if (e.key === 'Enter' && activeResult) { e.preventDefault(); openResult(activeResult.id); }
-    else if (e.key === 'Escape') { setQuery(''); setSearchOpen(false); }
+    // Escape clears the query first (the bar stays open for a new search); on an empty bar it closes it.
+    else if (e.key === 'Escape') {
+      if (query) setQuery('');
+      else { setSearchOpen(false); e.currentTarget.blur(); }
+    }
   };
 
   return (
@@ -556,8 +562,8 @@ function DesktopPage() {
                       <p className="a-up" style={{ "--d": "367ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A" }}>I work across UX strategy, interaction design and visual craft, and I build design systems that scale.</p>
                       <p className="a-up" style={{ "--d": "399ms", margin: "0", fontSize: "17px", lineHeight: "1.65", color: "#34364A" }}>I studied Biotechnology (B.Tech, GIET University). That systematic way of thinking still shapes how I break problems down.</p>
                       <div className="a-up" style={{ "--d": "462ms", display: "flex", flexWrap: "wrap", gap: "10px", paddingTop: "4px" }}>
-                        <button type="button" className="press" onClick={openRoot} style={{ minHeight: "46px", padding: "0 22px", borderRadius: "8px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>See my work</button>
-                        <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "46px", padding: "0 22px", boxSizing: "border-box", borderRadius: "8px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
+                        <button data-magnetic type="button" className="press" onClick={openRoot} style={{ minHeight: "46px", padding: "0 22px", borderRadius: "8px", border: "0", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>See my work</button>
+                        <a data-magnetic href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", minHeight: "46px", padding: "0 22px", boxSizing: "border-box", borderRadius: "8px", border: "1px solid #C9CBD9", background: "#FFFFFF", color: "#15161C", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Book a 30-min call</a>
                       </div>
                     </div>
                   </>
@@ -617,7 +623,7 @@ function DesktopPage() {
                           ))}
                         </div>
                         <div className="ex-actions" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "12px", paddingTop: "6px" }}>
-                          <Link to={proj.page} className="press ex-read" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "46px", padding: "0 22px", boxSizing: "border-box", borderRadius: "8px", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>
+                          <Link data-magnetic to={proj.page} className="press ex-read" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "46px", padding: "0 22px", boxSizing: "border-box", borderRadius: "8px", background: accent, color: "#FFFFFF", fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>
                             Read the full case study{" "}
                             <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                               <path d="M7 17 17 7M9 7h8v8" />
@@ -861,7 +867,7 @@ function DesktopPage() {
                     <span style={{ fontSize: "12px", color: "#4A4C5C" }}>Product Designer</span>
                   </div>
                 </div>
-                <a href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="press" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", boxSizing: "border-box", borderRadius: "8px", background: accent, color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>Book a call</a>
+                <a data-magnetic href="https://calendly.com/workwith-adiiityaa/30min" target="_blank" rel="noopener noreferrer" className="press" style={{ display: "inline-flex", alignItems: "center", minHeight: "44px", padding: "0 18px", boxSizing: "border-box", borderRadius: "8px", background: accent, color: "#FFFFFF", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>Book a call</a>
               </div>
             </motion.div>
           </motion.div>
@@ -931,7 +937,7 @@ function DesktopPage() {
           <button ref={startBtn} type="button" className="press tb-start" onClick={toggleStart} aria-label="Start" aria-expanded={startOpen} style={{ width: "44px", height: "44px", border: "0", borderRadius: "8px", background: startBg, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
             <span aria-hidden="true" style={{ width: "26px", height: "26px", borderRadius: "7px", background: "#FFFFFF", color: "#15161C", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Space Grotesk', sans-serif", fontSize: "11px", fontWeight: "700" }}>AA</span>
           </button>
-          <label className="tb-search" style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", padding: "0 14px", margin: "0 4px", borderRadius: "999px", background: "rgba(255,255,255,0.1)", border: "1px solid rgba(255,255,255,0.2)", fontSize: "13px", color: "rgba(255,255,255,0.7)" }}>
+          <label className={"tb-search" + (searchExpanded ? " is-open" : "")} title={searchExpanded ? undefined : "Search Aditya’s work"} style={{ display: "flex", alignItems: "center", height: "36px", margin: "0 4px", borderRadius: "999px", fontSize: "13px", color: "rgba(255,255,255,0.7)" }}>
             <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
@@ -951,7 +957,7 @@ function DesktopPage() {
               onFocus={() => { setSearchOpen(true); if (st.current.startOpen) setState({ startOpen: false }); }}
               onBlur={() => setSearchOpen(false)}
               onKeyDown={onSearchKey}
-              style={{ border: "0", outline: "none", background: "transparent", width: "160px", font: "inherit", color: "#FFFFFF" }}
+              style={{ border: "0", outline: "none", background: "transparent", font: "inherit", color: "#FFFFFF" }}
             />
           </label>
           {icons.map((tb, i) => (
