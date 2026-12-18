@@ -1,6 +1,6 @@
 /**
  * Reviews shown in the "Comments and reviews" section of the DZap and BuildBear case studies (desktop and phone).
- * Keyed by lowercase project id. DZap's is real (Shivam Chopra, CEO); BuildBear's are still placeholders and hidden.
+ * Keyed by lowercase project id. DZap's are real (Shivam Chopra, CEO; Shoydon Alphonso, Frontend Dev); BuildBear's are still placeholders and hidden.
  * Add `photo` (a file in public/media) once you have one; without it, the card shows the reviewer's initials.
  */
 export type Review = {
@@ -19,6 +19,11 @@ export const REVIEWS: Record<string, Review[]> = {
       quote: "Aditya brought strong product thinking, creativity, and ownership to his work at DZap. He has a great ability to simplify complex DeFi concepts into intuitive user experiences. His contributions across our product ecosystem, combined with his attention to detail and willingness to challenge ideas, made him a valuable part of the team. I’d happily recommend him to any team looking for a thoughtful, product-driven designer.",
       name: 'Shivam Chopra',
       role: 'CEO, DZap',
+    },
+    {
+      quote: "He has excellent design thinking and a strong ability to approach every problem from a user-first perspective. His designs consistently focused on making the UI more intuitive, seamless, and user-friendly. What stood out most was his attention to detail and willingness to iterate continuously to improve the overall user experience. On a personal note, we also connected over our shared love for gaming, which made collaborating with him even more enjoyable!",
+      name: 'Shoydon Alphonso',
+      role: 'Frontend Dev, DZap',
     },
   ],
   buildbear: [

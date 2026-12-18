@@ -88,6 +88,16 @@ type State = {
   minBox: { top: number; left: number; width: number; height: number } | null;
 };
 
+/** "Auto" season: a circling arrow (the season follows the month). */
+function AutoIcon() {
+  return (
+    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 12a8 8 0 1 1-2.34-5.66" />
+      <path d="M20 4v4.5h-4.5" />
+    </svg>
+  );
+}
+
 /** Maximise (one square) / restore (two overlapping squares) glyph. */
 function MaxIcon({ restore }: { restore: boolean }) {
   return (
@@ -123,16 +133,31 @@ const WIN: Variants = {
   }),
 };
 /**
- * Start menu and search results: rise from the taskbar, sink back into it.
+ * Start menu and search results: origin-aware. Each grows out of the taskbar control that opened it (the Start
+ * button, the search bar) and shrinks back into it: aimOriginAt() points the panel's transform-origin at that control.
  * These go on the frosted panel itself, never on a wrapper around it: while any ancestor of a `backdrop-filter`
  * element is below full opacity, the browser has nothing behind it to blur, so the panel turns see-through.
  * The fade is a short tween (a spring's long tail would hold it just under 1 for a while); position and scale spring.
  */
 const POPUP: Variants = {
-  hidden: { opacity: 0, y: 16, scale: 0.94 },
-  shown: { opacity: 1, y: 0, scale: 1, transition: { ...SPRING.pop, opacity: { duration: 0.16, ease: 'easeOut' } } },
-  gone: { opacity: 0, y: 12, scale: 0.96, transition: EXIT },
+  hidden: { opacity: 0, scale: 0.86 },
+  shown: { opacity: 1, scale: 1, transition: { ...SPRING.pop, opacity: { duration: 0.16, ease: 'easeOut' } } },
+  gone: { opacity: 0, scale: 0.9, transition: EXIT },
 };
+
+/**
+ * Points a popup panel's transform-origin at the control that opened it, so it scales out of (and back into) that
+ * control. Runs as the panel mounts, before the first paint. The panel sits centred at the bottom of its wrapper;
+ * offset sizes are used because they ignore the panel's own scale animation.
+ */
+function aimOriginAt(panel: HTMLElement, anchor: Element | null) {
+  const wrap = panel.parentElement?.getBoundingClientRect();
+  if (!wrap || !anchor) return;
+  const left = wrap.left + (wrap.width - panel.offsetWidth) / 2;
+  const top = wrap.bottom - panel.offsetHeight;
+  const a = anchor.getBoundingClientRect();
+  panel.style.transformOrigin = `${a.left + a.width / 2 - left}px ${a.top + a.height / 2 - top}px`;
+}
 /** The popups' positioning wrapper only passes the variant names down (and waits for the panel's exit). */
 const POPUP_WRAP: Variants = { hidden: {}, shown: {}, gone: {} };
 
@@ -492,7 +517,7 @@ function DesktopPage() {
                   <>
                     <div onDoubleClick={onTitleDouble} style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "8px", height: "44px", paddingLeft: "8px", background: "rgba(255,255,255,0.14)" }}>
                       <div ref={folderTabs} role="tablist" aria-label="Open folders" className="ex-tabs tab-row" style={{ display: "flex", alignItems: "flex-end", gap: "2px", minWidth: "0", height: "100%", overflow: "hidden" }}>
-                        <span aria-hidden="true" className="tab-ind" style={{ ...folderInd, borderRadius: "8px 8px 0 0", background: "rgba(255,255,255,0.55)" }} />
+                        <span ref={folderInd} aria-hidden="true" className="tab-ind" style={{ borderRadius: "8px 8px 0 0", background: "rgba(255,255,255,0.55)" }} />
                         {tabs.map((tab, i) => (
                           <Fragment key={i}>
                             <button type="button" role="tab" className="press" aria-selected={tab.active} onClick={tab.open} style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", padding: "0 14px", border: "0", borderRadius: "8px 8px 0 0", background: "transparent", color: "#15161C", fontSize: "13px", fontWeight: tab.weight, cursor: "pointer", whiteSpace: "nowrap", maxWidth: "160px", flexShrink: "0" }}>
@@ -816,7 +841,7 @@ function DesktopPage() {
       <AnimatePresence>
       {startOpen && (
           <motion.div key="start" role="dialog" aria-label="Start menu" data-no-reveal variants={POPUP_WRAP} initial="hidden" animate="shown" exit="gone" style={{ position: "absolute", left: "0", right: "0", bottom: "68px", display: "flex", justifyContent: "center", pointerEvents: "none", zIndex: "5" }}>
-            <motion.div ref={startPanel} className="glass" variants={POPUP} style={{ transformOrigin: "50% 100%", pointerEvents: "auto", width: "min(600px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden", zIndex: "5" }}>
+            <motion.div ref={(el: HTMLDivElement | null) => { startPanel.current = el; if (el) aimOriginAt(el, startBtn.current); }} className="glass" variants={POPUP} style={{ pointerEvents: "auto", width: "min(600px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden", zIndex: "5" }}>
               <div style={{ padding: "24px 28px", display: "flex", flexDirection: "column", gap: "16px" }}>
                 <span style={{ fontSize: "14px", fontWeight: "700" }}>Pinned</span>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(120px, 1fr))", gap: "6px" }}>
@@ -838,13 +863,15 @@ function DesktopPage() {
                     <span id="season-label" style={{ fontSize: "14px", fontWeight: "700" }}>Season</span>
                     <span style={{ fontSize: "12px", color: "#4A4C5C" }}>{seasonChoice === 'auto' ? `Auto · ${LOOKS[autoSeason].label} right now` : `${LOOKS[season].label} · picked by you`}</span>
                   </div>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-                    <button type="button" className="press" aria-pressed={seasonChoice === 'auto'} onClick={() => pickSeason('auto')} title="Follow the month" style={{ height: "44px", padding: "0 16px", borderRadius: "12px", border: "0", cursor: "pointer", fontSize: "13px", fontWeight: "600", color: seasonChoice === 'auto' ? "#FFFFFF" : "#15161C", background: seasonChoice === 'auto' ? "#15161C" : "rgba(255,255,255,0.6)", boxShadow: seasonChoice === 'auto' ? "none" : "inset 0 0 0 1px rgba(21,22,28,0.1)" }}>Auto</button>
-                    {(['autumn', 'summer', 'spring', 'rain', 'winter'] as Season[]).map((sn) => {
+                  {/* Six equal, labelled buttons filling the row: 6 across, then 3 × 2, then 2 × 3 on narrow screens. */}
+                  <div style={{ display: "grid", gridTemplateColumns: balancedColumns(6, 76, 8), gap: "8px" }}>
+                    {(['auto', 'autumn', 'summer', 'spring', 'rain', 'winter'] as SeasonChoice[]).map((sn) => {
                       const on = seasonChoice === sn;
+                      const isAuto = sn === 'auto';
                       return (
-                        <button key={sn} type="button" className="press season-btn" aria-pressed={on} aria-label={LOOKS[sn].label} title={LOOKS[sn].label} onClick={() => pickSeason(sn)} style={{ width: "44px", height: "44px", borderRadius: "12px", border: "0", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", background: on ? "#FFFFFF" : "rgba(255,255,255,0.6)", boxShadow: on ? "0 0 0 2px #15161C, 0 4px 12px rgba(21,22,28,0.12)" : "inset 0 0 0 1px rgba(21,22,28,0.1)" }}>
-                          <SeasonIcon season={sn} />
+                        <button key={sn} type="button" className="press season-btn" aria-pressed={on} title={isAuto ? 'Follow the month' : undefined} onClick={() => pickSeason(sn)} style={{ height: "64px", padding: "8px 4px", borderRadius: "12px", border: "0", cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "5px", fontSize: "12px", fontWeight: "600", color: isAuto && on ? "#FFFFFF" : "#15161C", background: isAuto && on ? "#15161C" : on ? "#FFFFFF" : "rgba(255,255,255,0.6)", boxShadow: isAuto && on ? "none" : on ? "0 0 0 2px #15161C, 0 4px 12px rgba(21,22,28,0.12)" : "inset 0 0 0 1px rgba(21,22,28,0.1)" }}>
+                          {isAuto ? <AutoIcon /> : <SeasonIcon season={sn as Season} />}
+                          <span>{isAuto ? 'Auto' : LOOKS[sn as Season].label}</span>
                         </button>
                       );
                     })}
@@ -876,7 +903,7 @@ function DesktopPage() {
       <AnimatePresence>
       {showResults && (
         <motion.div key="search" data-no-reveal variants={POPUP_WRAP} initial="hidden" animate="shown" exit="gone" style={{ position: "absolute", left: "0", right: "0", bottom: "68px", display: "flex", justifyContent: "center", pointerEvents: "none", zIndex: "5" }}>
-          <motion.div className="glass" variants={POPUP} style={{ transformOrigin: "50% 100%", pointerEvents: "auto", width: "min(480px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden" }}>
+          <motion.div ref={(el: HTMLDivElement | null) => { if (el) aimOriginAt(el, document.querySelector('.tb-search')); }} className="glass" variants={POPUP} style={{ pointerEvents: "auto", width: "min(480px, calc(100% - 24px))", borderRadius: "22px", background: "linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.64))", overflow: "hidden" }}>
             <div style={{ padding: "18px 14px 14px", display: "flex", flexDirection: "column", gap: "10px" }}>
               <span style={{ fontSize: "14px", fontWeight: "700", padding: "0 10px" }}>{results.length ? 'Results' : 'No results'}</span>
               {results.length > 0 ? (

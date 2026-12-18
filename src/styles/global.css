@@ -47,9 +47,9 @@ button{font:inherit}
 body:has(.page-mobile){background:#15161C}
 :where(.page-mobile) a{color:#0047CC}:where(.page-mobile) a:hover{color:#0036A0}
 
-/* ---- Sliding tab highlight (lib/useTabIndicator.ts) ---- */
+/* ---- Tab pill glide (lib/useTabIndicator.ts) ---- */
 .tab-row{position:relative}
 .tab-row>[role="tab"]{position:relative;z-index:1;transition:color 260ms ease,transform 210ms cubic-bezier(.34,1.56,.64,1),filter 140ms ease}
-.tab-ind{position:absolute;z-index:0;pointer-events:none;
-  transition:left 340ms cubic-bezier(.22,1,.36,1),top 340ms cubic-bezier(.22,1,.36,1),width 340ms cubic-bezier(.22,1,.36,1),height 340ms cubic-bezier(.22,1,.36,1),opacity 150ms ease}
+.tab-ind{position:absolute;z-index:0;pointer-events:none;opacity:0;transition:opacity 150ms ease}
+/* Its glide between tabs is a pair of springs run by motion (useTabIndicator.ts), not a CSS transition. */
 @media (prefers-reduced-motion: reduce){.tab-ind,.tab-row>[role="tab"]{transition:none}}

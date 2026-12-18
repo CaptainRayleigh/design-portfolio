@@ -252,7 +252,7 @@ function CaseStudyView({ cur }: { cur: string }) {
             <span className="cs-bar-label" style={{ fontSize: "13px", color: "#B9BBCC" }}>Case Study Viewer</span>
           </div>
           <div ref={tabsEl} role="tablist" aria-label="Case studies" className="cs-tabs tab-row" style={{ display: "flex", flexWrap: "wrap", gap: "4px" }}>
-            <span aria-hidden="true" className="tab-ind" style={{ ...tabInd, borderRadius: "8px", background: "#FFFFFF" }} />
+            <span ref={tabInd} aria-hidden="true" className="tab-ind" style={{ borderRadius: "8px", background: "#FFFFFF" }} />
             {tabs.map((tab, i) => (
               <Fragment key={i}>
                 <button type="button" role="tab" className="press" aria-selected={tab.active} onClick={tab.pick} style={{ display: "flex", alignItems: "center", gap: "8px", minHeight: "40px", padding: "0 14px", border: "0", borderRadius: "8px", background: "transparent", color: tab.fg, fontSize: "13px", fontWeight: "600", cursor: "pointer" }}>
