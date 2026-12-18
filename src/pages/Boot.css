@@ -1,16 +1,12 @@
-/* Start-up screen — ported verbatim from design-source/Boot.dc.html <helmet>. Shared rules live in styles/global.css. */
+/* Lock screen (the landing page) — ported verbatim from design-source/Boot.dc.html <helmet>. Shared rules live in styles/global.css. */
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes logoIn{from{opacity:0;scale:.86;filter:blur(8px)}to{opacity:1;scale:1;filter:blur(0)}}
 @keyframes up{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
 @keyframes slideDown{from{opacity:0;translate:0 -40px}to{opacity:1;translate:0 0}}
-@keyframes msg{0%{opacity:0;translate:0 6px}15%,85%{opacity:1;translate:0 0}100%{opacity:0;translate:0 -6px}}
 @keyframes wall{0%{background-position:0% 0%}50%{background-position:100% 40%}100%{background-position:0% 0%}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,0.35)}50%{box-shadow:0 0 0 14px rgba(255,255,255,0)}}
-.logo{animation:logoIn 840ms cubic-bezier(.22,1,.36,1) both}
 .fade{animation:fadeIn 630ms ease both;animation-delay:var(--d,0ms)}
 .up{animation:up 630ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
 .down{animation:slideDown 700ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d,0ms)}
-.msg{animation:fadeIn 420ms ease both}
 .wall{background-size:160% 160%;animation:wall 24s ease-in-out infinite}
 .pulse{animation:pulse 2.4s ease-in-out infinite}
 @keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
@@ -99,19 +95,5 @@
 @keyframes glassSweep{0%{translate:0 0}40%,100%{translate:620% 0}}
 .slide:hover{background:linear-gradient(145deg,rgba(255,255,255,0.32) 0%,rgba(255,255,255,0.12) 55%,rgba(255,255,255,0.2) 100%) !important;border-color:rgba(255,255,255,0.7) !important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.75),inset 0 -1px 0 rgba(255,255,255,0.18),inset 0 0 24px rgba(255,255,255,0.12),0 0 0 5px rgba(255,255,255,0.07),0 14px 36px rgba(0,0,0,0.34)}
 @media (prefers-reduced-motion: reduce){.slide::after{animation:none;opacity:0}}
-@media (prefers-reduced-motion: reduce){.logo,.fade,.up,.down,.msg,.wall,.pulse{animation:none}}
+@media (prefers-reduced-motion: reduce){.fade,.up,.down,.wall,.pulse{animation:none}}
 
-/* ---- Boot background: drifting dot grid with a wandering light ----
-   The grid is the lock screen's canvas grid (24px, white dots), so booting reads as the canvas waking up.
-   A soft light wanders the screen (path below) and brightens the dots it passes over. */
-@property --mx{syntax:'<percentage>';inherits:true;initial-value:30%}
-@property --my{syntax:'<percentage>';inherits:true;initial-value:40%}
-.boot-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;--d:0ms;animation:fadeIn 840ms ease both,bootWander 9s ease-in-out infinite}
-.boot-grid{position:absolute;inset:-24px;background-image:radial-gradient(circle,rgba(255,255,255,0.13) 1px,transparent 1.6px);background-size:24px 24px;animation:bootDrift 2.4s linear infinite}
-.boot-lit{background-image:radial-gradient(circle,rgba(255,255,255,0.9) 1.2px,transparent 1.9px);
-  -webkit-mask-image:radial-gradient(300px 300px at calc(var(--mx) + 24px) calc(var(--my) + 24px),#000 0%,rgba(0,0,0,0.4) 45%,transparent 72%);
-  mask-image:radial-gradient(300px 300px at calc(var(--mx) + 24px) calc(var(--my) + 24px),#000 0%,rgba(0,0,0,0.4) 45%,transparent 72%)}
-.boot-glow{position:absolute;inset:0;background:radial-gradient(560px 460px at var(--mx) var(--my),rgba(0,89,255,0.22),rgba(0,89,255,0) 70%)}
-@keyframes bootDrift{from{transform:translate(0,0)}to{transform:translate(24px,24px)}}
-@keyframes bootWander{0%{--mx:18%;--my:30%}22%{--mx:62%;--my:18%}45%{--mx:84%;--my:58%}70%{--mx:46%;--my:82%}100%{--mx:18%;--my:30%}}
-@media (prefers-reduced-motion: reduce){.boot-bg,.boot-grid{animation:none}.boot-lit{display:none}}

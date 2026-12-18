@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import MotionRoot from '../components/MotionRoot';
 import { AnimatePresence, animate, motion } from 'motion/react';
 import type { Variants } from 'motion/react';
 import { EXIT, SPRING, parseOrigin, prefersReducedMotion } from '../lib/motion';
@@ -138,7 +139,15 @@ const POPUP_WRAP: Variants = { hidden: {}, shown: {}, gone: {} };
 const isProj = (id: string | null) => ['dzap', 'buildbear', 'lms', 'carpanda'].indexOf(id as string) >= 0;
 
 /** Port of the Main.dc.html Component: the desktop portfolio. */
+/**
+ * Motion (the entrance/scroll-reveal driver and reduced-motion handling) is set up here rather than for the whole app,
+ * so its code ships with this page's chunk instead of slowing the lock screen.
+ */
 export default function Desktop() {
+  return <MotionRoot><DesktopPage /></MotionRoot>;
+}
+
+function DesktopPage() {
   // Case studies are a separate chunk; fetch it in the background so "Read the full case study" opens instantly.
   useEffect(() => { prefetchWhenIdle(loadCaseStudy); }, []);
   useTitle('Aditya Aurodipta — Desktop portfolio');

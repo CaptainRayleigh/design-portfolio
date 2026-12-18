@@ -1,28 +1,32 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent, PointerEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { formatIST, useNow, useTitle } from '../lib/ist';
-import { loadDesktop, loadMobile, PHONE_QUERY, prefetchWhenIdle } from '../routes';
+import { loadDesktop, loadMobile, PHONE_QUERY } from '../routes';
 import './Boot.css';
 
-/** data-props default: bootSeconds = 3 */
-const BOOT_SECONDS = 3;
 /** Releasing the knob past this share of the track unlocks; reaching the end unlocks immediately. */
 const RELEASE_UNLOCK = 0.7;
 const END_UNLOCK = 0.97;
-const LINES = ['Starting up', 'Opening project folders', 'Arranging the desktop', 'Almost ready'];
+/**
+ * Auto-unlock: once the slider has faded in, the knob glides across on its own and the portfolio opens, so nobody
+ * has to drag. Grabbing the knob (or the "click here" link) still works and is quicker.
+ */
+const AUTO_DELAY_MS = 1100;
+const AUTO_SLIDE_MS = 800;
 
-type Phase = 'boot' | 'lock';
-
-/** Port of the Boot.dc.html Component: boot loader → lock screen with slide-to-unlock. */
+/**
+ * The landing page: the lock screen with slide-to-unlock (from Boot.dc.html). The design's boot loader that used
+ * to play first is gone, so visitors land straight on the lock screen.
+ */
 export default function Boot() {
-  useTitle('Aditya Aurodipta — Starting up');
-  const [phase, setPhase] = useState<Phase>('boot');
-  const [step, setStep] = useState(0);
+  useTitle('Aditya Aurodipta — Portfolio');
   const [now] = useNow();
   const [x, setXState] = useState(0);
   const [dragging, setDraggingState] = useState(false);
   const [unlocked, setUnlockedState] = useState(false);
+  /** True while the knob is gliding across by itself. */
+  const [auto, setAuto] = useState(false);
 
   // Mirrors of state for pointer handlers (the source reads this.state synchronously).
   const xRef = useRef(0);
@@ -34,35 +38,16 @@ export default function Boot() {
 
   const track = useRef<HTMLDivElement | null>(null);
   const drag = useRef({ startX: 0, scale: 1 });
-  const timers = useRef<{ boot?: number; msg?: number; go?: number }>({});
-
-  const stop = useCallback(() => {
-    clearTimeout(timers.current.boot);
-    clearInterval(timers.current.msg);
+  const timers = useRef<{ go?: number; auto?: number; slide?: number }>({});
+  useEffect(() => () => {
     clearTimeout(timers.current.go);
+    clearTimeout(timers.current.auto);
+    clearTimeout(timers.current.slide);
   }, []);
 
-  const start = useCallback(() => {
-    stop();
-    setPhase('boot');
-    setStep(0);
-    xRef.current = 0; setXState(0);
-    draggingRef.current = false; setDraggingState(false);
-    unlockedRef.current = false; setUnlockedState(false);
-    timers.current.msg = window.setInterval(() => setStep((s) => s + 1), 1100);
-    timers.current.boot = window.setTimeout(() => {
-      clearInterval(timers.current.msg);
-      setPhase('lock');
-    }, BOOT_SECONDS * 1000);
-  }, [stop]);
-
-  // Fetch the home screen's code while the boot and lock screens play, so unlocking opens it instantly.
-  useEffect(() => { prefetchWhenIdle(window.matchMedia(PHONE_QUERY).matches ? loadMobile : loadDesktop); }, []);
-
-  useEffect(() => {
-    start();
-    return stop;
-  }, [start, stop]);
+  // Fetch the home screen's code straight away (not when idle): auto-unlock opens it about two seconds after load,
+  // and starting now means it's ready by then.
+  useEffect(() => { (window.matchMedia(PHONE_QUERY).matches ? loadMobile : loadDesktop)().catch(() => {}); }, []);
 
   const maxX = () => {
     const w = track.current ? track.current.offsetWidth : 340;
@@ -84,8 +69,35 @@ export default function Boot() {
     timers.current.go = window.setTimeout(() => navigate('/desktop'), 385);
   };
 
+  // Auto-unlock, timed from when the page is actually visible (not while it loads in a background tab).
+  const unlockRef = useRef(unlock);
+  unlockRef.current = unlock;
+  useEffect(() => {
+    const t = timers.current;
+    const begin = () => {
+      if (document.hidden) return;
+      document.removeEventListener('visibilitychange', begin);
+      t.auto = window.setTimeout(() => {
+        if (unlockedRef.current || draggingRef.current) return;
+        setAuto(true);
+        setX(maxX());
+        t.slide = window.setTimeout(() => unlockRef.current(), AUTO_SLIDE_MS);
+      }, AUTO_DELAY_MS);
+    };
+    if (document.hidden) document.addEventListener('visibilitychange', begin);
+    else begin();
+    return () => {
+      document.removeEventListener('visibilitychange', begin);
+      clearTimeout(t.auto);
+      clearTimeout(t.slide);
+    };
+  }, []);
+
   const down = (e: PointerEvent<HTMLButtonElement>) => {
     if (unlockedRef.current) return;
+    // Grabbing the knob while it glides by itself just finishes the unlock.
+    if (auto) { clearTimeout(timers.current.slide); unlock(); return; }
+    clearTimeout(timers.current.auto);
     try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* noop */ }
     const el = track.current;
     const r = el ? el.getBoundingClientRect() : null;
@@ -131,16 +143,16 @@ export default function Boot() {
   // renderVals()
   const max = maxX();
   const prog = max ? x / max : 0;
-  const line = LINES[Math.min(step, LINES.length - 1)];
   const { time, date } = formatIST(now);
-  const isBoot = phase === 'boot';
-  const isLock = phase === 'lock';
-  const restart = () => start();
   const setTrack = (el: HTMLDivElement | null) => { track.current = el; };
   const knobX = (6 + x) + 'px';
   const fillW = (64 + x) + 'px';
   const labelOp = String(Math.max(0, 1 - prog * 1.6));
-  const trans = dragging ? 'none' : 'left 385ms cubic-bezier(.34,1.56,.64,1), width 385ms cubic-bezier(.34,1.56,.64,1)';
+  // With reduced motion the auto-unlock skips the glide: the knob jumps to the end and the portfolio opens.
+  const reduceMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const trans = dragging || (auto && reduceMotion) ? 'none'
+    : auto ? `left ${AUTO_SLIDE_MS}ms cubic-bezier(.65,0,.35,1), width ${AUTO_SLIDE_MS}ms cubic-bezier(.65,0,.35,1)`
+      : 'left 385ms cubic-bezier(.34,1.56,.64,1), width 385ms cubic-bezier(.34,1.56,.64,1)';
   const label = 'Slide to unlock portfolio';
   const notUnlocked = !unlocked;
   const linkText = unlocked ? 'Opening portfolio…' : 'Or click here to enter';
@@ -148,31 +160,6 @@ export default function Boot() {
 
   return (
     <div className="page-boot" style={{ position: "relative", minHeight: "100vh", fontFamily: "'Helvetica Neue', Helvetica, Arial, sans-serif", color: "#FFFFFF", background: "#07080C", overflow: "hidden" }}>
-      {isBoot && (
-        <>
-          {/* Background: the lock screen's dot grid drifting, lit by a wandering light (Boot.css). */}
-          <div aria-hidden="true" className="boot-bg">
-            <div className="boot-glow" />
-            <div className="boot-grid" />
-            <div className="boot-grid boot-lit" />
-          </div>
-          <div role="status" aria-label="Starting up" style={{ position: "relative", zIndex: "1", minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between", padding: "0 24px", boxSizing: "border-box" }}>
-            <div style={{ flex: "1 1 auto" }} />
-            <div className="logo" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "22px" }}>
-              <div aria-hidden="true" style={{ width: "112px", height: "112px", borderRadius: "30px", background: "#FFFFFF", color: "#07080C", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Space Grotesk', sans-serif", fontSize: "44px", fontWeight: "700", letterSpacing: "-0.02em" }}>AA</div>
-              <span style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "20px", fontWeight: "500", letterSpacing: "0.02em", color: "#D7D9E6" }}>Aditya Aurodipta</span>
-            </div>
-            <div style={{ flex: "1 1 auto", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "22px", paddingTop: "48px" }}>
-              {/* msgs: [{ text: line, key: step }] — keyed by step so the fade replays per message */}
-              <span key={step} className="msg" style={{ fontSize: "15px", color: "#B9BBCC", minHeight: "22px" }}>{line}</span>
-            </div>
-            <div style={{ width: "100%", maxWidth: "1280px", display: "flex", justifyContent: "flex-end", padding: "0 0 28px" }}>
-              <Link to="/desktop" className="fade" style={{ "--d": "630ms", padding: "12px 14px", fontSize: "13px", fontWeight: "500", color: "#B9BBCC", textDecoration: "none" }}>Skip intro →</Link>
-            </div>
-          </div>
-        </>
-      )}
-      {isLock && (
         <>
           <div className="fade figcanvas" style={{ position: "relative", minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "space-between", padding: "0 24px", boxSizing: "border-box" }}>
             <div className="desk" aria-hidden="true">
@@ -287,7 +274,7 @@ export default function Boot() {
               </div>
               <div ref={setTrack} className="slide" style={{ position: "relative", width: "340px", maxWidth: "calc(100vw - 48px)", height: "64px", marginTop: "10px", borderRadius: "999px", background: "rgba(255,255,255,0.16)", border: "1px solid rgba(255,255,255,0.4)", backdropFilter: "blur(18px)", boxSizing: "border-box", overflow: "hidden", touchAction: "none", userSelect: "none" }}>
                 <div aria-hidden="true" style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: fillW, borderRadius: "999px", background: "rgba(255,255,255,0.22)", transition: trans }} />
-                <span aria-hidden="true" className="shimmer" style={{ position: "absolute", inset: "0", display: "flex", alignItems: "center", justifyContent: "center", paddingLeft: "52px", fontSize: "16px", fontWeight: "600", letterSpacing: "0.01em", opacity: labelOp, transition: "opacity 140ms ease" }}>{label}</span>
+                <span aria-hidden="true" className="shimmer" style={{ position: "absolute", inset: "0", display: "flex", alignItems: "center", justifyContent: "center", paddingLeft: "52px", fontSize: "16px", fontWeight: "600", letterSpacing: "0.01em", opacity: labelOp, transition: auto ? `opacity ${AUTO_SLIDE_MS / 2}ms ease` : "opacity 140ms ease" }}>{label}</span>
                 <button type="button" className="knob" aria-label="Slide to unlock portfolio" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onLostPointerCapture={up} onKeyDown={key} style={{ position: "absolute", top: "5px", left: knobX, width: "52px", height: "52px", border: "0", borderRadius: "50%", background: "#FFFFFF", color: "#262B66", cursor: "grab", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 6px 18px rgba(8,10,40,0.35)", transition: trans, touchAction: "none" }}>
                   {notUnlocked && (
                     <>
@@ -309,17 +296,9 @@ export default function Boot() {
             </div>
             <div className="fade" style={{ "--d": "630ms", width: "100%", maxWidth: "1280px", display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: "12px", padding: "0 0 24px", fontSize: "13px", color: "#E4E6F5" }}>
               <span>3+ years designing complex products</span>
-              <button type="button" onClick={restart} className="press" style={{ display: "inline-flex", alignItems: "center", gap: "8px", minHeight: "44px", padding: "0 14px", border: "0", borderRadius: "8px", background: "rgba(255,255,255,0.12)", color: "#FFFFFF", fontSize: "13px", fontWeight: "500", cursor: "pointer" }}>
-                <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M20 11a8 8 0 1 0-2.3 5.7" />
-                  <path d="M20 4v7h-7" />
-                </svg>
-                Restart
-              </button>
             </div>
           </div>
         </>
-      )}
     </div>
   );
 }

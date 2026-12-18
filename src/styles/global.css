@@ -19,7 +19,7 @@ body:has(.page-case){background:#F4F4F8}
 :where(.page-boot) a{color:#FFFFFF}:where(.page-boot) a:hover{color:#E4E6F5}
 :where(.page-desktop, .page-case) a{color:#0047CC}:where(.page-desktop, .page-case) a:hover{color:#0036A0}
 button{font:inherit}
-.grain{isolation:isolate}.grain::before{content:'';position:absolute;inset:0;background:url(/assets/grain.png) repeat;background-size:256px 256px;opacity:.6;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
+.grain{isolation:isolate}.grain::before{content:'';position:absolute;inset:0;background:url(/assets/grain.webp) repeat;background-size:256px 256px;opacity:.6;mix-blend-mode:overlay;pointer-events:none;z-index:-1}
 
 /* ---- Entrances and scroll reveals ----
  * Run by motion (lib/motionDriver.ts): page/window entrances (.a-up, .a-pop, .a-left, .a-right, .a-bar, .a-drop,

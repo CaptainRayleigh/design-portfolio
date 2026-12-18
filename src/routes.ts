@@ -1,5 +1,5 @@
 /**
- * Route chunks, loaded on demand so the boot screen doesn't download the desktop, phone and case-study code.
+ * Route chunks, loaded on demand so the lock screen doesn't download the desktop, phone and case-study code.
  * Each loader is shared by React.lazy and by the prefetch calls (the browser caches the module after the first import).
  */
 export const loadDesktop = () => import('./pages/Desktop');

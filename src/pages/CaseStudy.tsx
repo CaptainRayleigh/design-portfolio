@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import MotionRoot from '../components/MotionRoot';
 import { animate, motion } from 'motion/react';
 import { SPRING, prefersReducedMotion } from '../lib/motion';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
@@ -142,7 +143,15 @@ const TAKE_WORD = {
   in: (i: number) => ({ opacity: 1, y: 0, filter: 'blur(0px)', transition: { ...SPRING.soft, delay: i * 0.039 } }),
 };
 
+/**
+ * Motion (the entrance/scroll-reveal driver and reduced-motion handling) is set up here rather than for the whole app,
+ * so its code ships with this page's chunk instead of slowing the lock screen.
+ */
 export default function CaseStudy() {
+  return <MotionRoot><CaseStudyPage /></MotionRoot>;
+}
+
+function CaseStudyPage() {
   const { slug = '' } = useParams();
   if (!SLUGS[slug]) return <Navigate to="/work/dzap" replace />;
   return <CaseStudyView cur={SLUGS[slug]} />;

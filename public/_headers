@@ -1,0 +1,13 @@
+# Netlify response headers (https://docs.netlify.com/routing/headers/).
+
+# Built JS, CSS and fonts: file names change whenever their content does, so browsers can keep them for a year
+# and never re-check (saves a round trip per file on every repeat visit).
+/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Images, icons and media from public/: fixed names, so cache for a day, then show the cached copy while checking
+# for a new one in the background.
+/assets/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/media/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800

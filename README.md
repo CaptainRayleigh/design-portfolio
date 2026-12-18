@@ -12,7 +12,7 @@ npm run build    # outputs dist/
 
 | Route | Source |
 | --- | --- |
-| `/` | `Boot.dc.html` — boot loader, then lock screen |
+| `/` | `Boot.dc.html` — lock screen (the design's boot loader is not used) |
 | `/desktop` | `Main.dc.html` — desktop portfolio |
 | `/work/dzap`, `/work/buildbear`, `/work/lms`, `/work/carpanda` | `CaseStudy.dc.html` |
 

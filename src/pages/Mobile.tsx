@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import MotionRoot from '../components/MotionRoot';
 import { AnimatePresence, animate, motion } from 'motion/react';
 import type { Variants } from 'motion/react';
 import { EXIT, SPRING, prefersReducedMotion } from '../lib/motion';
@@ -109,7 +110,15 @@ const SHEET: Variants = {
 };
 
 /** Port of the Mobile.dc.html Component: the phone home screen with full-screen app sheets. */
+/**
+ * Motion (the entrance/scroll-reveal driver and reduced-motion handling) is set up here rather than for the whole app,
+ * so its code ships with this page's chunk instead of slowing the lock screen.
+ */
 export default function Mobile() {
+  return <MotionRoot><MobilePage /></MotionRoot>;
+}
+
+function MobilePage() {
   // Seasonal wallpaper and falling snow/rain/leaves, picked from the month in India (lib/season.ts).
   // Follows a season picked on the desktop's Start menu in this browser, otherwise the month.
   const [season] = useState(() => resolveSeason(loadSeasonChoice()));

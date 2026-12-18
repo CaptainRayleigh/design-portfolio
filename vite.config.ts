@@ -44,5 +44,10 @@ function preloadFonts(): Plugin {
 export default defineConfig(({ mode }) => {
   // Make server-only settings from .env.local (e.g. IG_ACCESS_TOKEN) visible to the local API.
   Object.assign(process.env, { ...loadEnv(mode, process.cwd(), ''), ...process.env })
-  return { plugins: [react(), localApi(), preloadFonts()] }
+  return {
+    plugins: [react(), localApi(), preloadFonts()],
+    // Built files (content-hashed names) go to /static, apart from public/assets (fixed names), so public/_headers can
+    // let browsers cache /static forever without ever caching an image that keeps its name across changes.
+    build: { assetsDir: 'static' },
+  }
 })

@@ -7,7 +7,6 @@ import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './styles/global.css';
 import Boot from './pages/Boot';
-import MotionRoot from './components/MotionRoot';
 import DesktopRoute from './pages/DesktopRoute';
 import { loadCaseStudy } from './routes';
 
@@ -15,7 +14,6 @@ const CaseStudy = lazy(loadCaseStudy);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <MotionRoot>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Boot />} />
@@ -24,6 +22,5 @@ createRoot(document.getElementById('root')!).render(
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
-    </MotionRoot>
   </StrictMode>,
 );
