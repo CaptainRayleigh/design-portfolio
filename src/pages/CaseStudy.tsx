@@ -11,6 +11,8 @@ import FolderIcon from '../components/FolderIcon';
 import { LMS_TESTING } from '../data/lmsTesting';
 import { reviewsFor, initials } from '../data/reviews';
 import CarPandaBody from '../components/CarPandaBody';
+import HeadroomBody from '../components/HeadroomBody';
+import { HEADROOM_TAGS } from '../data/headroom';
 import './CaseStudy.css';
 
 type Pair = [string, string];
@@ -29,13 +31,15 @@ type ProjectRaw = {
   title: string; intro: string; note?: string;
   /** The company has shut down: shows a “No longer operating” tag by the title. */
   closed?: boolean; meta: { k: string; v: string }[]; cover: string;
+  /** Shown as chips under the intro. */
+  tags?: string[];
   sections: { title: string; body: string; cards?: string[]; media?: string; ratio?: string }[];
   gallery: { label: string; ratio: string; video: boolean }[];
   takeaway: string; ux?: UXRaw;
 };
 
 /** Route slug ↔ project id (the design's `project` prop). */
-const SLUGS: Record<string, string> = { dzap: 'DZap', buildbear: 'BuildBear', lms: 'LMS', carpanda: 'Car Panda' };
+const SLUGS: Record<string, string> = { dzap: 'DZap', headroom: 'Headroom', buildbear: 'BuildBear', lms: 'LMS', carpanda: 'Car Panda' };
 const slugOf = (id: string) => Object.keys(SLUGS).find((k) => SLUGS[k] === id) as string;
 
 /**
@@ -63,6 +67,18 @@ sections: [
 ],
 gallery: [{ label: 'Feature launch animation', ratio: '16 / 10', video: true }, { label: 'Campaign motion graphic', ratio: '16 / 10', video: true }, { label: 'Brand visual', ratio: '6 / 5', video: false }, { label: 'Product showcase', ratio: '3376 / 2110', video: false }],
 takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.'
+},
+{
+id: 'Headroom', name: 'Headroom', year: '2026', kind: 'Product concept · macOS', color: '#3D8A62', color2: '#2C6B4A', ink: '#2C6B4A', soft: '#E3F0E8', onDark: '#C8F987', hl: '#2F7A52',
+title: 'Headroom',
+intro: 'See how much room you have left. Headroom is a macOS notch widget for tracking AI budgets across Claude, ChatGPT and Perplexity, so you can check what’s left without leaving your work.',
+note: 'A self-initiated product concept. The research is a set of design hypotheses rather than user testing, and every budget shown is sample data.',
+meta: [{ k: 'Platform', v: 'macOS notch' }, { k: 'Project type', v: 'Product concept' }, { k: 'Role', v: 'Product Designer' }, { k: 'Date', v: 'December 2026' }],
+tags: HEADROOM_TAGS,
+cover: 'Headroom cover image',
+sections: [],
+gallery: [],
+takeaway: 'See what’s left without losing your place.'
 },
 {
 id: 'BuildBear', name: 'BuildBear', year: '2023–24', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4', onDark: '#69B3BC', hl: '#438E96',
@@ -232,6 +248,7 @@ function CaseStudyView({ cur }: { cur: string }) {
   const isDZap = raw.id === 'DZap';
   const isLMS = raw.id === 'LMS';
   const isCarPanda = raw.id === 'Car Panda';
+  const isHeadroom = raw.id === 'Headroom';
   const setTake = (el: HTMLParagraphElement | null) => { takeEl.current = el; };
   const takeWords = raw.takeaway.split(' ');
   const tabs = P.map((x) => { const a = x.id === raw.id; return { label: x.name, color: x.color, color2: x.color2, pick: pick(x.id), active: a, bg: a ? '#FFFFFF' : 'transparent', fg: a ? '#15161C' : '#FFFFFF' }; });
@@ -289,6 +306,11 @@ function CaseStudyView({ cur }: { cur: string }) {
               <span>{p.note}</span>
             </p>
           )}
+          {raw.tags && (
+            <ul className="a-up" aria-label="Tags" style={{ "--d": "395ms", margin: "0", padding: "0", listStyle: "none", display: "flex", flexWrap: "wrap", gap: "8px" }}>
+              {raw.tags.map((t) => <li key={t} style={{ fontSize: "14px", fontWeight: "500", padding: "7px 13px", borderRadius: "999px", background: p.soft, color: p.ink }}>{t}</li>)}
+            </ul>
+          )}
         </div>
         <dl className="a-up" style={{ "--d": "413ms", margin: "8px 0 0", display: "grid", gridTemplateColumns: balancedColumns(p.meta.length, 160, 1), gap: "1px", background: "#DCDDE8", border: "1px solid #DCDDE8", borderRadius: "14px", overflow: "hidden" }}>
           {p.meta.map((m, i) => (
@@ -316,6 +338,11 @@ function CaseStudyView({ cur }: { cur: string }) {
             </div>
           </>
         )}
+        {isHeadroom && (
+          <div className="zoom">
+            <img src="/media/headroom-cover.jpg" alt="Headroom cover: See how much room you have left. A macOS notch widget for tracking AI budgets, with sample budgets left for Claude 27%, ChatGPT 79% and Perplexity 48%, and the widget under a MacBook notch" width="1920" height="1440" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "20px", background: "#121A17" }} />
+          </div>
+        )}
         {isCarPanda && (
           <>
             <div className="zoom">
@@ -324,7 +351,7 @@ function CaseStudyView({ cur }: { cur: string }) {
           </>
         )}
       </section>
-      {p.isBrand && (
+      {p.isBrand && !isHeadroom && (
         <>
           <section style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "88px" }}>
             {p.sections.map((s, i) => (
@@ -362,6 +389,8 @@ function CaseStudyView({ cur }: { cur: string }) {
       )}
       {/* Car Panda follows its own Notion-based structure (data/carPanda.ts) instead of the shared UX template. */}
       {isCarPanda && <CarPandaBody c={{ ink: p.ink, hl: p.hl, soft: p.soft, color: p.color }} />}
+      {/* Headroom follows its Behance case study's seven sections (data/headroom.ts). */}
+      {isHeadroom && <HeadroomBody c={{ ink: p.ink, hl: p.hl, soft: p.soft, color: p.color }} />}
       {p.isUX && !isCarPanda && (
         <>
           <section className="reveal cp-sec" style={{ maxWidth: "1280px", margin: "0 auto", padding: "88px 32px 0", boxSizing: "border-box" }}>

@@ -12,6 +12,7 @@ import IgViewer from '../components/IgViewer';
 import Morph from '../components/Morph';
 import { FEATURED, FILTERS, folderTiles, inFilter } from '../data/whatElse';
 import { COVERS } from '../data/covers';
+import { HEADROOM_TAGS } from '../data/headroom';
 import { LMS_TESTING } from '../data/lmsTesting';
 import { reviewsFor, initials } from '../data/reviews';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
@@ -47,6 +48,18 @@ sections: [
 ],
 gallery: [{ label: 'DZap Landing Page Walkthrough', src: '/media/dzap-landing-walkthrough.mp4', poster: '/media/dzap-landing-walkthrough.jpg', alt: 'DZap landing page walkthrough: the developer landing page from the hero through the Pathfinder engine section' }, { label: 'Feature launch animation', src: '/media/dzap-feature-launch-astralis.mp4', poster: '/media/dzap-feature-launch-astralis.jpg', alt: 'DZap feature launch animation: Astralis chain added to the Select Chain menu' }, { label: 'Campaign motion graphic', src: '/media/dzap-campaign-solana-earn.mp4', poster: '/media/dzap-campaign-solana-earn.jpg', alt: 'DZap campaign motion graphic: A new standard for earning on Solana' }, { label: 'Product showcase', src: '/media/dzap-product-showcase.webp', alt: 'DZap Trade screen: swap card with Pay and Receive token pickers' }],
 takeaway: 'Product thinking, visual design and motion came together into one cohesive brand experience, from the swap screen to the launch tweet.', },
+{ id: 'headroom', name: 'Headroom', full: 'Headroom', kind: 'Product concept', color: '#3D8A62', color2: '#2C6B4A', ink: '#2C6B4A', soft: '#E3F0E8',
+intro: 'See how much room you have left. Headroom is a macOS notch widget for tracking AI budgets across Claude, ChatGPT and Perplexity, so you can check what’s left without leaving your work.',
+meta: [{ k: 'Platform', v: 'macOS notch' }, { k: 'Project type', v: 'Product concept' }, { k: 'Role', v: 'Product Designer' }, { k: 'Date', v: 'December 2026' }],
+tags: HEADROOM_TAGS,
+sections: [
+{ title: 'Problem statement', body: 'When you move between Claude, ChatGPT and Perplexity, it’s hard to know how many tokens you’ve used, how many are left, and which budget you’re looking at. How might we make each budget visible without interrupting the work?', cards: ['Leave what you’re doing', 'Find the right usage view', 'Work out what’s left'] },
+{ title: 'Design process', body: 'Four steps guided the concept, from mapping the interruption to refining the widget.', cards: ['Map the check', 'Pick the essentials', 'Explore placement', 'Refine the states'] },
+{ title: 'Research', body: 'An exploratory review of the usage-check task. These are design hypotheses, not findings from user interviews or usability testing.', cards: ['Find the right budget', 'Read what’s left', 'Keep limits separate'] },
+{ title: 'Wireframes to UI', body: 'A floating panel compared all three budgets but took more screen space. A widget tucked under the notch kept the current budget one glance away, with one layout for every provider.', cards: ['Provider tabs', 'Tokens used', 'Progress and remaining'] }
+],
+gallery: [{ label: 'Perplexity · 52% used', src: '/media/headroom-mac-perplexity.jpg', alt: 'Headroom on a MacBook: the notch widget on the Perplexity tab, 52,000 of 100,000 tokens used' }, { label: 'Claude · 73% used', src: '/media/headroom-mac-claude.jpg', alt: 'Headroom on a MacBook: the notch widget on the Claude tab, 73,000 of 100,000 tokens used' }, { label: 'ChatGPT · 21% used', src: '/media/headroom-mac-chatgpt.jpg', alt: 'Headroom on a MacBook: the notch widget on the ChatGPT tab, 21,000 of 100,000 tokens used' }],
+takeaway: 'See what’s left without losing your place.', },
 { id: 'buildbear', closed: true, name: 'BuildBear', full: 'BuildBear', kind: 'Web3 developer SaaS', color: '#54A9B3', color2: '#428D95', ink: '#37757C', soft: '#E7F3F4',
 intro: 'BuildBear Labs was building “the GitHub of Web3”: production-grade testing environments where dApp teams could fork mainnet, test against real chain state and ship through CI/CD. As its product and marketing designer, I turned that deeply technical tooling into interfaces and stories developers could pick up quickly.',
 meta: [{ k: 'Industry', v: 'Web3 developer tools' }, { k: 'Client', v: 'BuildBear Labs, Singapore' }, { k: 'Role', v: 'UI/UX & Marketing' }, { k: 'Timeline', v: 'Mar 2023 – Aug 2024' }],
@@ -97,7 +110,7 @@ const EXPERIENCE = [
   { role: 'Graphic Design Intern', co: 'Zaiko Tiffinboxes', dates: 'Aug — Sep 2021', what: 'Social and website graphics, working directly with the CEO.' },
 ];
 const TITLES: Record<string, string> = { about: 'About me', contact: 'Contact', experience: 'Experience', extra: 'What else I do' };
-const isProj = (id: string | null) => ['dzap', 'buildbear', 'lms', 'carpanda'].indexOf(id as string) >= 0;
+const isProj = (id: string | null) => P.some((p) => p.id === id);
 
 /** `anim` changes whenever a different app sheet opens (its key); `swap` whenever the shown content changes. */
 type State = { open: string | null; anim: number; swap: number; filter: string; origin: string };

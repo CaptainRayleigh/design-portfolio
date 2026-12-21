@@ -11,6 +11,7 @@ import IgTile from '../components/IgTile';
 import FolderIcon from '../components/FolderIcon';
 import { FEATURED, FILTERS, SOCIALS, folderTiles, inFilter } from '../data/whatElse';
 import { COVERS } from '../data/covers';
+import { HEADROOM_TAGS } from '../data/headroom';
 import { loadCaseStudy, prefetchWhenIdle } from '../routes';
 import { scrollTabIntoView } from '../lib/scrollTabIntoView';
 import { useTabIndicator } from '../lib/useTabIndicator';
@@ -46,6 +47,7 @@ type Project = {
 
 const PROJECTS: Project[] = [
   { id: 'dzap', name: 'DZap', color: '#82C70C', color2: '#6BA30A', kind: 'DeFi platform', ink: '#4E7807', role: 'Product Design Lead', date: 'Jan 2025 – Jun 2026', year: '2026', desc: 'Simplifying complex DeFi workflows — batch swaps, cross-chain bridging, Earn and AI agents — and building one consistent brand across product, marketing and motion.', tags: ['DeFi', 'Product design', 'Design system', 'Brand & motion'], href: 'https://adityaaurodipta.framer.website/projects/dzap', page: '/work/dzap' },
+  { id: 'headroom', name: 'Headroom', color: '#3D8A62', color2: '#2C6B4A', kind: 'Product concept', ink: '#2C6B4A', role: 'Product Designer', date: 'Dec 2026', year: '2026', desc: 'A macOS notch widget for tracking AI budgets across Claude, ChatGPT and Perplexity, so you can see how many tokens are left without leaving your work.', tags: HEADROOM_TAGS, href: '/work/headroom', page: '/work/headroom' },
   { id: 'buildbear', closed: true, name: 'BuildBear', color: '#54A9B3', color2: '#428D95', kind: 'Web3 developer SaaS', ink: '#37757C', role: 'Product Designer', date: 'Mar 2023 – Aug 2024', year: '2024', desc: 'Testing infrastructure for Web3 developers, “the GitHub of Web3”. I made its sandboxes and CI/CD tooling clearer and more approachable through product UI and a design system built from scratch, plus landing pages, launches and campaign visuals.', tags: ['Web3 SaaS', 'Developer tools', 'Design system', 'Landing pages'], href: 'https://adityaaurodipta.framer.website/projects/buildbear', page: '/work/buildbear' },
   { id: 'lms', name: 'LMS', fullName: 'Learning Management System', color: '#F17848', color2: '#ED5114', kind: 'SaaS case study', ink: '#BF410F', role: 'UX/UI Designer', date: 'Dec 2022', year: '2022', desc: 'A UX case study for MyCaptain’s learning platform: bringing courses, projects, chats and live sessions into one web app, so mentees stop switching between tools to get work done.', tags: ['SaaS', 'Research', 'Information architecture', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-1', page: '/work/lms' },
   { id: 'carpanda', name: 'Car Panda', color: '#534CC5', color2: '#3D37A9', kind: 'Mobile app case study', ink: '#534CC5', role: 'UX/UI Designer', date: 'Nov 2022', year: '2022', desc: 'A second-hand car buy & sell app focused on easier search, clearer listings and trust between buyers and sellers.', tags: ['Mobile app', 'Research', 'Wireframing', 'UI'], href: 'https://adityaaurodipta.framer.website/projects/case-study-2', page: '/work/carpanda' },
@@ -161,7 +163,7 @@ function aimOriginAt(panel: HTMLElement, anchor: Element | null) {
 /** The popups' positioning wrapper only passes the variant names down (and waits for the panel's exit). */
 const POPUP_WRAP: Variants = { hidden: {}, shown: {}, gone: {} };
 
-const isProj = (id: string | null) => ['dzap', 'buildbear', 'lms', 'carpanda'].indexOf(id as string) >= 0;
+const isProj = (id: string | null) => PROJECTS.some((p) => p.id === id);
 
 /** Port of the Main.dc.html Component: the desktop portfolio. */
 /**
