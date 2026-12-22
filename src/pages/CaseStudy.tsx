@@ -389,7 +389,7 @@ function CaseStudyView({ cur }: { cur: string }) {
       )}
       {/* Car Panda follows its own Notion-based structure (data/carPanda.ts) instead of the shared UX template. */}
       {isCarPanda && <CarPandaBody c={{ ink: p.ink, hl: p.hl, soft: p.soft, color: p.color }} />}
-      {/* Headroom follows its Behance case study's seven sections (data/headroom.ts). */}
+      {/* Headroom follows its Behance case study's sections (data/headroom.ts). */}
       {isHeadroom && <HeadroomBody c={{ ink: p.ink, hl: p.hl, soft: p.soft, color: p.color }} />}
       {p.isUX && !isCarPanda && (
         <>

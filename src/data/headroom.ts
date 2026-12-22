@@ -46,6 +46,9 @@ export const ANATOMY: [string, string][] = [
   ['Progress and remaining', 'The bar supports a quick scan. The remaining count gives the exact amount.'],
 ];
 
+/** The "Coded output" section is hidden for now. Set to true to bring it back; the sections after it renumber themselves. */
+export const SHOW_CODED_OUTPUT = false;
+
 export const CODE = `struct TokenBudget {
     let used: Int
     let limit: Int

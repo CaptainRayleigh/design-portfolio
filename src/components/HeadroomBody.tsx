@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { balancedColumns } from '../lib/balancedGrid';
-import { ANATOMY, CODE, CODE_STEPS, MOCKUPS, PROBLEM, PROCESS, PROVIDERS, RESEARCH, WIREFRAMES } from '../data/headroom';
+import { ANATOMY, CODE, CODE_STEPS, MOCKUPS, PROBLEM, PROCESS, PROVIDERS, RESEARCH, SHOW_CODED_OUTPUT, WIREFRAMES } from '../data/headroom';
 
 type Colors = { ink: string; hl: string; soft: string; color: string };
 
@@ -139,16 +139,18 @@ export default function HeadroomBody({ c }: { c: Colors }) {
         </div>
       </Section>
 
-      <Section n={6} label="Coded output" lead="How the widget would " word="work" sub="Illustrative implementation for the sample states. Live provider connections and a running macOS build are not shown." c={c}>
-        <figure style={{ margin: '0', borderRadius: '16px', background: DARK, overflow: 'hidden' }}>
-          <figcaption style={{ padding: '16px 24px', borderBottom: '1px solid #2C3A33', fontFamily: MONO, fontSize: '13px', letterSpacing: '0.06em', textTransform: 'uppercase', color: LIME }}>Swift · sample budget model</figcaption>
-          {/* Focusable so keyboard users can scroll it sideways on narrow screens. */}
-          <pre tabIndex={0} aria-label="Swift sample budget model" style={{ margin: '0', padding: 'clamp(16px, 4vw, 22px) clamp(16px, 4vw, 24px) clamp(18px, 4vw, 26px)', overflowX: 'auto', fontFamily: MONO, fontSize: 'clamp(13px, 3.4vw, 16px)', lineHeight: 1.6, color: '#F3F2EA' }}><code>{CODE}</code></pre>
-        </figure>
-        <Steps items={CODE_STEPS} c={c} />
-      </Section>
+      {SHOW_CODED_OUTPUT && (
+        <Section n={6} label="Coded output" lead="How the widget would " word="work" sub="Illustrative implementation for the sample states. Live provider connections and a running macOS build are not shown." c={c}>
+          <figure style={{ margin: '0', borderRadius: '16px', background: DARK, overflow: 'hidden' }}>
+            <figcaption style={{ padding: '16px 24px', borderBottom: '1px solid #2C3A33', fontFamily: MONO, fontSize: '13px', letterSpacing: '0.06em', textTransform: 'uppercase', color: LIME }}>Swift · sample budget model</figcaption>
+            {/* Focusable so keyboard users can scroll it sideways on narrow screens. */}
+            <pre tabIndex={0} aria-label="Swift sample budget model" style={{ margin: '0', padding: 'clamp(16px, 4vw, 22px) clamp(16px, 4vw, 24px) clamp(18px, 4vw, 26px)', overflowX: 'auto', fontFamily: MONO, fontSize: 'clamp(13px, 3.4vw, 16px)', lineHeight: 1.6, color: '#F3F2EA' }}><code>{CODE}</code></pre>
+          </figure>
+          <Steps items={CODE_STEPS} c={c} />
+        </Section>
+      )}
 
-      <Section n={7} label="macOS mockups" lead="Headroom on the " word="Mac" sub="Three mockups, each showing a different provider’s sample budget of 100,000 tokens." c={c}>
+      <Section n={SHOW_CODED_OUTPUT ? 7 : 6} label="macOS mockups" lead="Headroom on the " word="Mac" sub="Three mockups, each showing a different provider’s sample budget of 100,000 tokens." c={c}>
         <div className="hr-mockups">
           {MOCKUPS.map((m) => (
             <figure key={m.src} className="reveal-pop" style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
