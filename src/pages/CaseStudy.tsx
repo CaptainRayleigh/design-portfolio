@@ -340,7 +340,7 @@ function CaseStudyView({ cur }: { cur: string }) {
         )}
         {isHeadroom && (
           <div className="zoom">
-            <img src="/media/headroom-cover.jpg" alt="Headroom cover: See how much room you have left. A macOS notch widget for tracking AI budgets, with budget left for Claude 73%, ChatGPT 38% and Perplexity 58%, and the widget under a MacBook notch" width="1920" height="1440" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "20px", background: "#121A17" }} />
+            <img src="/media/headroom-cover-v2.jpg" alt="Headroom cover: See how much room you have left. A macOS notch widget for tracking AI budgets, with budget left for Claude 73%, ChatGPT 38% and Perplexity 58%, and the widget under a MacBook notch" width="1920" height="1440" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "20px", background: "#121A17" }} />
           </div>
         )}
         {isCarPanda && (

@@ -1,6 +1,7 @@
 /**
  * Headroom: a macOS notch widget concept for tracking AI token budgets.
  * Content from "Headroom - Behance case study.pdf"; images are cut from that PDF into public/media/headroom-*.
+ * Browsers keep /media files for a day or more, so give a replaced image a new name (-v2, -v3) instead of overwriting it.
  */
 
 export const HEADROOM_TAGS = ['Product concept', 'Case study', 'macOS notch', 'AI tools', 'UI design'];
@@ -70,7 +71,7 @@ export const CODE_STEPS: [string, string][] = [
 ];
 
 export const MOCKUPS = [
-  { src: '/media/headroom-mac-perplexity.jpg', w: 1640, h: 1040, label: 'Perplexity', stat: '42% used · 584,000 remaining', color: '#5FD4C0', alt: 'Headroom on a MacBook: the notch widget on the Perplexity tab, 416,000 of 1,000,000 tokens used, 584,000 remaining' },
-  { src: '/media/headroom-mac-claude.jpg', w: 1105, h: 712, label: 'Claude', stat: '27% used · 5,446,799 remaining', color: '#F08A6E', alt: 'Headroom on a MacBook: the notch widget on the Claude tab, 2,053,201 of 7,500,000 tokens used, 5,446,799 remaining' },
-  { src: '/media/headroom-mac-chatgpt.jpg', w: 1105, h: 712, label: 'ChatGPT', stat: '62% used · 768,000 remaining', color: '#B79CF5', alt: 'Headroom on a MacBook: the notch widget on the ChatGPT tab, 1,232,000 of 2,000,000 tokens used, 768,000 remaining' },
+  { src: '/media/headroom-mac-perplexity-v2.jpg', w: 1640, h: 1040, label: 'Perplexity', stat: '42% used · 584,000 remaining', color: '#5FD4C0', alt: 'Headroom on a MacBook: the notch widget on the Perplexity tab, 416,000 of 1,000,000 tokens used, 584,000 remaining' },
+  { src: '/media/headroom-mac-claude-v2.jpg', w: 1105, h: 712, label: 'Claude', stat: '27% used · 5,446,799 remaining', color: '#F08A6E', alt: 'Headroom on a MacBook: the notch widget on the Claude tab, 2,053,201 of 7,500,000 tokens used, 5,446,799 remaining' },
+  { src: '/media/headroom-mac-chatgpt-v2.jpg', w: 1105, h: 712, label: 'ChatGPT', stat: '62% used · 768,000 remaining', color: '#B79CF5', alt: 'Headroom on a MacBook: the notch widget on the ChatGPT tab, 1,232,000 of 2,000,000 tokens used, 768,000 remaining' },
 ];

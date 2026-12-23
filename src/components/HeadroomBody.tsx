@@ -116,7 +116,7 @@ export default function HeadroomBody({ c }: { c: Colors }) {
 
       <Section n={5} label="UI design" lead="One layout, three provider " word="states" sub="Compare all three budgets at a glance, then open a provider for exact usage and reset timing." c={c}>
         <figure className="reveal-pop" style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div className="lift"><Shot src="/media/headroom-widget-detail.jpg" w={1410} h={594} bg={DARK} alt="Headroom widget detail on the ChatGPT tab: provider tabs with a mini meter each for Claude, ChatGPT and Perplexity, 1,232,000 of 2,000,000 tokens used, a 62% used badge, a progress bar, a 1 January reset and 768,000 remaining" /></div>
+          <div className="lift"><Shot src="/media/headroom-widget-detail-v2.jpg" w={1410} h={594} bg={DARK} alt="Headroom widget detail on the ChatGPT tab: provider tabs with a mini meter each for Claude, ChatGPT and Perplexity, 1,232,000 of 2,000,000 tokens used, a 62% used badge, a progress bar, a 1 January reset and 768,000 remaining" /></div>
           <figcaption style={{ fontSize: '14px', color: '#4A4C5C' }}>ChatGPT · widget detail</figcaption>
         </figure>
         <Steps items={ANATOMY} c={c} />
