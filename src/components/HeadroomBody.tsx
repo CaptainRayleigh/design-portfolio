@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { balancedColumns } from '../lib/balancedGrid';
-import { ANATOMY, CODE, CODE_STEPS, MOCKUPS, PROBLEM, PROCESS, PROVIDERS, RESEARCH, SHOW_CODED_OUTPUT, WIREFRAMES } from '../data/headroom';
+import { ANATOMY, CODE, CODE_STEPS, MOCKUPS, PROBLEM, PROCESS, PROVIDERS, RESEARCH, SETTINGS, SHOW_CODED_OUTPUT, WIREFRAMES } from '../data/headroom';
 
 type Colors = { ink: string; hl: string; soft: string; color: string };
 
@@ -114,14 +114,14 @@ export default function HeadroomBody({ c }: { c: Colors }) {
         </div>
       </Section>
 
-      <Section n={5} label="UI design" lead="One layout, three provider " word="states" sub="The notch widget keeps the same layout as people switch between tools." c={c}>
+      <Section n={5} label="UI design" lead="One layout, three provider " word="states" sub="Compare all three budgets at a glance, then open a provider for exact usage and reset timing." c={c}>
         <figure className="reveal-pop" style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <div className="lift"><Shot src="/media/headroom-widget-detail.jpg" w={1420} h={606} bg={DARK} alt="Headroom widget detail on the Claude tab: provider tabs for Claude, ChatGPT and Perplexity, 73,000 of 100,000 tokens used, a 73% used badge, a progress bar and 27,000 remaining" /></div>
-          <figcaption style={{ fontSize: '14px', color: '#4A4C5C' }}>Claude · widget detail</figcaption>
+          <div className="lift"><Shot src="/media/headroom-widget-detail.jpg" w={1410} h={594} bg={DARK} alt="Headroom widget detail on the ChatGPT tab: provider tabs with a mini meter each for Claude, ChatGPT and Perplexity, 1,232,000 of 2,000,000 tokens used, a 62% used badge, a progress bar, a 1 January reset and 768,000 remaining" /></div>
+          <figcaption style={{ fontSize: '14px', color: '#4A4C5C' }}>ChatGPT · widget detail</figcaption>
         </figure>
         <Steps items={ANATOMY} c={c} />
         <div style={{ padding: '24px', borderRadius: '16px', background: DARK, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: LIME }}>Provider accents · sample budgets</span>
+          <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: LIME }}>Provider accents · example budgets</span>
           <ul style={{ margin: '0', padding: '0', listStyle: 'none', display: 'grid', gridTemplateColumns: balancedColumns(PROVIDERS.length, 200, 12), gap: '12px' }}>
             {PROVIDERS.map((p) => (
               <li key={p.name} style={{ padding: '18px', borderRadius: '12px', background: '#1C2722', border: '1px solid #2C3A33', display: 'flex', flexDirection: 'column', gap: '12px' }}>
@@ -129,7 +129,7 @@ export default function HeadroomBody({ c }: { c: Colors }) {
                   <span style={{ fontSize: '18px', fontWeight: 700, color: '#F3F2EA' }}>{p.name}</span>
                   <span style={{ fontFamily: MONO, fontSize: '14px', color: p.color }}>{p.used}% used</span>
                 </span>
-                <span role="img" aria-label={`${p.used}% of the sample budget used`} style={{ height: '4px', borderRadius: '2px', background: '#33413A', overflow: 'hidden' }}>
+                <span role="img" aria-label={`${p.used}% of the example budget used`} style={{ height: '4px', borderRadius: '2px', background: '#33413A', overflow: 'hidden' }}>
                   <span style={{ display: 'block', width: p.used + '%', height: '100%', background: p.color }} />
                 </span>
                 <span style={{ fontFamily: MONO, fontSize: '14px', color: '#C9CEC6' }}>{p.remaining} remaining</span>
@@ -139,8 +139,22 @@ export default function HeadroomBody({ c }: { c: Colors }) {
         </div>
       </Section>
 
+      <Section n={6} label="Settings dialog" lead="The controls behind the " word="glance" sub="Manage token budgets, check usage sources, and see what changes in demo mode." c={c}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '28px 20px' }}>
+          {SETTINGS.map((s) => (
+            <figure key={s.src} className="reveal-pop" style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div className="lift"><Shot src={s.src} w={s.w} h={s.h} alt={s.alt} bg="#0E0F12" /></div>
+              <figcaption style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: c.ink }}>{s.title}</span>
+                <span style={{ fontSize: '17px', fontWeight: 700, lineHeight: 1.4 }}>{s.note}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </Section>
+
       {SHOW_CODED_OUTPUT && (
-        <Section n={6} label="Coded output" lead="How the widget would " word="work" sub="Illustrative implementation for the sample states. Live provider connections and a running macOS build are not shown." c={c}>
+        <Section n={7} label="Coded output" lead="How the widget would " word="work" sub="Illustrative implementation for the sample states. Live provider connections and a running macOS build are not shown." c={c}>
           <figure style={{ margin: '0', borderRadius: '16px', background: DARK, overflow: 'hidden' }}>
             <figcaption style={{ padding: '16px 24px', borderBottom: '1px solid #2C3A33', fontFamily: MONO, fontSize: '13px', letterSpacing: '0.06em', textTransform: 'uppercase', color: LIME }}>Swift · sample budget model</figcaption>
             {/* Focusable so keyboard users can scroll it sideways on narrow screens. */}
@@ -150,7 +164,7 @@ export default function HeadroomBody({ c }: { c: Colors }) {
         </Section>
       )}
 
-      <Section n={SHOW_CODED_OUTPUT ? 7 : 6} label="macOS mockups" lead="Headroom on the " word="Mac" sub="Three mockups, each showing a different provider’s sample budget of 100,000 tokens." c={c}>
+      <Section n={SHOW_CODED_OUTPUT ? 8 : 7} label="macOS mockups" lead="Headroom on the " word="Mac" sub="Headroom in context, with three provider states and their corresponding budgets." c={c}>
         <div className="hr-mockups">
           {MOCKUPS.map((m) => (
             <figure key={m.src} className="reveal-pop" style={{ margin: '0', display: 'flex', flexDirection: 'column', gap: '10px' }}>

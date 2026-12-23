@@ -5,11 +5,11 @@
 
 export const HEADROOM_TAGS = ['Product concept', 'Case study', 'macOS notch', 'AI tools', 'UI design'];
 
-/** Sample budgets used throughout the concept, with each provider's accent colour. */
+/** Example budgets used throughout the concept, with each provider's accent colour. */
 export const PROVIDERS = [
-  { name: 'Claude', used: 73, remaining: '27,000', color: '#F08A6E' },
-  { name: 'ChatGPT', used: 21, remaining: '79,000', color: '#B79CF5' },
-  { name: 'Perplexity', used: 52, remaining: '48,000', color: '#5FD4C0' },
+  { name: 'Claude', used: 27, remaining: '5,446,799', color: '#F08A6E' },
+  { name: 'ChatGPT', used: 62, remaining: '768,000', color: '#B79CF5' },
+  { name: 'Perplexity', used: 42, remaining: '584,000', color: '#5FD4C0' },
 ];
 
 export const PROBLEM = {
@@ -41,9 +41,16 @@ export const WIREFRAMES = [
 ];
 
 export const ANATOMY: [string, string][] = [
-  ['Provider tabs', 'The highlighted tab makes it clear whose budget you’re viewing.'],
-  ['Tokens used', 'A large count sits next to the budget total.'],
-  ['Progress and remaining', 'The bar supports a quick scan. The remaining count gives the exact amount.'],
+  ['Provider tabs', 'Mini meters compare all three budgets. The highlighted tab marks the provider in focus.'],
+  ['Tokens used', 'See the exact usage, budget, and percentage together.'],
+  ['Progress and remaining', 'See how many tokens are left and when the budget resets.'],
+];
+
+export const SETTINGS = [
+  { src: '/media/headroom-settings-general.jpg', w: 1104, h: 1114, title: 'General', note: 'Set launch behavior and learn the notch controls.', alt: 'Headroom Settings, General tab: an “Open at login” switch, tips for using the widget, and a Quit Headroom button' },
+  { src: '/media/headroom-settings-services.jpg', w: 1104, h: 1114, title: 'Services', note: 'Set plans, token budgets, and reset intervals.', alt: 'Headroom Settings, Services tab: Claude at 27% used, with a Pro plan, a weekly reset and a 7,500,000 token budget' },
+  { src: '/media/headroom-settings-sources.jpg', w: 1104, h: 1114, title: 'Sources', note: 'See what’s live, off, or logged by hand.', alt: 'Headroom Settings, Sources tab: Claude Code logs marked Live, provider usage APIs marked Off, and Perplexity marked Manual' },
+  { src: '/media/headroom-settings-account.jpg', w: 1104, h: 1114, title: 'Account', note: 'Know which values are real and which are samples.', alt: 'Headroom Settings, Account tab: demo mode shows sample numbers for ChatGPT and Perplexity, and real Claude Code usage for Claude' },
 ];
 
 /** The "Coded output" section is hidden for now. Set to true to bring it back; the sections after it renumber themselves. */
@@ -63,7 +70,7 @@ export const CODE_STEPS: [string, string][] = [
 ];
 
 export const MOCKUPS = [
-  { src: '/media/headroom-mac-perplexity.jpg', w: 1640, h: 1040, label: 'Perplexity', stat: '52% used · 48,000 remaining', color: '#5FD4C0', alt: 'Headroom on a MacBook: the notch widget on the Perplexity tab, 52,000 of 100,000 tokens used, 48,000 remaining' },
-  { src: '/media/headroom-mac-claude.jpg', w: 1105, h: 712, label: 'Claude', stat: '73% used · 27,000 remaining', color: '#F08A6E', alt: 'Headroom on a MacBook: the notch widget on the Claude tab, 73,000 of 100,000 tokens used, 27,000 remaining' },
-  { src: '/media/headroom-mac-chatgpt.jpg', w: 1105, h: 712, label: 'ChatGPT', stat: '21% used · 79,000 remaining', color: '#B79CF5', alt: 'Headroom on a MacBook: the notch widget on the ChatGPT tab, 21,000 of 100,000 tokens used, 79,000 remaining' },
+  { src: '/media/headroom-mac-perplexity.jpg', w: 1640, h: 1040, label: 'Perplexity', stat: '42% used · 584,000 remaining', color: '#5FD4C0', alt: 'Headroom on a MacBook: the notch widget on the Perplexity tab, 416,000 of 1,000,000 tokens used, 584,000 remaining' },
+  { src: '/media/headroom-mac-claude.jpg', w: 1105, h: 712, label: 'Claude', stat: '27% used · 5,446,799 remaining', color: '#F08A6E', alt: 'Headroom on a MacBook: the notch widget on the Claude tab, 2,053,201 of 7,500,000 tokens used, 5,446,799 remaining' },
+  { src: '/media/headroom-mac-chatgpt.jpg', w: 1105, h: 712, label: 'ChatGPT', stat: '62% used · 768,000 remaining', color: '#B79CF5', alt: 'Headroom on a MacBook: the notch widget on the ChatGPT tab, 1,232,000 of 2,000,000 tokens used, 768,000 remaining' },
 ];

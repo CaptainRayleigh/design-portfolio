@@ -72,7 +72,7 @@ takeaway: 'Product thinking, visual design and motion came together into one coh
 id: 'Headroom', name: 'Headroom', year: '2026', kind: 'Product concept · macOS', color: '#3D8A62', color2: '#2C6B4A', ink: '#2C6B4A', soft: '#E3F0E8', onDark: '#C8F987', hl: '#2F7A52',
 title: 'Headroom',
 intro: 'See how much room you have left. Headroom is a macOS notch widget for tracking AI budgets across Claude, ChatGPT and Perplexity, so you can check what’s left without leaving your work.',
-note: 'A self-initiated product concept. The research is a set of design hypotheses rather than user testing, and every budget shown is sample data.',
+note: 'A self-initiated product concept. The research is a set of design hypotheses rather than user testing. Claude’s numbers come from Claude Code logs; ChatGPT and Perplexity show sample data.',
 meta: [{ k: 'Platform', v: 'macOS notch' }, { k: 'Project type', v: 'Product concept' }, { k: 'Role', v: 'Product Designer' }, { k: 'Date', v: 'December 2026' }],
 tags: HEADROOM_TAGS,
 cover: 'Headroom cover image',
@@ -340,7 +340,7 @@ function CaseStudyView({ cur }: { cur: string }) {
         )}
         {isHeadroom && (
           <div className="zoom">
-            <img src="/media/headroom-cover.jpg" alt="Headroom cover: See how much room you have left. A macOS notch widget for tracking AI budgets, with sample budgets left for Claude 27%, ChatGPT 79% and Perplexity 48%, and the widget under a MacBook notch" width="1920" height="1440" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "20px", background: "#121A17" }} />
+            <img src="/media/headroom-cover.jpg" alt="Headroom cover: See how much room you have left. A macOS notch widget for tracking AI budgets, with budget left for Claude 73%, ChatGPT 38% and Perplexity 58%, and the widget under a MacBook notch" width="1920" height="1440" style={{ display: "block", width: "100%", height: "auto", aspectRatio: "4 / 3", objectFit: "cover", borderRadius: "20px", background: "#121A17" }} />
           </div>
         )}
         {isCarPanda && (
